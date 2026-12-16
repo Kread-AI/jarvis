@@ -1,0 +1,5 @@
+tzdata
+faster-whisper==1.2.1
+av<18
+kokoro-onnx==0.6.1
+nvidia-cublas-cu12; sys_platform == "win32"

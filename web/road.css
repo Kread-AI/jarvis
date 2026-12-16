@@ -1,0 +1,42 @@
+/* Road to $10K. */
+#road .road-panel { padding: 18px; margin-bottom: 14px; min-width: 0; }
+#road .road-sr { position: absolute; left: -9999px; }
+#road h2, #road h3 { margin: 0 0 8px; }
+#road .road-hero { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+#road .road-ring { width: min(260px, 100%); flex: none; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 45%, transparent)); }
+#road .road-ring svg { width: 100%; height: auto; display: block; }
+#road .road-track { fill: none; stroke: var(--line); stroke-width: 14; }
+#road .road-arc { fill: none; stroke: var(--accent); stroke-width: 14; stroke-linecap: round; transition: stroke-dasharray .6s; }
+#road .road-tick { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+#road .road-tick.done { stroke: var(--accent); opacity: 1; stroke-width: 3; }
+#road .road-ring-pct { fill: var(--ink); font-size: 40px; font-weight: 650; letter-spacing: -.03em; }
+#road .road-ring-sub { fill: var(--muted); font-size: 13px; }
+#road .road-facts { flex: 1 1 280px; display: grid; gap: 8px; min-width: 0; }
+#road .road-big { margin: 0; font-size: clamp(44px, 6vw, 72px); font-weight: 600; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+#road .road-line { margin: 0; }
+#road .road-dim { color: var(--muted); margin: 0; }
+#road .road-link { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-weight: 600; }
+#road .road-move { border-left: 4px solid var(--accent); }
+#road .road-chart svg { width: 100%; height: auto; display: block; }
+#road .road-grid { stroke: var(--line); stroke-width: 1; }
+#road .road-axis { fill: var(--muted); font-size: 11px; }
+#road .road-goal-line { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 6; }
+#road .road-line-actual { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+#road .road-area { fill: var(--accent); opacity: .14; }
+#road .road-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2; }
+#road .road-steps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#road .road-steps li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+#road .road-steps li.done { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+#road .road-steps li.next { border-color: var(--ink); color: var(--ink); }
+#road .road-section-title { margin: 22px 0 10px; }
+#road .road-ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+#road .road-idea { padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+#road .road-idea header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#road .road-idea header h3 { margin: 0; }
+#road .road-idea p { margin: 0; }
+#road .road-idea select { min-height: 40px; border-radius: 10px; flex: none; }
+#road .road-idea.status-dropped { opacity: .55; }
+#road .road-idea.status-earning { box-shadow: 0 0 0 2px var(--accent) inset; }
+#road .road-reality { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 7%, transparent); }
+#road .road-note { margin: 12px 0 0; }
+@media (prefers-reduced-motion: reduce) { #road .road-arc { transition: none; } }

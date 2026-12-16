@@ -1,0 +1,16 @@
+/* The Crew page: Prospector, Kit writer, Sentry, Concierge. */
+.crew-agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.crew-agent { border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 14px; padding: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.crew-agent h3 { margin: 0; font-size: 1rem; }
+.crew-agent p { margin: 0; color: var(--muted); font-size: .92rem; }
+.crew-skill { font-size: .82rem; color: var(--muted); }
+.crew-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.crew-find { border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 12px; padding: 12px; display: grid; gap: 6px; min-width: 0; }
+.crew-find strong { overflow-wrap: anywhere; }
+.crew-find p { margin: 0; }
+.crew-chapter { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-height: 44px; }
+.crew-chapter .crew-grow { flex: 1 1 200px; min-width: 0; }
+.crew-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; max-height: 60vh; overflow: auto; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.18); }
+.crew-ok { color: var(--ok, #7ee0a3); }
+.crew-bad { color: var(--warn, #ffb86b); }
+.crew-lines { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }

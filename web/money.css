@@ -1,0 +1,148 @@
+
+/* My Money and Revenue use the same glass, controls and ledger rows as the shell. */
+:is(#money, #funds) {
+  --ledger-gap: clamp(10px, 1.35vw, 19px);
+  --ledger-pad: clamp(14px, 2vw, 24px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.money-pane, .money-form, .money-panel, .money-meter-row { display: grid; gap: var(--ledger-gap); min-width: 0; }
+.money-form, .money-panel { align-content: start; }
+.money-panel { padding: var(--ledger-pad); }
+.money-panel h2 { font-size: clamp(17px, 1.65vw, 23px); letter-spacing: -.024em; line-height: 1.18; }
+.money-panel h3 { font-size: 15px; }
+.money-copy { color: var(--muted); font-size: 13px; }
+.money-panel-head, .money-actions, .money-split, .money-tools, .money-goals-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px 11px; min-width: 0;
+}
+.money-panel-head, .money-split, .money-goals-head { justify-content: space-between; }
+.money-panel-head .money-copy { margin-top: 4px; }
+.money-tools label { color: var(--muted); font-size: 12px; font-weight: 620; }
+.money-tools input { max-width: 100%; }
+body.app-page :is(.money-tools, .money-panel, .money-empty, .money-goals-head) button { border-radius: 999px; }
+.money-privacy { margin-bottom: var(--ledger-gap); padding: 11px 16px; font-size: 13px; }
+.money-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; margin-bottom: var(--ledger-gap); }
+.money-tabs button { padding-inline: 13px; border-radius: 999px; }
+.money-tabs [aria-selected="true"], .money-tabs [aria-selected="true"]:hover {
+  background: var(--primary); color: var(--primary-ink); border-color: transparent;
+}
+:is(#moneyFeedback, #fundsFeedback) { margin: 0 0 var(--ledger-gap); color: var(--accent); }
+:is(#moneyFeedback, #fundsFeedback, .money-error, .money-actions [role="status"]):empty { margin: 0; padding: 0; position: absolute; }
+.money-error { color: var(--danger); }
+.money-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ledger-gap); min-width: 0; }
+.money-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.money-empty { display: grid; justify-items: start; gap: 9px; }
+.money-rows { list-style: none; min-width: 0; }
+.money-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px 14px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.money-row:first-child, .money-meter-row:first-child { padding-top: 0; border-top: 0; }
+.money-row:last-child, .money-meter-row:last-child { padding-bottom: 0; }
+.money-value { font-variant-numeric: tabular-nums; text-align: end; }
+.money-row .money-actions { justify-content: end; }
+.money-row .money-copy { margin-top: 2px; }
+.money-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 85px), 1fr));
+  gap: 10px clamp(7px, 1.8vw, 22px); margin: 0;
+}
+.money-metrics dt { color: var(--muted); font-size: 12px; font-weight: 620; }
+.money-metrics dd {
+  margin: 3px 0 0; font-size: clamp(17px, 2.2vw, 35px); font-weight: 660;
+  font-variant-numeric: tabular-nums; line-height: 1.08; letter-spacing: -.045em;
+}
+.money-meter-row { gap: 7px; padding: 12px 0; border-top: 1px solid var(--line); }
+.money-panel progress {
+  appearance: none; display: block; width: 100%; height: 7px; padding: 0; border: 0;
+  border-radius: 999px; overflow: hidden; background: var(--usage-track); color: var(--accent);
+}
+.money-panel progress::-webkit-progress-bar { background: var(--usage-track); }
+.money-panel progress::-webkit-progress-value { background: currentColor; border-radius: 999px; }
+.money-panel progress::-moz-progress-bar { background: currentColor; border-radius: 999px; }
+.money-review-period, .money-estimate { display: grid; gap: 9px; }
+.money-fold { border-block-start: 1px solid var(--line); }
+.money-fold summary { padding: 10px 2px; font-weight: 640; cursor: pointer; }
+.money-fold[open] { padding-bottom: 4px; }
+.money-field, .money-check { display: grid; min-width: 0; gap: 5px; font-weight: 610; }
+.money-field small { font-weight: 400; }
+.money-field :is(input, textarea, select) { width: 100%; max-width: 100%; min-width: 0; }
+.money-check { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
+.money-check input { width: 18px; height: 18px; margin: 0; }
+#money-pane-taxes a { text-underline-offset: 3px; }
+
+body.app-page dialog.money-panel {
+  width: min(560px, calc(100% - 26px)); margin: auto; color: var(--ink);
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  max-height: calc(100dvh - 30px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-width: calc(100% - 26px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  overscroll-behavior: contain; overflow: auto; background: var(--glass-surface), var(--glass-solid);
+}
+dialog.money-panel:not([open]) { display: none; }
+dialog.money-panel::backdrop { background: color-mix(in srgb, var(--well) 70%, transparent); }
+
+/* The wallet itself is drawn in wallet.css; this places it beside the chosen card's details. */
+.money-wallet-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--ledger-gap); align-items: start; }
+.money-wallet-detail {
+  display: grid; gap: 9px; align-content: start; min-width: 0; min-height: 100%;
+  padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--inset);
+}
+.money-wallet-detail .money-row { grid-template-columns: minmax(0, 1fr) auto; }
+.money-worth-chart, .funds-chart { margin: 0; min-width: 0; }
+.money-worth-chart svg { display: block; width: 100%; height: clamp(115px, 18vw, 190px); }
+.money-worth-chart path { fill: none; stroke: var(--line); vector-effect: non-scaling-stroke; }
+.money-worth-chart polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.money-worth-chart circle { fill: var(--accent); }
+.money-worth-chart figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
+
+/* Mission ledger */
+.funds-support { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+.funds-mission {
+  display: grid; align-content: start; gap: 9px; min-width: 0;
+  padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: var(--inset);
+}
+.funds-mission .money-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.funds-mission .money-metrics dd { font-size: clamp(14px, 1.45vw, 22px); }
+.funds-cap { padding-top: 2px; border-top: 0; }
+.funds-bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 5px; }
+.funds-month-group { min-width: 0; text-align: center; color: var(--muted); font-size: 12px; }
+.funds-pair {
+  display: flex; justify-content: center; align-items: end; gap: 4px;
+  height: clamp(66px, 11vw, 115px); margin-bottom: 4px; border-bottom: 1px solid var(--line);
+}
+.funds-bar, .funds-expense {
+  width: min(36%, 22px); height: var(--bar-height); border-radius: 5px 5px 0 0; background: var(--accent);
+}
+.funds-expense { background: var(--muted); }
+.funds-legend { display: flex; justify-content: center; gap: 13px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+.funds-legend span::before { display: inline-block; width: 9px; height: 9px; margin-inline-end: 5px; border-radius: 2px; background: var(--accent); content: ""; }
+.funds-legend .funds-expense-key::before { background: var(--muted); }
+.funds-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; text-align: end; }
+.funds-table caption { text-align: start; color: var(--muted); }
+.funds-table :is(td, th) { padding: 6px 3px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.funds-table th:first-child { text-align: start; }
+
+@media (max-width: 1030px) {
+  .money-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .money-pane .money-grid, .money-wallet-layout { grid-template-columns: minmax(0, 1fr); }
+  .money-wallet-layout:not(:has(.holo-card)) .money-wallet-detail { grid-row: 1; }
+  body.app-page .money-tools input { width: min(100%, 156px); }
+  .money-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+  .money-tabs button { min-width: 44px; font-size: 12px; line-height: 1.15; padding-inline: 4px; }
+  .money-row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  .money-row .money-actions { grid-column: 1 / -1; justify-content: start; }
+  .money-panel :is(summary, button, input[type="file"]) { min-height: 44px; }
+  .money-panel input[type="file"]::file-selector-button { min-height: 32px; max-width: 100%; }
+}
+@media (max-width: 365px) {
+  dialog .money-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .money-panel progress { appearance: auto; }
+  .money-tabs [aria-selected="true"] { border-color: Highlight; }
+  .funds-pair span { forced-color-adjust: none; background: Highlight; }
+  .funds-pair .funds-expense { background: GrayText; }
+}
+

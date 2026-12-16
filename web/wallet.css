@@ -1,0 +1,189 @@
+/* The hologram wallet. The stage is dark in every colorway, because light only glows on dark. */
+[data-tone="theme"] { --tone: var(--signal); }
+[data-tone="ice"] { --tone: #7fd6ff; }
+[data-tone="violet"] { --tone: #b79cff; }
+[data-tone="magenta"] { --tone: #ff7fdc; }
+[data-tone="gold"] { --tone: #ffd27d; }
+[data-tone="rose"] { --tone: #ff969c; }
+[data-tone="silver"] { --tone: #d9e6f7; }
+
+.holo-stage {
+  --holo: var(--tone);
+  --ink: #f2f8ff;
+  --muted: #b7c9e2;
+  position: relative; display: grid; gap: 12px; min-width: 0; padding: 14px 12px 12px; overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--holo) 30%, transparent); border-radius: 22px; color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%, color-mix(in srgb, var(--holo) 22%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, color-mix(in srgb, var(--holo) 9%, transparent), transparent 70%),
+    #060a14;
+}
+/* The faint grid the projection stands on. */
+.holo-stage::before {
+  position: absolute; inset: 0; content: ""; pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--holo) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--holo) 10%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(transparent 35%, #000);
+}
+
+.holo-scene { position: relative; display: grid; justify-items: center; padding: 6px 0 46px; perspective: 1100px; }
+/* Only the cards and pocket take clicks: the tilted wrappers would otherwise swallow them. */
+.holo-float { position: relative; z-index: 1; width: min(100% - 18px, 400px); transform-style: preserve-3d; pointer-events: none; }
+.holo-float :is(.holo-card, .holo-pocket) { pointer-events: auto; }
+.holo-wallet {
+  --lift: 62px;
+  --lean-x: 0deg;
+  --lean-y: 0deg;
+  position: relative; padding-top: calc(var(--lift) + 8px + var(--count) * var(--step)); transform-style: preserve-3d;
+  transform: rotateX(calc(7deg + var(--lean-x))) rotateY(calc(-10deg + var(--lean-y)));
+}
+
+.holo-back {
+  position: absolute; inset: calc(var(--lift) - 6px) -9px 0; border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--holo) 55%, transparent);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--holo) 20%, transparent), color-mix(in srgb, var(--holo) 5%, transparent));
+  box-shadow: 0 0 34px color-mix(in srgb, var(--holo) 30%, transparent), inset 0 0 30px color-mix(in srgb, var(--holo) 16%, transparent);
+  transform: translateZ(-26px);
+}
+
+body.app-page .holo-stage .holo-card {
+  position: absolute; left: 3%; right: 3%; top: calc(var(--lift) + 8px + var(--i) * var(--step));
+  display: grid; align-content: start; gap: 12px; width: auto; height: 156px; min-height: 0; margin: 0; padding: 11px 15px;
+  overflow: hidden; border-radius: 16px; text-align: start; cursor: pointer; color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--tone) 78%, transparent);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / .035) 3px 4px),
+    linear-gradient(118deg, transparent 30%, color-mix(in srgb, var(--tone) 34%, transparent) 48%, transparent 66%),
+    linear-gradient(145deg, color-mix(in srgb, var(--tone) 40%, #0a1122), color-mix(in srgb, var(--tone) 12%, #0a1122) 70%);
+  box-shadow: 0 -5px 20px color-mix(in srgb, var(--tone) 28%, transparent), inset 0 1px color-mix(in srgb, #fff 45%, transparent);
+  transform: translateY(0) translateZ(calc(var(--i) * 5px));
+}
+body.app-page .holo-stage .holo-card.is-up { transform: translateY(calc(0px - var(--lift))) translateZ(calc(var(--i) * 5px)); }
+body.app-page .holo-stage .holo-card[aria-pressed="true"] {
+  border-color: var(--tone);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--tone) 62%, transparent), inset 0 1px #fff9;
+}
+body.app-page .holo-stage .holo-card[data-kind="goal"] { border-style: dashed; }
+body.app-page .holo-stage .holo-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.holo-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+.holo-card-name { overflow: hidden; font-size: 13px; font-weight: 640; letter-spacing: .02em; text-overflow: ellipsis; white-space: nowrap; }
+.holo-card strong {
+  flex: none;  /* a long name gives way, never the number */
+  font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--tone) 80%, transparent);
+}
+.holo-card-more { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; font-weight: 620; letter-spacing: .14em; text-transform: uppercase; }
+.holo-chip {
+  width: 30px; height: 22px; border: 1px solid color-mix(in srgb, var(--tone) 80%, #fff); border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 47%, #0a112299 48% 52%, transparent 53%),
+    linear-gradient(transparent 44%, #0a112299 45% 55%, transparent 56%),
+    linear-gradient(135deg, #fff8, color-mix(in srgb, var(--tone) 70%, transparent));
+}
+
+.holo-pocket {
+  position: relative; display: grid; gap: 8px; padding: 30px 18px 18px; overflow: hidden; border-radius: 14px 14px 24px 24px;
+  border: 1px solid color-mix(in srgb, var(--holo) 80%, transparent);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / .03) 3px 4px),
+    linear-gradient(165deg, color-mix(in srgb, var(--holo) 25%, #0a1122f0), #080d1cf5 62%, color-mix(in srgb, var(--holo) 16%, #080d1cf0));
+  box-shadow: 0 -10px 26px #02040acc, 0 0 30px color-mix(in srgb, var(--holo) 34%, transparent), inset 0 1px #ffffff66;
+  transform: translateZ(calc(var(--count) * 5px + 12px));
+}
+/* Thumb notch and stitching. */
+.holo-pocket::before {
+  position: absolute; top: -23px; left: calc(50% - 36px); width: 72px; height: 38px; content: "";
+  border: 1px solid color-mix(in srgb, var(--holo) 80%, transparent); border-radius: 999px; background: #060a14;
+}
+.holo-pocket::after {
+  position: absolute; inset: 7px; content: ""; pointer-events: none; border-radius: 10px 10px 18px 18px;
+  border: 1px dashed color-mix(in srgb, var(--holo) 34%, transparent);
+}
+.holo-pocket .money-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.holo-pocket .money-metrics dd { font-size: clamp(25px, 2.8vw, 34px); text-shadow: 0 0 20px color-mix(in srgb, var(--holo) 75%, transparent); }
+.holo-pocket :is(dt, .money-copy) { color: var(--muted); }
+.holo-pocket .money-copy { font-size: 11.5px; }
+.holo-pocket .money-split { font-size: 12px; }
+.money-panel .holo-pocket progress { height: 5px; color: var(--holo); background: color-mix(in srgb, var(--holo) 20%, transparent); }
+.money-panel .holo-pocket progress::-webkit-progress-bar { background: transparent; }
+
+/* The projector under the wallet and the light it throws. */
+.holo-light {
+  position: absolute; bottom: 26px; left: 50%; width: min(100%, 470px); height: 72%; translate: -50% 0; pointer-events: none;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--holo) 34%, transparent), transparent 88%);
+  clip-path: polygon(36% 100%, 64% 100%, 96% 0, 4% 0);
+  filter: blur(9px);
+}
+.holo-floor {
+  position: absolute; bottom: 6px; left: 50%; width: min(78%, 300px); height: 44px; translate: -50% 0; border-radius: 50%;
+  border: 2px solid var(--holo);
+  background: radial-gradient(ellipse, #fff 0 3%, color-mix(in srgb, var(--holo) 75%, transparent) 16%, color-mix(in srgb, var(--holo) 14%, transparent) 60%, transparent 70%);
+  box-shadow: 0 0 26px var(--holo), inset 0 0 18px color-mix(in srgb, var(--holo) 70%, transparent);
+}
+.holo-floor::before, .holo-floor::after { position: absolute; content: ""; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--holo) 60%, transparent); }
+.holo-floor::before { inset: 8px 34px; }
+.holo-floor::after { inset: -8px -28px; opacity: .45; }
+
+.holo-swatches { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; }
+.holo-swatches > span { margin-inline-end: 8px; color: var(--muted); font-size: 12px; font-weight: 620; }
+body.app-page .holo-swatches .holo-swatch {
+  display: grid; place-items: center; width: 30px; height: 30px; min-width: 0; min-height: 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; box-shadow: none; cursor: pointer;
+}
+.holo-swatch::before { width: 16px; height: 16px; border-radius: 50%; background: var(--tone); content: ""; box-shadow: 0 0 8px color-mix(in srgb, var(--tone) 70%, transparent); }
+.holo-swatch[aria-pressed="true"]::before { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .holo-wallet { transition: transform .25s ease-out; }
+  body.app-page .holo-stage .holo-card { transition: transform .42s cubic-bezier(.2, .9, .25, 1.15), box-shadow .25s; }
+  :root[data-jarvis-motion-visible] .holo-float { animation: holo-float 7s ease-in-out infinite; }
+  .holo-stage:hover .holo-float { animation-play-state: paused; }
+  :root[data-jarvis-motion-visible] .holo-card { animation: holo-rise .55s cubic-bezier(.2, .8, .25, 1) calc(var(--i) * 70ms) backwards; }
+  :root[data-jarvis-motion-visible] .holo-floor { animation: holo-pulse 3.6s ease-in-out infinite; }
+}
+@keyframes holo-float {
+  50% { transform: translateY(-9px) rotateY(5deg); }
+}
+@keyframes holo-rise {
+  from { opacity: 0; translate: 0 54px; }
+}
+@keyframes holo-pulse {
+  50% { opacity: .68; }
+}
+
+@media (max-width: 760px) {
+  .holo-scene { padding-bottom: 40px; }
+  .holo-pocket { padding-inline: 14px; }
+  .holo-swatches > span { flex-basis: 100%; margin: 0; text-align: center; }
+  body.app-page .holo-swatches .holo-swatch { width: 40px; height: 44px; }
+}
+@media (forced-colors: active) {
+  .holo-light, .holo-floor, .holo-back { display: none; }
+  .holo-wallet, .holo-float { transform: none; animation: none; }
+  body.app-page .holo-stage .holo-card[aria-pressed="true"] { border-color: Highlight; }
+}
+
+/* Clip cards. */
+.holo-count { font-size: 22px; letter-spacing: -.02em; }
+.clip-cards { display: grid; gap: var(--ledger-gap); min-width: 0; }
+.clip-cards video { width: 100%; max-height: 460px; border-radius: 12px; background: #000; }
+
+/* Highlight haul page. */
+.haul-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.haul-stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; }
+.haul-stat b { font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.haul-note { min-height: 0; margin: 0; color: var(--accent); font-size: 14px; }
+.haul-note:empty { display: none; }
+.haul-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+body.app-page .haul-chips button {
+  min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--muted); font-size: 13px; cursor: pointer;
+}
+body.app-page .haul-chips button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+body.app-page .haul-chips button:hover:not(:disabled) { border-color: var(--accent); }
+body.app-page .haul-chips button:disabled { opacity: .45; cursor: default; }
+#haul { display: grid; gap: 14px; align-content: start; }
+#haul > * { min-width: 0; }
+@media (max-width: 720px) { .haul-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

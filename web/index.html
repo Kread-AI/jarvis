@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en" data-theme="hologram" data-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jarvis</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/cosmos.css">
+  <link rel="stylesheet" href="/deck.css">
+  <link rel="stylesheet" href="/themes.css">
+  <script src="/themes.js"></script>
+  <link rel="stylesheet" href="/needs.css">
+  <link rel="stylesheet" href="/missions.css">
+  <link rel="stylesheet" href="/intro.css">
+  <link rel="stylesheet" href="/glass.css">
+  <link rel="stylesheet" href="/money.css">
+  <link rel="stylesheet" href="/wallet.css">
+  <link rel="stylesheet" href="/town.css">
+  <link rel="stylesheet" href="/social.css">
+  <link rel="stylesheet" href="/connections.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/actions.css">
+  <link rel="stylesheet" href="/clips.css">
+  <link rel="stylesheet" href="/board.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/palette.css">
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/road.css">
+  <link rel="stylesheet" href="/pitch.css">
+  <link rel="stylesheet" href="/more.css">
+  <link rel="stylesheet" href="/crew.css">
+  <link rel="stylesheet" href="/mind.css">
+  <link rel="stylesheet" href="/groups.css">
+  <link rel="stylesheet" href="/alerts.css">
+  <script defer src="/cosmos.js"></script>
+  <script defer src="/ui-sound.js"></script>
+  <script defer src="/dashboard.js"></script>
+  <script defer src="/intro-sound.js"></script>
+  <script defer src="/intro.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src="/research.js"></script>
+  <script defer src="/connections.js"></script>
+  <script defer src="/missions.js"></script>
+  <script defer src="/shell.js"></script>
+  <script defer src="/wallet.js"></script>
+  <script defer src="/cards.js"></script>
+  <script defer src="/money.js"></script>
+  <script defer src="/social.js"></script>
+  <script defer src="/actions.js"></script>
+  <script defer src="/clips.js"></script>
+  <script defer src="/autosend.js"></script>
+  <script defer src="/pilot.js"></script>
+  <script defer src="/road.js"></script>
+  <script defer src="/pitch.js"></script>
+  <script defer src="/more.js"></script>
+  <script defer src="/crew.js"></script>
+  <script defer src="/mind.js"></script>
+  <script defer src="/board.js"></script>
+  <script defer src="/town.js"></script>
+  <script defer src="/review.js"></script>
+  <script defer src="/home.js"></script>
+  <script defer src="/ear.js"></script>
+  <script defer src="/library.js"></script>
+  <script defer src="/alerts.js"></script>
+  <script defer src="/palette.js"></script>
+  <script defer src="/groups.js"></script>
+  <script defer src="/extensions.js"></script>
+  <script defer src="/motion.js"></script>
+</head>
+<body class="app-page design-hud">
+  <svg class="svg-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-brand" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-36 12 12)"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M15 2.5v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m6-9-2 2 2 2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.2 18.2 3 20V7.5A3.5 3.5 0 0 1 6.5 4h11A3.5 3.5 0 0 1 21 7.5v7a3.5 3.5 0 0 1-3.5 3.5H7.8Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 21.5V5.5M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M7 8h10v3a5 5 0 0 1-10 0V8Zm5 8v5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2-10 12H11l-.5 8 10-12H13z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--icon-fill, var(--surface-solid))"/><circle cx="15" cy="17" r="2" fill="var(--icon-fill, var(--surface-solid))"/></symbol>
+    <symbol id="i-mission-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16m6-16v16M5.5 9h1m5 0h1m5 0h1M5.5 13h1m5 0h1"/></symbol>
+    <symbol id="i-agent-team" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.2"/><path d="M3.5 20v-1a6.5 6.5 0 0 1 13 0v1m.5-15a3.2 3.2 0 0 1 0 6m.5 3a5 5 0 0 1 3 4.6V20"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-3 0h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m8-10h2M2 12h2m2.35-5.65L4.9 4.9m12.75 12.75 1.45 1.45M6.35 17.65 4.9 19.1m12.75-12.75L19.1 4.9"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 4v4h4m-9 4h5m-5 4h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5c.6 5.9 3.6 8.9 9.5 9.5-5.9.6-8.9 3.6-9.5 9.5-.6-5.9-3.6-8.9-9.5-9.5 5.9-.6 8.9-3.6 9.5-9.5Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C8 3 3 4.5 3 4.5v14s5-1.5 9 1.5c4-3 9-1.5 9-1.5v-14S16 3 12 6v14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-funds" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18m-4 5h1M7 6l11-3"/></symbol>
+    <symbol id="i-social" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+    <symbol id="i-social-tiktok" viewBox="0 0 24 24"><path d="M13 4v11a4 4 0 1 1-4-4m4-7c1 4 4 5 7 5"/></symbol>
+    <symbol id="i-social-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 9v5a2 2 0 0 0 4 0v-2a8 8 0 1 0-3 6.2"/></symbol>
+    <symbol id="i-social-refresh" viewBox="0 0 24 24"><path d="M20 5v5h-5m-11 9v-5h5m10.7-4A8 8 0 0 0 6 7m-1.7 7A8 8 0 0 0 18 17"/></symbol>
+    <symbol id="i-social-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4 2.5 7 7 10 4.5-3 7-6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8.5h-4a1.75 1.75 0 0 0 0 3.5h2a1.75 1.75 0 1 1 0 3.5H9m3 0V18m0-12v2.5"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3 9 11m12-8-7 18-4.5-7.5L3 10z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-source-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-source-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-source-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1" transform="translate(1 1) scale(.92)"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.4 17a9 9 0 1 1 17.2 0H3.4ZM12 12l3-4"/><circle cx="12" cy="12" r="1.15"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M8 16 16 8M8 8h8v8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 17v-3M12 17v-2M16 17v-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.5 5.5M16.5 5.5h2v2"/></symbol>
+    <symbol id="i-pilot" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-clips" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8 20 17M8.2 16 20 7"/></symbol>
+    <symbol id="i-research" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/>
+      <path d="m15.1 15.1 5.4 5.4M7.5 11.5l2-2 2 2 2-3"/>
+    </symbol>
+    <symbol id="i-research-external" viewBox="0 0 24 24">
+      <path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5h2.6A2.8 2.8 0 0 0 21 12a9 9 0 0 0-9-9Z"/><path d="M7 10h.1M10 7h.1m4 0h.1m3 3h.1"/></symbol>
+  </svg>
+  <div class="shell" data-jarvis-deck>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <nav class="rail glass" aria-label="Main navigation">
+      <span class="rail-brand" title="Jarvis"><svg class="icon" aria-hidden="true"><use href="#i-brand"></use></svg></span>
+      <div class="rail-group">
+        <button type="button" data-tab="talk" aria-controls="talk" aria-current="page" class="on" aria-label="Home" title="Home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></button>
+        <button type="button" data-tab="inbox" aria-controls="inbox" aria-label="Inbox" title="Inbox"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Inbox</span></button>
+        <button type="button" data-tab="needs" aria-controls="needs" aria-label="Needs you" title="Needs you"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Needs you</span><b class="nav-badge" data-needs-badge hidden></b></button>
+        <button type="button" data-tab="money" aria-controls="money" aria-label="My Money" title="My Money"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg><span>My Money</span></button>
+      </div>
+      <div class="rail-group">
+        <button type="button" data-tab="missions" aria-controls="missions" aria-label="Missions" title="Missions"><svg class="icon" aria-hidden="true"><use href="#i-mission-board"></use></svg><span>Missions</span></button>
+        <button type="button" data-tab="clips" aria-controls="clips" aria-label="Clips" title="Clips"><svg class="icon" aria-hidden="true"><use href="#i-clips"></use></svg><span>Clips</span></button>
+        <button type="button" data-tab="haul" aria-controls="haul" aria-label="Highlights" title="Highlights"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg><span>Highlights</span></button>
+        <button type="button" data-tab="pilot" aria-controls="pilot" aria-label="Autopilot" title="Autopilot"><svg class="icon" aria-hidden="true"><use href="#i-pilot"></use></svg><span>Autopilot</span></button>
+        <button type="button" data-tab="board" aria-controls="board" aria-label="Board" title="Board"><svg class="icon" aria-hidden="true"><use href="#i-board"></use></svg><span>Board</span></button>
+        <button type="button" data-tab="research" aria-controls="research" aria-label="Research" title="Research">
+          <svg class="icon" aria-hidden="true"><use href="#i-research"></use></svg><span>Research</span>
+        </button>
+        <button type="button" data-tab="agents" aria-controls="agents" aria-label="Agents" title="Agents"><svg class="icon" aria-hidden="true"><use href="#i-agent-team"></use></svg><span>Agents</span></button>
+        <button type="button" data-tab="road" aria-controls="road" aria-label="Road to $10K" title="Road to $10K"><svg class="icon" aria-hidden="true"><use href="#i-road"></use></svg><span>Road to $10K</span></button>
+        <button type="button" data-tab="funds" aria-controls="funds" aria-label="Revenue" title="Revenue"><svg class="icon" aria-hidden="true"><use href="#i-funds"></use></svg><span>Revenue</span></button>
+        <button type="button" data-tab="social" aria-controls="social" aria-label="Social accounts" title="Social accounts"><svg class="icon" aria-hidden="true"><use href="#i-social"></use></svg><span>Social accounts</span></button>
+      </div>
+      <div class="rail-group">
+        <button type="button" data-tab="library" aria-controls="library" aria-label="Library" title="Library"><svg class="icon" aria-hidden="true"><use href="#i-library"></use></svg><span>Library</span></button>
+        <button type="button" data-tab="me" aria-controls="me" aria-label="About me" title="About me"><svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg><span>About me</span></button>
+        <button type="button" data-tab="connect" aria-controls="connect" aria-label="Connections" title="Connections"><svg class="icon" aria-hidden="true"><use href="#i-plug"></use></svg><span>Connections</span></button>
+      </div>
+      <div class="rail-group">
+        <button type="button" data-tab="alerts" aria-controls="alerts" aria-label="Phone alerts" title="Phone alerts"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>Phone alerts</span></button>
+        <button type="button" data-tab="quick-actions" aria-controls="quick-actions" aria-label="Quick actions" title="Quick actions"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Quick actions</span></button>
+        <button type="button" data-tab="ai-usage" aria-controls="ai-usage" aria-label="AI usage" title="AI usage"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg><span>AI usage</span></button>
+        <button type="button" data-tab="voice-settings" aria-controls="voice-settings" aria-label="Voice settings" title="Voice settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg><span>Voice settings</span></button>
+      </div>
+    </nav>
+
+    <div class="stage">
+      <header class="topbar glass">
+        <div class="top-intro"><strong id="topGreeting">Welcome, sir.</strong><span id="topDate"></span></div>
+        <form id="commandForm" class="command">
+          <span class="command-orb" aria-hidden="true"></span>
+          <input id="commandInput" aria-label="Ask Jarvis" placeholder="Ask Jarvis" autocomplete="off" enterkeyhint="send">
+          <button type="submit" aria-label="Send to Jarvis" title="Send to Jarvis"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+        </form>
+        <div class="top-controls">
+        <label class="select-control" for="provider" data-brain-native><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg><span>Brain</span>
+          <select id="provider">
+            <option value="claude">Claude</option>
+            <option value="openai">ChatGPT</option>
+            <option value="meta">Muse</option>
+          </select>
+        </label>
+        <label class="select-control theme-picker" for="themeSelect"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg><span>Colorway</span>
+          <select id="themeSelect"></select>
+        </label>
+        <button type="button" id="uiSound" class="select-control" aria-label="Click sounds" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg><span>Sound on</span></button>
+        </div>
+      </header>
+
+      <div id="notice" role="status" hidden></div>
+
+      <p id="approvalAnnouncement" role="status"></p>
+      <main id="main" tabindex="-1">
+        <section id="talk" aria-labelledby="deckTitle">
+          <div class="home-head">
+            <div><p class="kicker" id="deckKicker"></p><h1 id="deckTitle">Home</h1></div>
+            <button type="button" id="replayWake" title="Replay wake screen" aria-label="Replay wake screen"><svg class="icon" aria-hidden="true"><use href="#i-brand"></use></svg></button>
+          </div>
+
+          <div class="home-top">
+            <article class="goal-card glass" aria-labelledby="homeGoalName">
+              <p class="micro" id="homeGoalName">Savings goal</p>
+              <p class="goal-number" id="homeSaved">—</p>
+              <p class="goal-sub" id="homeOf">Add a savings goal in My Money.</p>
+              <progress id="homeBar" max="100" value="0" aria-label="Saved toward the goal"></progress>
+              <div class="tip-jar" role="group" aria-label="Log a tip">
+                <span class="micro">Tip jar</span>
+                <div id="homeQuick"></div>
+                <form id="homeTipForm">
+                  <input id="homeTipAmount" inputmode="decimal" autocomplete="off" placeholder="$ other" aria-label="Other tip amount">
+                  <button type="submit">Add</button>
+                </form>
+              </div>
+              <p class="goal-note"><span id="homeTipNote"></span><button type="button" id="homeUndo" class="link" hidden>Undo</button></p>
+              <p id="homeSaid" role="status"></p>
+            </article>
+
+            <article class="next-card glass" aria-labelledby="nextTitle">
+              <p class="micro">Do this next</p>
+              <h2 id="nextTitle">Checking</h2>
+              <p id="nextWhy"></p>
+              <div class="next-actions">
+                <button type="button" id="nextGo" class="primary" hidden></button>
+                <button type="button" id="nextSkip" class="link" hidden>Not now</button>
+              </div>
+              <div class="streak">
+                <p><b id="streakDays">0</b><span id="streakWords">day posting streak</span></p>
+                <ol id="streakDots" aria-hidden="true"></ol>
+              </div>
+            </article>
+          </div>
+
+          <div class="home-main">
+              <article class="atlas glass" aria-labelledby="atlasTitle">
+                <div class="atlas-heading">
+                  <div class="atlas-caption">
+                    <svg class="icon" aria-hidden="true"><use href="#i-brand"></use></svg>
+                    <div><h2 id="atlasTitle">Memory atlas</h2><p data-cosmos-stage>Solar system</p></div>
+                  </div>
+                  <div class="atlas-heading-controls">
+                    <div class="brain-segments" data-brain-segments role="group" aria-label="Brain" hidden>
+                      <button type="button" data-brain-choice="claude" aria-pressed="false">Claude</button>
+                      <button type="button" data-brain-choice="openai" aria-pressed="false">ChatGPT</button>
+                      <button type="button" data-brain-choice="meta" aria-pressed="false">Muse</button>
+                    </div>
+                  <span class="atlas-mode"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg> Voice control</span>
+                  </div>
+                </div>
+                <button id="orb" type="button" aria-label="Start a voice call, send now, or interrupt" aria-describedby="status">
+                  <span id="cosmos" aria-hidden="true"></span>
+                </button>
+                <div class="atlas-telemetry">
+                  <ul class="atlas-states" aria-label="Voice states" role="list">
+                    <li data-atlas-state="idle" aria-current="true">Idle</li>
+                    <li data-atlas-state="listening">Listening</li>
+                    <li data-atlas-state="thinking">Thinking</li>
+                    <li data-atlas-state="speaking">Speaking</li>
+                    <li data-atlas-state="error">Error</li>
+                  </ul>
+                </div>
+                <div class="voice-strip">
+                  <div class="voice-actions">
+                    <button id="call" type="button" class="primary">Start voice call</button>
+                    <button id="brief" type="button"><svg class="icon" aria-hidden="true"><use href="#i-brief"></use></svg><span>Brief me</span></button>
+                    <button id="stop" type="button" title="Cut Jarvis off (Esc)" hidden>Stop</button>
+                  </div>
+                  <p id="status" role="status" tabindex="0">Ready.</p>
+                </div>
+              </article>
+
+              <article class="transcript glass" aria-labelledby="conversationTitle">
+                  <div class="transcript-heading panel-heading">
+                    <div class="panel-title"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span><h2 id="conversationTitle" tabindex="-1">Conversation</h2></div>
+                    <button id="clear" type="button" class="link" aria-label="Clear conversation" title="Clear conversation">Clear</button>
+                  </div>
+                  <div id="log" role="log" aria-label="Conversation history" tabindex="0"></div>
+                  <div class="log-empty"><p>Start with a message or a voice call.</p></div>
+                  <form id="composer">
+                    <input id="text" aria-label="Message to Jarvis" placeholder="Message Jarvis…" autocomplete="off">
+                    <button type="submit" class="primary" aria-label="Send message" title="Send message"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+                  </form>
+                </article>
+          </div>
+
+          <div class="home-cards">
+            <section class="fold glass needs-summary">
+              <header class="fold-head"><h2 id="needsSummaryTitle">Needs you</h2><span id="needsSummaryCount">0 open</span></header>
+              <ul id="needsSummaryList" hidden></ul>
+              <p id="needsSummaryEmpty" class="log-empty">Nothing needs you right now, sir.</p>
+              <button type="button" class="source-button" data-tab="needs" aria-controls="needs">Open list</button>
+            </section>
+            <section class="fold glass calendar-panel">
+              <header class="fold-head"><h2 id="calendarTitle">Calendar</h2><time id="deckDate">Today</time></header>
+              <ol id="deckWeek" aria-label="This week"></ol>
+              <p class="calendar-label">Today &amp; tomorrow</p>
+              <div id="deckCalendar"><p class="small">Calendar updates will appear here when available.</p></div>
+            </section>
+            <section class="fold glass feed-panel inbox-glance">
+              <header class="fold-head"><h2>Unread inbox</h2><span class="inbox-count" id="glanceCount" hidden></span></header>
+              <div id="deckInbox"><p class="small">Unread messages will appear here when available.</p></div>
+              <div class="inbox-glance-footer"><p class="small" id="glanceOther"></p><button class="source-button" type="button" data-tab="inbox">Open Inbox</button></div>
+            </section>
+            <section class="fold glass feed-panel">
+              <header class="fold-head"><h2>Recently learned</h2><span id="foldRecent"></span></header>
+              <div id="deckRecent"><p class="small">New memories will appear here as Jarvis learns.</p></div>
+            </section>
+            <section class="fold glass vitals">
+              <header class="fold-head"><h2>Numbers and weather</h2><span id="foldVitals"></span></header>
+              <div class="vital-grid">
+                <article class="stat-card"><div class="stat-label"><h2>Learned facts</h2></div><p id="deckFacts" class="stat-value">—</p><canvas class="vital-trend" data-vital-history="facts" width="144" height="44" hidden></canvas></article>
+                <article class="stat-card"><div class="stat-label"><h2>Journal days</h2></div><p id="deckDays" class="stat-value">—</p><canvas class="vital-trend" data-vital-history="journal_days" width="144" height="44" hidden></canvas></article>
+                <article class="stat-card"><div class="stat-label"><h2>Jobs saved</h2></div><p id="deckJobs" class="stat-value">?</p><canvas class="vital-trend" data-vital-history="jobs_saved" width="144" height="44" hidden></canvas></article>
+                <article class="stat-card"><div class="stat-label"><h2>Messages today</h2></div><p id="deckMessagesToday" class="stat-value">?</p><canvas class="vital-trend" data-vital-history="messages_today" width="144" height="44" hidden></canvas></article>
+                <article class="stat-card"><div class="stat-label"><h2>Weather</h2></div><div id="deckWeather"><p class="small">Add your city in Connections.</p></div></article>
+                <article class="stat-card"><div class="stat-label"><h2>Daily debrief</h2></div><p id="deckDebriefTime" class="stat-value">—</p><p id="deckDebriefNote" class="small">Set a time in Connections.</p></article>
+              </div>
+            </section>
+          </div>
+
+          <div class="atlas-readiness hud-readiness" role="group" aria-label="Connections">
+            <span data-atlas-brain>Brain pending</span>
+            <span data-atlas-memory>Checking memory</span>
+            <span data-atlas-voice>Checking voice</span>
+          </div>
+        </section>
+
+        <section id="needs" class="utility-screen" aria-labelledby="needsHeading" hidden>
+          <header class="page-heading"><div><h1 id="needsHeading" tabindex="-1">Needs you</h1><p class="page-intro">Review finished videos and items Jarvis flagged for you.</p></div></header>
+          <button type="button" id="reviewStart" class="primary review-start" hidden></button>
+          <section id="postQueue" aria-labelledby="postQueueHeading" hidden>
+            <header class="post-queue-head">
+              <h2 id="postQueueHeading" tabindex="-1">Ready to post</h2>
+              <p class="social-copy">Watch your videos here, sir. Jarvis sends them only after you check them off.</p>
+            </header>
+            <p id="postQueueStatus" class="post-notice" role="status"></p>
+            <button id="postQueueRetry" type="button" hidden>Try again</button>
+            <div id="postQueueFilters" class="post-queue-filters" role="group" aria-label="Filter videos by category" hidden></div>
+            <div id="postQueueList" class="post-queue-list"></div>
+          </section>
+          <section id="approvalQueue" aria-labelledby="approvalHeading" hidden>
+            <header class="post-queue-head">
+              <h2 id="approvalHeading">Waiting for your okay</h2>
+              <p class="social-copy">Review what Jarvis prepared, sir.</p>
+            </header>
+            <div id="approvalList" class="approval-list"></div>
+          </section>
+          <article id="needsCard" class="glass" aria-labelledby="needsHeading">
+            <div class="panel-heading">
+              <h2>Open items</h2>
+              <span id="needsCount" class="needs-badge">0 open</span>
+            </div>
+            <ul id="needsList" role="list" aria-labelledby="needsHeading"></ul>
+            <p id="needsEmpty" class="log-empty">No open items, sir.</p>
+            <p id="needsDeferred" hidden>Back tomorrow <span id="needsDeferredCount" class="needs-badge">0</span></p>
+            <p id="needsStatus" role="status"></p>
+          </article>
+        </section>
+
+        <section id="quick-actions" class="utility-screen" aria-labelledby="shortcutsHeading" hidden>
+          <header class="page-heading"><div><h1 id="shortcutsHeading" tabindex="-1">Quick actions</h1><p class="page-intro">Send a ready-made request to Jarvis. The reply appears in your Home conversation.</p></div></header>
+          <article class="quick-panel glass" aria-labelledby="shortcutsHeading">
+            <div class="voice-actions shortcuts" aria-label="Shortcuts">
+              <button type="button" data-shortcut="paycheck"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg><span><strong>Split paycheck</strong><small>Apply your budget rules to a paycheck.</small></span></button>
+              <button type="button" data-shortcut="tips"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span><strong>Log tips</strong><small>Apply your tip rules to an amount you enter.</small></span></button>
+              <button type="button" data-shortcut="trip"><svg class="icon" aria-hidden="true"><use href="#i-plane"></use></svg><span><strong>Trip check</strong><small>Review savings, lodging and what to do next.</small></span></button>
+              <button type="button" data-shortcut="week"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><strong>My week</strong><small>Get a list of deadlines, plans and money moves.</small></span></button>
+              <button type="button" data-shortcut="plan"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><strong>Add a plan</strong><small>Add a plan and ask Jarvis to check for clashes.</small></span></button>
+              <button type="button" data-shortcut="study"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span><strong>Study plan</strong><small>Make a study plan for a topic and date.</small></span></button>
+            </div>
+          </article>
+        </section>
+
+        <section id="ai-usage" class="utility-screen" aria-labelledby="usageHeading" hidden>
+          <header class="page-heading"><div><h1 id="usageHeading" tabindex="-1">AI usage</h1><p class="page-intro">See the last available readings and reset times for your AI services.</p></div></header>
+          <article id="usagePanel" class="usage-panel glass" aria-labelledby="usageHeading">
+            <p id="usageGuard" class="usage-guard" role="status" hidden></p>
+            <div class="usage-grid">
+              <article id="usageClaude" class="usage-service" aria-labelledby="usageClaudeTitle">
+                <div class="usage-service-heading">
+                  <h3 id="usageClaudeTitle">Claude</h3>
+                  <span data-usage-freshness hidden>Older reading</span>
+                </div>
+                <p class="usage-empty" data-usage-empty>Can’t be read yet.</p>
+                <div class="usage-windows" data-usage-windows></div>
+              </article>
+              <article id="usageChatGPT" class="usage-service" aria-labelledby="usageChatGPTTitle">
+                <div class="usage-service-heading">
+                  <h3 id="usageChatGPTTitle">ChatGPT</h3>
+                  <span data-usage-freshness hidden>Older reading</span>
+                </div>
+                <p class="usage-empty" data-usage-empty>Can’t be read yet.</p>
+                <div class="usage-windows" data-usage-windows></div>
+              </article>
+              <article id="usageMuse" class="usage-service" aria-labelledby="usageMuseTitle">
+                <div class="usage-service-heading">
+                  <h3 id="usageMuseTitle">Muse</h3>
+                  <span data-usage-freshness hidden>Older reading</span>
+                </div>
+                <p class="usage-empty" data-usage-empty>Can’t be read yet.</p>
+                <div class="usage-windows" data-usage-windows></div>
+              </article>
+              <article id="usageElevenLabs" class="usage-service" aria-labelledby="usageElevenLabsTitle">
+                <div class="usage-service-heading">
+                  <h3 id="usageElevenLabsTitle">ElevenLabs <span class="service-role">Voice</span></h3>
+                  <span data-usage-freshness hidden>Older reading</span>
+                </div>
+                <p class="usage-empty" data-usage-empty>Can’t be read yet.</p>
+                <div class="usage-windows" data-usage-windows></div>
+              </article>
+            </div>
+            <section class="usage-spent" aria-labelledby="usageSpentTitle">
+              <h3 id="usageSpentTitle">Where Jarvis's Claude use went</h3>
+              <p id="usageSpentNote" class="usage-spent-note">Counting starts with the next thing Jarvis asks Claude.</p>
+              <ul id="usageSpentList" role="list"></ul>
+            </section>
+            <template id="usageWindowTemplate">
+              <div class="usage-window" data-usage-level="normal">
+                <div class="usage-window-heading">
+                  <span data-usage-label></span><strong data-usage-percent></strong>
+                </div>
+                <progress data-usage-progress max="100"></progress>
+                <div class="usage-window-meta">
+                  <span data-usage-reset hidden></span>
+                  <span class="usage-warning" data-usage-status hidden></span>
+                </div>
+              </div>
+            </template>
+          </article>
+          <article class="glass usage-rules"><h2>Claude background jobs</h2>
+            <p>At 70% used in either Claude window, background jobs switch to the small model. At 90%, they wait for the window to reset. Your own questions still go through.</p>
+            <p>Muse has no usage reading here.</p>
+          </article>
+        </section>
+
+        <section id="voice-settings" class="utility-screen" aria-labelledby="voiceTitle" hidden>
+          <header class="page-heading"><div><h1 id="voiceTitle" tabindex="-1">Voice settings</h1><p class="page-intro">Choose how Jarvis sounds and when it listens or answers during a call.</p></div></header>
+          <div class="voice-settings settings-grid">
+            <article class="glass voice-setting">
+              <h2><label for="voice">Voice</label></h2>
+              <p class="small">Choose the voice for spoken replies and hear a preview.</p>
+              <select id="voice"><option value="">System default</option></select>
+            </article>
+            <article class="glass voice-setting">
+              <h2>Wake word</h2>
+              <p class="small">When enabled, the microphone listens on this PC for the wake phrase while Jarvis is open.</p>
+              <label class="voice-select"><input type="checkbox" id="wakeWord"> Wake when I say “Jarvis, wake up”</label>
+            </article>
+            <article class="glass voice-setting ear-setting" id="earCard">
+              <h2>Talk from anywhere</h2>
+              <p class="small">A small helper listens in the background, with this window closed, while Jarvis is running on this PC. Sound stays on this PC and is never saved. Answers are spoken in a free voice on this PC.</p>
+              <label class="voice-select"><input type="checkbox" id="earHold"> Hold a key and talk to Jarvis</label>
+              <label class="ear-row" for="earKey">Key to hold <select id="earKey"></select></label>
+              <label class="voice-select"><input type="checkbox" id="earClap"> Wake Jarvis with a double clap</label>
+              <p class="small">Off until you turn it on. The microphone stays open while it is on, and gunfire or a loud game can set it off.</p>
+              <label class="voice-select"><input type="checkbox" id="earSelection"> Work on the text I have highlighted</label>
+              <p class="small">Highlight text in any program, hold the key and say “make this shorter” or “reply to this”. Jarvis copies the highlighted text only when your words point at it, then puts your clipboard back. A rewrite is left on the clipboard for you to paste. It never copies in a terminal window.</p>
+              <label class="voice-select"><input type="checkbox" id="earRundown"> Morning rundown at</label>
+              <input type="time" id="earTime" aria-label="Time of the morning rundown" value="08:00">
+              <p class="small">Read from your own records: needs, videos waiting, Trip and the boss. It uses no AI.</p>
+              <p id="earStatus" class="small" role="status"></p>
+            </article>
+            <article class="glass voice-setting">
+              <h2><label for="pause">Wait before answering</label></h2>
+              <p class="small">Choose how long Jarvis waits after you stop talking before sending what you said.</p>
+              <select id="pause">
+                <option value="1500">1.5 sec</option>
+                <option value="2500" selected>2.5 sec</option>
+                <option value="4000">4 sec</option>
+                <option value="6000">6 sec</option>
+              </select>
+            </article>
+          </div>
+        </section>
+
+        <section id="money" class="utility-screen" aria-labelledby="moneyTitle" hidden>
+          <header class="page-heading"><div><h1 id="moneyTitle" tabindex="-1">My Money</h1><p class="page-intro">Track personal income, spending and balances.</p></div><div class="money-tools" id="moneyTools" hidden>
+            <label for="moneyMonth">Ledger month</label>
+            <input type="month" id="moneyMonth" placeholder="YYYY-MM" required min="0002-01" max="9999-12">
+            <button type="button" id="moneyImport">Import CSV</button>
+          </div></header>
+          <p class="money-privacy glass">Your ledger is saved on this PC. Jarvis keeps a summary in its memory so you can ask about it, and that goes to your chosen AI brain when you chat. There is no bank connection, Jarvis never moves money, and linked crypto addresses go only to public services that report their balance. Leave out card, account, and Social Security numbers.</p>
+          <div id="moneyTabs" class="glass money-tabs" role="tablist" aria-label="Money pages" hidden></div>
+          <p id="moneyFeedback" role="status"></p>
+          <div id="moneyPanes"></div>
+          <dialog id="moneyDialog" class="glass money-panel" aria-labelledby="moneyDialogTitle"></dialog>
+        </section>
+
+        <section id="funds" class="utility-screen" aria-labelledby="fundsHeading" hidden>
+          <header class="page-heading">
+            <div><h1 id="fundsHeading" tabindex="-1">Revenue</h1><p class="page-intro">See what your missions earned and spent from the entries you log.</p></div>
+            <div class="money-tools" id="fundsTools" hidden>
+              <label for="fundsMonth">Ledger month</label>
+              <input type="month" id="fundsMonth" placeholder="YYYY-MM" required min="0002-01" max="9999-12">
+              <button type="button" id="fundsExport">Export CSV</button>
+              <button type="button" class="primary" id="fundsAdd">Log an entry</button>
+            </div>
+          </header>
+          <p class="money-privacy glass">Mission funds stay on this PC. Jarvis never pays or holds money. Leave out card, account, and Social Security numbers.</p>
+          <p id="fundsFeedback" role="status"></p>
+          <div id="fundsPanes" class="money-pane"></div>
+          <dialog id="fundsDialog" class="glass money-panel" aria-labelledby="fundsDialogTitle"></dialog>
+        </section>
+
+        <section id="social" class="utility-screen" aria-labelledby="socialHeading" hidden>
+          <header class="page-heading">
+            <div><h1 id="socialHeading" tabindex="-1">Social accounts</h1><p class="page-intro">Track your accounts and get videos ready for review.</p></div>
+            <div class="social-actions">
+              <button type="button" id="socialRefresh" hidden><svg class="icon" aria-hidden="true"><use href="#i-social-refresh"></use></svg>Refresh all</button>
+              <button type="button" class="primary" id="socialAdd" hidden><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add account</button>
+            </div>
+          </header>
+          <div class="social-feedback"><p id="socialStatus" role="status"></p><button type="button" id="socialRetry" hidden>Try again</button></div>
+          <details class="glass social-panel post-add" id="postAdd">
+            <summary><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><strong>Add a video</strong></summary>
+            <form class="social-form post-add-form" id="postAddForm">
+              <label class="social-field"><span>Video file path</span><input name="file" type="text" autocomplete="off" spellcheck="false" placeholder="C:\Videos\my-video.mp4" required><small class="social-copy">Use the full path to an MP4, MOV or WebM on this PC.</small></label>
+              <label class="social-field"><span>Title</span><input name="title" type="text" maxlength="100" required></label>
+              <label class="social-field"><span>Caption (optional)</span><textarea name="caption" rows="2" maxlength="2000"></textarea></label>
+              <fieldset class="post-choices">
+                <legend>Platforms</legend>
+                <div class="post-options">
+                  <label class="post-choice"><input type="checkbox" name="platforms" value="youtube"> YouTube</label>
+                  <label class="post-choice"><input type="checkbox" name="platforms" value="tiktok"> TikTok</label>
+                </div>
+              </fieldset>
+              <div class="social-actions"><button type="submit" class="primary">Add to Needs you</button><a href="#needs" id="postAddedReview" hidden>Review video</a></div>
+              <p id="postAddStatus" class="post-notice" role="status"></p>
+            </form>
+          </details>
+          <div id="socialOverview"></div>
+          <div id="socialAccounts" class="social-accounts"></div>
+          <section class="glass social-panel social-drafts" id="socialDrafts" aria-labelledby="socialDraftsHeading" hidden>
+            <h2 id="socialDraftsHeading">Drafts</h2>
+            <div id="socialDraftList"></div>
+          </section>
+          <p class="social-privacy"><svg class="icon" aria-hidden="true"><use href="#i-social-shield"></use></svg><span>You sign in on YouTube or TikTok’s own page. Jarvis sends videos only when you check them off in Needs you.</span></p>
+          <dialog id="socialDialog" class="glass social-panel" aria-labelledby="socialDialogTitle"></dialog>
+        </section>
+
+        <section id="me" class="settings-screen" aria-labelledby="aboutTitle" hidden>
+          <div class="page-heading"><div><h1 id="aboutTitle">About me</h1><p class="page-intro">Review or edit your profile and what Jarvis remembers.</p></div></div>
+          <div class="settings-grid">
+            <div>
+              <div class="settings-group glass">
+                <h2><label for="profile">Your debrief</label></h2>
+                <p>Every brain you choose reads this. Tell Jarvis about your work, goals, routines and how you like to be spoken to.</p>
+                <p><button id="copy" class="link" type="button">Copy a question to ask another AI</button> and paste its answer below.</p>
+                <textarea id="profile" rows="8" placeholder="My name is…"></textarea>
+                <label class="file-label">Import a text file <input type="file" id="file" accept=".txt,.md,text/plain"></label>
+              </div>
+              <div class="settings-group glass">
+                <h2><label for="memory">Things to remember</label></h2>
+                <p>Say “remember that…” in chat to add something here. You can edit these notes anytime.</p>
+                <textarea id="memory" rows="5"></textarea>
+                <button id="saveMe" type="button" class="primary">Save</button>
+              </div>
+            </div>
+            <div>
+              <div class="settings-group glass">
+                <h2>Memory bank</h2>
+                <p>Jarvis stores memories as notes. In Obsidian, choose <b>Open folder as vault</b> and pick this folder.</p>
+                <p id="memoryStats" class="small"></p>
+                <label for="vaultPath">Memory bank folder</label>
+                <div class="row"><input id="vaultPath"><button id="saveVault" type="button">Use this folder</button></div>
+                <label class="checkbox-label"><input type="checkbox" id="autoLearn"> Learn new facts from what I say (one extra AI request per message)</label>
+                <p class="small">Jarvis reads the notes in this folder and may send relevant ones to the AI you picked. Keep passwords and card numbers out of this folder.</p>
+              </div>
+              <div class="settings-group glass atlas-explainer">
+                <h2>How Jarvis works</h2>
+                <ol class="atlas-flow" role="list">
+                  <li>You</li>
+                  <li>Voice or chat</li>
+                  <li>Jarvis brain</li>
+                  <li>Memory vault</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<section id="connect" class="conn-screen" aria-labelledby="connectionsTitle" hidden>
+<header class="page-heading"><div><h1 id="connectionsTitle">Connections</h1><p class="page-intro">Manage the accounts, data sources and links Jarvis uses.</p></div></header>
+<section class="conn-summary" aria-label="Connection summary">
+  <p class="conn-metric"><strong id="connectedCount">0</strong><span>Connected</span></p>
+  <p class="conn-metric"><strong id="attentionCount">0</strong><span>Need attention</span></p>
+  <div class="conn-attention">
+    <h2 id="attentionTitle">No issues to fix</h2>
+    <p id="attentionDescription"></p>
+    <div class="source-actions">
+      <button type="button" class="source-button" id="reviewAttention" aria-pressed="false" hidden>Show items to fix</button>
+      <button type="button" class="source-button" id="check">Test sources</button>
+    </div>
+    <p id="checkResult" role="status" hidden></p>
+  </div>
+</section>
+<section id="phonePanel" class="glass" aria-labelledby="phoneTitle" hidden>
+  <h2 id="phoneTitle">Jarvis on your iPhone</h2>
+  <p id="phoneState" class="phone-state" role="status"></p>
+  <p class="board-meta">It stays on this PC. Your phone reaches it over Tailscale, a private network for your own devices, and still needs the passcode. This PC must be on with Jarvis running. A VPN such as Mullvad can block it.</p>
+  <ol id="phoneSteps"></ol>
+  <form id="phoneCodeForm" class="board-form">
+    <label><span id="phoneCodeLabel">Passcode</span><input id="phoneCode" type="password" minlength="6" maxlength="64" autocomplete="new-password" required></label>
+    <button type="submit" class="board-button">Save passcode</button>
+  </form>
+  <div class="board-actions">
+    <button type="button" class="primary board-button" id="phoneOn">Turn on</button>
+    <button type="button" class="board-button" id="phoneOff" hidden>Turn off</button>
+    <button type="button" class="board-button" id="phoneSignOut" hidden>Sign out all phones</button>
+  </div>
+</section>
+<div class="conn-toolbar glass">
+  <div class="conn-filters" role="group" aria-label="Filter by category"><button type="button" class="conn-chip" data-category="all" aria-pressed="true">All</button><button type="button" class="conn-chip" data-category="ai" aria-pressed="false">AI &amp; voice</button><button type="button" class="conn-chip" data-category="email" aria-pressed="false">Email &amp; calendar</button><button type="button" class="conn-chip" data-category="money" aria-pressed="false">Money</button><button type="button" class="conn-chip" data-category="weather" aria-pressed="false">Weather</button><button type="button" class="conn-chip" data-category="social" aria-pressed="false">Social</button><button type="button" class="conn-chip" data-category="links" aria-pressed="false">My links</button></div>
+  <label class="conn-search"><svg class="icon" aria-hidden="true"><use href="#i-source-search"></use></svg><input id="connectionSearch" type="search" aria-label="Search connections" placeholder="Search connections"></label>
+</div>
+<output class="conn-results" id="connectionResults" role="status"></output>
+<section class="conn-group" data-section="ai"><h2>AI &amp; voice</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-claude" data-source="claude" data-group="ai" data-terms="anthropic plan" aria-labelledby="source-claude-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg></span><div><h3 id="source-claude-title">Claude</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Uses the Claude app signed in on this PC for chat and debriefs.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://claude.ai/login" target="_blank" rel="noopener noreferrer">Claude sign-in <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Open Claude Code on this PC.</li><li>Run <code>/login</code> and finish signing in in your browser.</li><li>Come back here and check the sign-in.</li></ol><div class="source-actions"><button type="button" class="source-button" id="checkClaude">Check sign-in</button></div>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+<article class="conn-card glass" id="source-openai" data-source="openai" data-group="ai" data-terms="api key model" aria-labelledby="source-openai-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg></span><div><h3 id="source-openai-title">ChatGPT</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Uses an OpenAI API model for chat and debriefs. Billed separately from a ChatGPT plan.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI API keys <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Create an API key in your OpenAI project.</li><li>Paste the key and choose a model your account can use.</li></ol><form class="conn-fields" data-ai="openai"><label>API key<input name="key" type="password" autocomplete="new-password"></label><label>Model<input name="model" list="models-openai" required autocomplete="off"></label><datalist id="models-openai"></datalist><div class="source-actions"><button type="submit" class="source-button primary">Save ChatGPT</button><button type="button" class="source-button" data-test>Test</button><button type="button" class="link conn-remove" data-remove-key>Remove key</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+<article class="conn-card glass" id="source-meta" data-source="meta" data-group="ai" data-terms="api key model" aria-labelledby="source-meta-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg></span><div><h3 id="source-meta-title">Muse</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Uses a Meta API model for chat and debriefs. Billed separately.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://dev.meta.ai" target="_blank" rel="noopener noreferrer">Meta API keys <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Sign in to the Meta developer dashboard and create an API key.</li><li>Paste the key and choose a model your account can use.</li></ol><form class="conn-fields" data-ai="meta"><label>API key<input name="key" type="password" autocomplete="new-password"></label><label>Model<input name="model" list="models-meta" required autocomplete="off"></label><datalist id="models-meta"></datalist><div class="source-actions"><button type="submit" class="source-button primary">Save Muse</button><button type="button" class="source-button" data-test>Test</button><button type="button" class="link conn-remove" data-remove-key>Remove key</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+<article class="conn-card glass" id="source-elevenlabs" data-source="elevenlabs" data-group="ai" data-terms="speech sound" aria-labelledby="source-elevenlabs-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-mic"></use></svg></span><div><h3 id="source-elevenlabs-title">ElevenLabs voice</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Uses ElevenLabs to speak Jarvis’s replies. Without it, Jarvis uses a free voice made on this PC.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener noreferrer">ElevenLabs API keys <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Create an ElevenLabs API key.</li><li>Paste the key to use your ElevenLabs voice.</li></ol><p class="small">What Jarvis says out loud is sent to ElevenLabs and uses your credits there.</p><form class="conn-fields" id="elevenForm"><label>API key<input id="elevenKey" type="password" autocomplete="new-password"></label><div class="source-actions"><button type="button" class="source-button primary" id="saveEleven">Save key</button><button type="button" class="link conn-remove" id="forgetEleven" hidden>Remove key</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="email"><h2>Email &amp; calendar</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-google" data-source="google" data-group="email" data-terms="gmail drive calendar" aria-labelledby="source-google-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><div><h3 id="source-google-title">Google via Claude</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Reads Gmail, Google Calendar and Drive through Claude, so Jarvis needs no passwords.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener noreferrer">Claude connectors <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>In Claude’s Connectors settings, connect each Google account and service you want.</li><li>Turn on Google sync here.</li></ol><p class="small">Read-only: it can never send, change or delete. What it reads goes to Claude and uses your plan, and your chosen brain sees the summary.</p><div class="conn-fields"><label class="conn-switch"><input type="checkbox" id="claudeSync" role="switch"> Sync through my Claude sign-in (read-only)</label></div>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+<article class="conn-card glass" id="source-email" data-source="email" data-group="email" data-terms="imap school outlook yahoo" aria-labelledby="source-email-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><div><h3 id="source-email-title">Other email</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Reads unread senders and subjects from accounts added with an app password. Messages stay unread.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">Google app passwords <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ul id="emails" class="conn-inline-list" aria-label="Added email accounts"></ul><ol class="conn-steps"><li>Create an app password with your mail provider. Your normal password will not work.</li><li>Enter the email address, the app password and the provider’s IMAP host.</li></ol><p class="small">Google app passwords need 2-Step Verification. Many school and work accounts switch app passwords off. For Gmail, Google sync above is easier.</p><form id="addEmail" class="conn-fields"><label>Email address<input name="address" type="email" placeholder="you@example.com" required></label><label>App password<input name="password" type="password" required autocomplete="new-password"></label><label>IMAP host<input name="host" placeholder="imap.gmail.com"></label><div class="source-actions"><button type="submit" class="source-button primary">Add account</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+<article class="conn-card glass" id="source-ical" data-source="ical" data-group="email" data-terms="ics events" aria-labelledby="source-ical-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span><div><h3 id="source-ical-title">Calendar feed</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Reads upcoming events from a calendar’s secret iCal address.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="source-actions conn-external"><a class="source-link" href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener noreferrer">Google Calendar settings <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>In calendar settings, pick your calendar, then open Integrate calendar.</li><li>Copy the secret address in iCal format and paste it here.</li></ol><form class="conn-fields" data-save="calendar_url"><label>Secret iCal address<input id="calendar" type="password" autocomplete="off" required></label><div class="source-actions"><button type="submit" class="source-button primary">Save calendar</button><button type="button" class="link conn-remove" data-clear>Remove calendar</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="money"><h2>Money</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-manual" data-source="manual" data-group="money" data-terms="bank checking savings cash card" aria-labelledby="source-manual-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-funds"></use></svg></span><div><h3 id="source-manual-title">Manual accounts</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Uses the balances and entries you record in My Money.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="manual">Open My Money</button></div>
+</article>
+<article class="conn-card glass" id="source-csv" data-source="csv" data-group="money" data-terms="bank statement" aria-labelledby="source-csv-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-brief"></use></svg></span><div><h3 id="source-csv-title">CSV statement import</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Brings in transactions from a statement file your bank lets you download.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="csv">Open CSV import</button></div>
+</article>
+<article class="conn-card glass" id="source-wallet" data-source="wallet" data-group="money" data-terms="bitcoin ethereum" aria-labelledby="source-wallet-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg></span><div><h3 id="source-wallet-title">Crypto wallets</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Tracks balances from public wallet addresses. Watch only.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="wallet">Open wallets</button></div>
+</article>
+</div></section>
+<section class="conn-group" data-section="weather"><h2>Weather</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-weather" data-source="weather" data-group="weather" data-terms="forecast" aria-labelledby="source-weather-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg></span><div><h3 id="source-weather-title">Weather</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Gets the current forecast for your city.</p>
+  <p class="conn-issue" hidden></p>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Enter a city and save it.</li></ol><form class="conn-fields" data-save="city"><label>City<input id="city" placeholder="Austin" required></label><div class="source-actions"><button type="submit" class="source-button primary">Save city</button><button type="button" class="link conn-remove" data-clear>Remove city</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="social"><h2>Social</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-youtube" data-source="youtube" data-group="social" data-terms="video channel" aria-labelledby="source-youtube-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-social"></use></svg></span><div><h3 id="source-youtube-title">YouTube</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Channel activity and counts in Social accounts.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="youtube">Open Social accounts</button></div>
+</article>
+<article class="conn-card glass" id="source-tiktok" data-source="tiktok" data-group="social" data-terms="video" aria-labelledby="source-tiktok-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-social-tiktok"></use></svg></span><div><h3 id="source-tiktok-title">TikTok</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Profile activity and counts in Social accounts.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="tiktok">Open Social accounts</button></div>
+</article>
+<article class="conn-card glass" id="source-digest" data-source="digest" data-group="social" data-terms="meta messenger muse" aria-labelledby="source-digest-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-social-at"></use></svg></span><div><h3 id="source-digest-title">Instagram &amp; Facebook</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">Reads Instagram, Facebook and Messenger updates from a Muse digest email. Needs Google sync.</p>
+  <p class="conn-issue" hidden></p>
+  <details class="conn-setup"><summary><span>Set up</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <ol class="conn-steps"><li>Ask Muse to email your connected inbox with the subject “Muse digest”.</li><li>Enter the sender address from that email.</li></ol><form class="conn-fields" data-save="digest_from"><label>Digest sender address<input id="digest" type="email" placeholder="digest@example.com" required></label><div class="source-actions"><button type="submit" class="source-button primary">Save sender</button><button type="button" class="link conn-remove" data-clear>Remove sender</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="links"><h2>My links</h2><div class="conn-grid">
+<article class="conn-card glass conn-quicklinks" id="source-links" data-source="links" data-group="links" data-terms="bookmarks" aria-labelledby="source-links-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-source-link"></use></svg></span><div><h3 id="source-links-title">Saved quick links</h3></div></header>
+  <p class="conn-copy">Your own bookmarks, such as your bank or school portal.</p>
+  <p class="conn-issue" hidden></p>
+  <ul class="conn-inline-list" id="quickLinks" aria-label="Saved links"></ul>
+  <details class="conn-setup"><summary><span>Add a link</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <form class="conn-fields" id="addLink"><label>Link name<input name="name" placeholder="School portal" maxlength="40" required></label><label>Web address<input name="url" placeholder="https://school.example" required></label><div class="source-actions"><button type="submit" class="source-button primary">Add link</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="preferences"><h2>Preferences</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-preferences" data-source="preferences" data-group="preferences" data-terms="priority important reminder" aria-labelledby="source-preferences-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span><div><h3 id="source-preferences-title">Inbox &amp; debrief preferences</h3></div></header>
+  <p class="conn-copy">Choose what rises to the top of Inbox and when to get your daily reminder.</p>
+  <p class="conn-issue" hidden></p>
+  <details class="conn-setup"><summary><span>Edit preferences</span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary><div class="conn-setup-body">
+    <form class="conn-fields" id="preferences"><label>Priority senders or words (comma or new line)<textarea id="priority" rows="3"></textarea></label><label>Daily debrief time (this page must be open)<input id="time" type="time"></label><div class="source-actions"><button type="submit" class="source-button primary">Save preferences</button></div></form>
+    <p class="small conn-feedback" role="status" hidden></p>
+  </div></details>
+</article>
+</div></section>
+<section class="conn-group" data-section="local"><h2>On this PC</h2><div class="conn-grid">
+<article class="conn-card glass" id="source-memory" data-source="memory" data-group="local" data-terms="obsidian notes vault" aria-labelledby="source-memory-title">
+  <header class="conn-card-head"><span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span><div><h3 id="source-memory-title">Memory folder</h3><span class="conn-status"></span></div></header>
+  <p class="conn-copy">The folder on this PC where Jarvis reads and saves notes.</p>
+  <p class="conn-issue" hidden></p>
+  <div class="conn-managed source-actions"><button type="button" class="source-button" data-open="memory">Open Memory bank</button></div>
+</article>
+</div></section>
+<div class="conn-empty glass" id="connectionEmpty" hidden><h2>No matches</h2><p class="conn-copy">Try another search or clear your filters.</p><button type="button" id="clearConnections" class="source-button">Clear filters</button></div>
+<p class="small conn-storage">Keys and app passwords are stored as plain text in Jarvis’s local <code>data</code> folder. There is no bank sign-in: Jarvis never connects to your bank. When you ask for a debrief, Jarvis sends email subjects, events and your About me text to the brain you picked.</p>
+</section>
+<section id="inbox" class="inbox-screen" aria-labelledby="inboxTitle" hidden>
+<header class="page-heading">
+  <div class="inbox-sync">
+    <h1 id="inboxTitle">Inbox</h1>
+    <p class="page-intro" id="inboxLastSync" hidden>Last synced <time id="inboxSynced"></time></p>
+    <p class="page-intro" id="inboxNever">Inbox hasn’t synced yet.</p>
+    <p class="inbox-sync-note">Refresh may take a while. Google sync uses your Claude plan.</p>
+  </div>
+  <button class="primary source-button" id="inboxRefresh" type="button"><svg class="icon" aria-hidden="true"><use href="#i-social-refresh"></use></svg><span>Refresh</span></button>
+</header>
+<div class="glass inbox-state" id="inboxState" hidden>
+  <div role="status" aria-atomic="true"><h2 id="inboxStateTitle"></h2><p id="inboxStateMessage"></p></div>
+  <div class="source-actions" id="inboxSetupActions" hidden><button class="primary source-button" type="button" data-email-setup>Open email connections</button></div>
+</div>
+<div id="inboxContent" aria-busy="false" hidden>
+  <section class="inbox-group glass" aria-labelledby="inboxImportantTitle">
+    <header class="inbox-group-head"><h2 id="inboxImportantTitle">Important</h2><span class="inbox-count" id="importantCount"></span></header>
+    <ol class="inbox-list" id="importantRows" aria-label="Important unread messages"></ol>
+    <p class="inbox-group-empty" id="noneImportant" hidden>No important unread messages.</p>
+  </section>
+  <details class="inbox-other glass" id="otherGroup">
+    <summary><span class="inbox-other-title">Everything else</span><span class="inbox-count" id="otherCount"></span><svg class="icon" aria-hidden="true"><use href="#i-source-chevron"></use></svg></summary>
+    <ol class="inbox-list" id="otherRows" aria-label="Other unread messages"></ol>
+    <p class="inbox-group-empty" id="noneOther" hidden>No other unread messages.</p>
+  </details>
+  <p class="small" id="inboxShown" hidden></p>
+</div>
+<p class="small" id="inboxFeedback" role="status"></p>
+</section>
+<template id="messageRow">
+  <li class="inbox-row">
+    <div class="inbox-message"><p class="inbox-sender"></p><h3 class="inbox-subject"></h3><p class="inbox-excerpt" hidden></p><span class="inbox-reason"></span></div>
+    <div class="inbox-meta"><time></time><span></span></div>
+    <div class="source-actions">
+      <label><span>Sender priority</span><select><option value="auto">Automatic</option><option value="important">Always important</option><option value="muted">Not important</option></select></label>
+      <a class="source-link" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </li>
+</template>
+        <section id="missions" class="mission-screen" aria-labelledby="missionsTitle" hidden>
+          <header class="page-heading"><div><p class="mission-kicker">Production board</p><h1 id="missionsTitle">Missions</h1><p class="mission-intro-copy">Review ideas and scripts before moving them into production.</p></div></header>
+          <p class="mission-status" data-mission-status role="status" aria-live="polite" hidden></p>
+          <button type="button" class="mission-retry" data-mission-retry hidden>Refresh missions</button>
+          <div class="mission-notice glass" data-mission-guard role="status" hidden></div>
+          <div class="mission-notice glass" data-mission-job-error role="status" hidden></div>
+          <div data-mission-content class="mission-flow" hidden>
+            <header class="mission-hero glass">
+              <div class="mission-hero-intro">
+                <span class="mission-icon"><svg class="icon" aria-hidden="true"><use href="#i-mission-board"></use></svg></span>
+                <div><h2 data-film-name>Short films</h2><p data-film-goal></p></div>
+              </div>
+              <div class="mission-run">
+                <button type="button" class="primary" data-run-pass>Run a pass</button>
+                <p class="mission-last-run" data-last-run></p>
+              </div>
+            </header>
+            <div class="mission-permission glass">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <p><strong>Always asks first.</strong> Ideas wait for your OK. Approving a script saves it to your vault. These tools never post, buy, or send anything.</p>
+            </div>
+            <div class="mission-board" role="group" aria-label="Short films production pipeline">
+              <div class="mission-column glass" role="group" aria-labelledby="missionIdeasTitle" data-stage="ideas">
+                <header class="panel-heading"><h3 id="missionIdeasTitle" tabindex="-1">Ideas</h3><span class="mission-chip" data-stage-count></span></header>
+                <p class="mission-empty" data-stage-empty>No ideas yet. Run a pass to get started.</p>
+                <div class="mission-card-list" data-stage-cards></div>
+              </div>
+              <div class="mission-column glass" role="group" aria-labelledby="missionScriptsTitle" data-stage="scripts">
+                <header class="panel-heading"><h3 id="missionScriptsTitle" tabindex="-1">Scripts to review</h3><span class="mission-chip" data-stage-count></span></header>
+                <p class="mission-empty" data-stage-empty>No scripts in review. Approve an idea to try a draft.</p>
+                <div class="mission-card-list" data-stage-cards></div>
+              </div>
+              <div class="mission-column glass" role="group" aria-labelledby="missionApprovedTitle" data-stage="approved">
+                <header class="panel-heading"><h3 id="missionApprovedTitle" tabindex="-1">Approved</h3><span class="mission-chip" data-stage-count></span></header>
+                <p class="mission-empty" data-stage-empty>Approved scripts will appear here with their vault path.</p>
+                <div class="mission-card-list" data-stage-cards></div>
+              </div>
+            </div>
+            <div class="mission-settings">
+              <form class="mission-style glass" data-film-style-form>
+                <header class="panel-heading"><h3><label for="missionFilmStyle">Style and niche</label></h3></header>
+                <p class="small" id="missionFilmStyleHint">These notes guide the Scout and Writer.</p>
+                <textarea id="missionFilmStyle" name="style" rows="3" maxlength="3000" placeholder="A tone, pace, or type of story to try" aria-describedby="missionFilmStyleHint"></textarea>
+                <button type="submit">Save style</button>
+              </form>
+              <article class="mission-review glass">
+                <header class="panel-heading"><h3>Script approvals</h3></header>
+                <div class="mission-meter-heading"><span id="missionReviewLabel">Saved to the vault</span><strong data-review-percent></strong></div>
+                <div class="mission-meter" data-review-meter aria-labelledby="missionReviewLabel" aria-valuemin="0" aria-valuemax="100" aria-describedby="missionReviewCaption"><span></span></div>
+                <p class="small" id="missionReviewCaption" data-review-caption></p>
+              </article>
+            </div>
+            <div class="mission-upcoming" data-mission-upcoming></div>
+          </div>
+        </section>
+
+        <section id="board" class="utility-screen" aria-labelledby="boardHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="boardHeading" tabindex="-1">Board</h1>
+              <p class="page-intro">Your week out loud, and how your game is doing.</p>
+            </div>
+          </header>
+          <p id="boardError" class="board-panel glass" role="status" hidden>Couldn’t load this page.</p>
+
+          <section class="board-panel glass" aria-labelledby="boardMeetingTitle">
+            <div class="board-head">
+              <h2 id="boardMeetingTitle">Sunday board meeting</h2>
+              <p id="boardDate" class="board-meta"></p>
+            </div>
+            <p id="boardText" class="board-report"></p>
+            <div class="board-actions">
+              <button type="button" class="primary board-button" id="boardPlay" hidden>Read it to me</button>
+              <button type="button" class="board-button" id="boardStop" hidden>Stop</button>
+              <button type="button" class="board-button" id="boardHold">Hold one now</button>
+              <p id="boardNext" class="board-meta"></p>
+            </div>
+            <details id="boardOldFold" hidden>
+              <summary>Earlier meetings</summary>
+              <ul id="boardOld" class="board-old"></ul>
+            </details>
+          </section>
+
+          <section class="board-panel glass" aria-labelledby="gameTitle">
+            <h2 id="gameTitle">Your game</h2>
+            <form id="gameAdd" class="board-form" hidden>
+              <label class="wide">Your game’s link or place ID<input id="gamePlace" inputmode="url" autocomplete="off" required></label>
+              <button type="submit" class="primary board-button">Add game</button>
+            </form>
+            <div id="gameBody" class="board-panel-body" hidden>
+              <p id="gameStatus" class="board-meta"></p>
+              <h3>What did you change?</h3>
+              <form id="gameChangeForm" class="board-form">
+                <label class="wide">Change<input id="gameChange" maxlength="200" autocomplete="off" required></label>
+                <label>Date<input id="gameChangeDay" type="date"></label>
+                <button type="submit" class="primary board-button">Add change</button>
+              </form>
+              <p id="gameNoChanges" class="board-meta">Add a change and Jarvis compares the week before it with the week after.</p>
+              <ul id="gameChanges" class="board-changes"></ul>
+              <h3>A day’s numbers</h3>
+              <form id="gameNumbers" class="board-form">
+                <label>Date<input id="gameDay" type="date"></label>
+                <label>Visits<input id="gameVisits" inputmode="numeric" autocomplete="off"></label>
+                <label>Minutes per visit<input id="gameMinutes" inputmode="decimal" autocomplete="off"></label>
+                <label>Came back %<input id="gameReturned" inputmode="decimal" autocomplete="off"></label>
+                <button type="submit" class="board-button">Save</button>
+              </form>
+              <details id="gameDaysFold" hidden>
+                <summary>Saved days</summary>
+                <ul id="gameDays" class="board-days"></ul>
+              </details>
+              <div class="board-actions">
+                <button type="button" class="board-button" id="gameRefresh">Check Roblox now</button>
+                <button type="button" class="board-button board-quiet" id="gameRemove">Remove game</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="clips" class="utility-screen" aria-labelledby="clipsHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="clipsHeading" tabindex="-1">Clips</h1>
+              <p class="page-intro">Put in a gameplay recording and Jarvis cuts the best parts into short videos.</p>
+            </div>
+          </header>
+          <p id="clipsError" class="clips-panel glass" role="status" hidden>Couldn’t load your clips. Trying again.</p>
+
+          <div class="clips-top">
+            <section class="clips-panel glass" aria-labelledby="clipsDropTitle">
+              <h2 id="clipsDropTitle">Drop a recording here</h2>
+              <p id="clipsDrop" class="clips-path"></p>
+              <p class="clips-meta">Anything saved into that folder is picked up on its own. Nothing is posted until you check it off, so listen for other people’s voices first.</p>
+              <p class="clips-rule">Clips run 25 to 30 seconds. Siege only gets one for a round with 3 or more kills, or a great one-tap.</p>
+              <form id="clipsNameForm" class="clips-gamer">
+                <label for="clipsGamertag">Your Siege name</label>
+                <input id="clipsGamertag" maxlength="31" autocomplete="off" spellcheck="false">
+                <button type="submit" class="clips-button">Save</button>
+              </form>
+              <div class="clips-reel" id="clipsReel">
+                <h3>Weekly highlight reel</h3>
+                <p id="clipsReelNote" class="clips-meta"></p>
+                <button type="button" class="clips-button" id="clipsReelMake">Make this week&rsquo;s reel</button>
+              </div>
+              <div class="clips-actions">
+                <button type="button" class="primary clips-button" id="clipsOpenDrop">Open drop folder</button>
+                <button type="button" class="clips-button" id="clipsOpenReady">Open finished clips</button>
+              </div>
+            </section>
+            <section class="clips-panel clips-test glass" aria-labelledby="clipsTestTitle">
+              <h2 id="clipsTestTitle">Trying right now</h2>
+              <p id="clipsTestText" class="clips-test-text"></p>
+              <p id="clipsTestMeta" class="clips-meta" hidden></p>
+            </section>
+          </div>
+
+          <section class="clips-panel glass" id="autoPanel" aria-labelledby="autoTitle">
+            <h2 id="autoTitle">Auto-send Siege clips to TikTok</h2>
+            <p class="clips-meta">Jarvis puts a few Siege clips a day in your TikTok inbox on its own. Nothing goes public: you open TikTok, pick the sound and tap Post.</p>
+            <label class="auto-row"><input type="checkbox" id="autoOn"> <span>Send clips automatically</span></label>
+            <label class="auto-row"><span>Clips per day</span> <input type="number" id="autoPerDay" min="1" max="5" inputmode="numeric"></label>
+            <p id="autoStatus" class="clips-meta" role="status"></p>
+            <p id="autoTodo" class="auto-todo" hidden></p>
+          </section>
+
+          <section class="clips-panel glass" aria-labelledby="clipsMadeTitle">
+            <h2 id="clipsMadeTitle">Your clips</h2>
+            <p id="clipsEmpty" class="clips-meta" hidden>None yet. Pick a recording below or drop one in the folder.</p>
+            <div id="clipsJobs" class="clips-jobs"></div>
+          </section>
+
+          <section class="clips-panel glass" aria-labelledby="clipsRecordingsTitle">
+            <h2 id="clipsRecordingsTitle">Recordings on this PC</h2>
+            <p id="clipsNoRecordings" class="clips-meta" hidden>No recordings were found in your Videos folder.</p>
+            <ul id="clipsRecordings" class="clips-recordings"></ul>
+            <details id="clipsOlderFold" hidden>
+              <summary>Older recordings</summary>
+              <ul id="clipsOlder" class="clips-recordings"></ul>
+            </details>
+          </section>
+        </section>
+
+        <section id="brain" class="utility-screen" aria-labelledby="brainHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="brainHeading" tabindex="-1">Jarvis&rsquo;s brain</h1>
+              <p class="page-intro">What Jarvis notices, thinks and knows, and how free it is to act. It never posts, spends or sends on its own.</p>
+            </div>
+          </header>
+          <section class="glass mind-panel" aria-labelledby="brainLevelTitle">
+            <h2 id="brainLevelTitle">How free is it?</h2>
+            <div id="brainLevels" class="mind-levels" role="radiogroup" aria-label="Autonomy"></div>
+          </section>
+          <div class="mind-grid">
+            <section class="glass mind-panel mind-wide" aria-labelledby="brainThoughtTitle">
+              <h2 id="brainThoughtTitle">Today&rsquo;s thought</h2>
+              <p id="brainThought" class="mind-quote"></p>
+              <p id="brainWhen" class="mind-dim"></p>
+              <button type="button" class="mind-button" id="brainThink">Think now</button>
+              <p id="brainError" class="mind-dim" role="status"></p>
+            </section>
+            <section class="glass mind-panel" aria-labelledby="brainNoticeTitle">
+              <h2 id="brainNoticeTitle">What I&rsquo;m noticing</h2>
+              <ul id="brainNotice" class="mind-list"></ul>
+            </section>
+            <section class="glass mind-panel" aria-labelledby="brainKnowTitle">
+              <h2 id="brainKnowTitle">What I know</h2>
+              <ul id="brainKnows" class="mind-tiles"></ul>
+              <p id="brainAsk" class="mind-dim"></p>
+            </section>
+            <section class="glass mind-panel mind-wide" aria-labelledby="brainPastTitle">
+              <details>
+                <summary id="brainPastTitle">Past thoughts</summary>
+                <ul id="brainPast" class="mind-list"></ul>
+              </details>
+            </section>
+          </div>
+        </section>
+
+        <section id="roadmap" class="utility-screen" aria-labelledby="roadmapHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="roadmapHeading" tabindex="-1">Roadmap</h1>
+              <p class="page-intro">Four tracks for building Jarvis. Check in on each once a week.</p>
+            </div>
+          </header>
+          <section id="roadmapMap" class="glass road-map" aria-label="Roadmap map"></section>
+          <h2 class="road-sub">Details and check-ins</h2>
+          <div id="roadmapTracks" class="mind-tracks"></div>
+        </section>
+
+        <section id="pitch" class="utility-screen" aria-labelledby="pitchHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="pitchHeading" tabindex="-1">Pitch desk</h1>
+              <p class="page-intro">Creators you could clip for. Jarvis drafts the message; you read it and send it yourself.</p>
+            </div>
+          </header>
+          <section class="glass pitch-panel" aria-labelledby="pitchNextTitle">
+            <h2 id="pitchNextTitle">Do this next</h2>
+            <p id="pitchNext" class="pitch-next"></p>
+            <ol id="pitchFunnel" class="pitch-funnel" aria-label="Where each creator is"></ol>
+            <p id="pitchRate" class="pitch-dim"></p>
+          </section>
+          <section class="glass pitch-panel" aria-labelledby="pitchAddTitle">
+            <h2 id="pitchAddTitle">Add a creator</h2>
+            <form id="pitchAdd" class="pitch-form">
+              <label>Name <input id="pitchName" type="text" maxlength="80" required autocomplete="off"></label>
+              <label>Where <input id="pitchWhere" type="text" maxlength="40" placeholder="YouTube, Twitch, TikTok" autocomplete="off"></label>
+              <label>Link <input id="pitchLink" type="url" maxlength="200" placeholder="https://" autocomplete="off"></label>
+              <label class="pitch-wide">What they make (one real detail helps the pitch) <input id="pitchNote" type="text" maxlength="400" placeholder="Weekly 1-hour podcast about retro games, almost no Shorts" autocomplete="off"></label>
+              <button type="submit" class="pitch-button">Add</button>
+            </form>
+            <p id="pitchAddMsg" class="pitch-dim" role="status"></p>
+            <details class="pitch-find">
+              <summary>Who is a good fit?</summary>
+              <ul>
+                <li>Small to mid creators (about 2K to 100K followers) with long videos, a podcast or streams.</li>
+                <li>They post a video or more each week, but their Shorts, Reels or TikTok are thin or missing.</li>
+                <li>Their long videos have clear moments: a joke, a big reaction, a sharp tip.</li>
+                <li>Skip big channels (they have editors) and anyone who has not posted in a month.</li>
+              </ul>
+            </details>
+          </section>
+          <section class="glass pitch-panel" aria-labelledby="pitchOfferTitle">
+            <details>
+              <summary id="pitchOfferTitle">Your offer</summary>
+              <form id="pitchOffer" class="pitch-form">
+                <label class="pitch-wide">What you offer <textarea id="pitchOfferText" rows="3" maxlength="600"></textarea></label>
+                <label>Price after the free samples <input id="pitchPrice" type="text" maxlength="80" placeholder="Leave empty until you decide"></label>
+                <label>Plan A for the proposal page <input id="pitchPlanA" type="text" maxlength="140" placeholder="Example: 8 clips a month, price you choose"></label>
+                <label>Plan B for the proposal page <input id="pitchPlanB" type="text" maxlength="140" placeholder="Example: 16 clips a month, price you choose"></label>
+                <button type="submit" class="pitch-button">Save offer</button>
+              </form>
+            </details>
+          </section>
+          <div id="pitchLeads" class="pitch-leads"></div>
+          <p class="pitch-dim pitch-foot">Jarvis never sends a message. Most pitches get no reply, so keep adding creators. When someone pays, log it in <a href="#funds" data-tab-link>Revenue</a> so it counts toward the $10K.</p>
+        </section>
+
+        <section id="gazette" class="utility-screen" aria-labelledby="gazetteHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="gazetteHeading" tabindex="-1">Friday Gazette</h1>
+              <p class="page-intro">One page every Friday: the week against the $10K line, who replied, and the one thing to do next. It costs no AI usage.</p>
+            </div>
+            <button type="button" id="gazetteMake" class="pitch-button">Write it now</button>
+          </header>
+          <p id="gazetteMsg" class="pitch-dim" role="status"></p>
+          <div id="gazetteBody" class="more-stack"></div>
+        </section>
+
+        <section id="crew" class="utility-screen" aria-labelledby="crewHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="crewHeading" tabindex="-1">Crew</h1>
+              <p class="page-intro">The four newest agents. They work while you are away; none of them posts, sends or adds anyone by itself.</p>
+            </div>
+          </header>
+          <p id="crewMsg" class="pitch-dim" role="status"></p>
+          <section class="glass more-panel" aria-labelledby="crewDeskTitle">
+            <h2 id="crewDeskTitle">While you were away</h2>
+            <div id="crewDesk" class="more-stack"></div>
+          </section>
+          <section class="glass more-panel" aria-labelledby="crewProspectTitle">
+            <h2 id="crewProspectTitle">Creators the Prospector found</h2>
+            <div id="crewProspects" class="more-stack"></div>
+          </section>
+          <section class="glass more-panel" aria-labelledby="crewKitTitle">
+            <h2 id="crewKitTitle">The Roblox story kit</h2>
+            <div id="crewKit" class="more-stack"></div>
+          </section>
+          <section class="glass more-panel" aria-labelledby="crewSentryTitle">
+            <h2 id="crewSentryTitle">Watchtower</h2>
+            <div id="crewSentry" class="more-stack"></div>
+          </section>
+          <section class="glass more-panel" aria-labelledby="crewAgentsTitle">
+            <h2 id="crewAgentsTitle">Who they are</h2>
+            <div id="crewAgents" class="crew-agents"></div>
+          </section>
+        </section>
+
+        <section id="covers" class="utility-screen" aria-labelledby="coversHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="coversHeading" tabindex="-1">Cover studio</h1>
+              <p class="page-intro">Three cover ideas for a story short, and a monthly credit cap for the image model so it never runs away.</p>
+            </div>
+          </header>
+          <section class="glass more-panel" aria-labelledby="coversBudgetTitle">
+            <h2 id="coversBudgetTitle">Credit budget</h2>
+            <p id="coversBudget" class="pitch-dim"></p>
+            <div id="coversMeter" class="more-meter" role="img"><span></span></div>
+            <form id="coversSpend" class="pitch-form">
+              <label>Credits just used <input id="coversCredits" type="number" min="1" max="5000" step="1" required></label>
+              <label>What for <input id="coversNote" type="text" maxlength="80" placeholder="Night street cover"></label>
+              <button type="submit" class="pitch-button">Log it</button>
+            </form>
+            <form id="coversCapForm" class="pitch-form">
+              <label>Monthly cap (credits) <input id="coversCap" type="number" min="0" max="100000" step="1"></label>
+              <button type="submit" class="pitch-button">Save cap</button>
+            </form>
+            <p id="coversMsg" class="pitch-dim" role="status"></p>
+          </section>
+          <section class="glass more-panel" aria-labelledby="coversMakeTitle">
+            <h2 id="coversMakeTitle">Write the prompts</h2>
+            <form id="coversForm" class="pitch-form">
+              <label class="pitch-wide">Story title <input id="coversTitle" type="text" maxlength="60" placeholder="Nobody leaves after midnight" required></label>
+              <button type="submit" class="pitch-button">Make 3 prompts</button>
+            </form>
+            <div id="coversPrompts" class="more-stack"></div>
+            <p class="pitch-dim">Paste a prompt into OpenArt with GPT Image 2.5 (about 10 credits), then save the image in the covers folder.
+              <button type="button" id="coversOpen" class="pitch-link">Open the covers folder</button></p>
+          </section>
+          <section class="glass more-panel" aria-labelledby="coversShelfTitle">
+            <h2 id="coversShelfTitle">Your covers</h2>
+            <div id="coversShelf" class="more-shelf"></div>
+          </section>
+        </section>
+
+        <section id="road" class="utility-screen" aria-labelledby="roadHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="roadHeading" tabindex="-1">Road to $10K</h1>
+              <p class="page-intro">Your goal: $10,000 earned with Jarvis by the end of 2027. Only money you log counts.</p>
+            </div>
+          </header>
+          <section class="glass road-panel road-hero" aria-labelledby="roadHeroTitle">
+            <h2 id="roadHeroTitle" class="road-sr">Progress</h2>
+            <div class="road-ring" id="roadRing" role="img" aria-label="Progress toward $10,000"></div>
+            <div class="road-facts">
+              <p class="road-big" id="roadTotal"></p>
+              <p class="road-line" id="roadStatus"></p>
+              <p class="road-line" id="roadNeed"></p>
+              <p class="road-line road-dim" id="roadSources"></p>
+              <a class="road-link" href="#funds" data-tab-link="funds">Log income in Revenue</a>
+            </div>
+          </section>
+          <section class="glass road-panel road-move" aria-labelledby="roadMoveTitle">
+            <h2 id="roadMoveTitle">This week&rsquo;s one move</h2>
+            <p id="roadMove" class="road-line"></p>
+          </section>
+          <section class="glass road-panel" aria-labelledby="roadChartTitle">
+            <h2 id="roadChartTitle">Where you are against the line</h2>
+            <div id="roadChart" class="road-chart" role="img" aria-label="Chart of money earned against the straight line to the goal"></div>
+            <ol id="roadSteps" class="road-steps"></ol>
+          </section>
+          <section class="glass road-panel" aria-labelledby="roadTimeTitle">
+            <h2 id="roadTimeTitle">What your time earns</h2>
+            <p id="roadTimeSays" class="pitch-dim"></p>
+            <form id="roadTimeForm" class="pitch-form">
+              <label>Which idea <select id="roadTimeIdea"></select></label>
+              <label>Minutes spent <input id="roadTimeMinutes" type="number" min="1" max="1440" step="1" required></label>
+              <button type="submit" class="pitch-button">Log time</button>
+            </form>
+            <p id="roadTimeMsg" class="pitch-dim" role="status"></p>
+          </section>
+          <section aria-labelledby="roadIdeasTitle">
+            <h2 id="roadIdeasTitle" class="road-section-title">Ways to get there, best first</h2>
+            <div id="roadIdeas" class="road-ideas"></div>
+            <section class="glass road-panel" aria-labelledby="roadAvoidTitle">
+              <h3 id="roadAvoidTitle">Walk away from</h3>
+              <ul id="roadAvoid" class="pilot-list"></ul>
+              <p class="road-dim">The FTC keeps finding the same pattern in AI money schemes: income promises, fees up front, and few buyers who earn anything back.</p>
+            </section>
+            <p class="road-dim road-note">Figures come from public 2026 sources and the notes on each card say what is not known. None of this promises an income.</p>
+          </section>
+        </section>
+
+        <section id="pilot" class="utility-screen" aria-labelledby="pilotHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="pilotHeading" tabindex="-1">Autopilot</h1>
+              <p class="page-intro">Everything Jarvis does on its own, in one place: a stop button, what it did, and how you are doing.</p>
+            </div>
+          </header>
+          <section id="pilotBack" class="glass pilot-panel" aria-labelledby="pilotBackTitle" hidden>
+            <h2 id="pilotBackTitle">While you were away</h2>
+            <ul id="pilotBackList" class="pilot-list"></ul>
+            <button type="button" class="pilot-small" id="pilotBackOk">Got it</button>
+          </section>
+          <section class="glass pilot-panel pilot-switch" aria-labelledby="pilotSwitchTitle">
+            <div>
+              <h2 id="pilotSwitchTitle">Automatic work</h2>
+              <p id="pilotSwitchText" class="pilot-meta"></p>
+            </div>
+            <button type="button" class="pilot-big" id="pilotToggle">Pause everything</button>
+          </section>
+          <section class="glass pilot-panel" aria-labelledby="pilotTownTitle">
+            <h2 id="pilotTownTitle">Agent town: how busy</h2>
+            <p class="pilot-meta">The town studies, guesses, cuts clips and writes film ideas by itself. This sets how hard it works, and it never posts or spends anything.</p>
+            <div id="pilotLevels" class="pilot-levels" role="radiogroup" aria-label="Town level"></div>
+            <label class="pilot-check"><input type="checkbox" id="pilotIdeas"> <span>Let the Idea scout write film ideas on its own</span></label>
+            <div class="pilot-track" aria-hidden="true"><div id="pilotPlanFill" class="pilot-fill"></div></div>
+            <p id="pilotPlan" class="pilot-meta"></p>
+            <details class="pilot-details"><summary>What runs by itself</summary><ul id="pilotSchedule" class="pilot-list"></ul></details>
+          </section>
+          <div class="pilot-grid">
+            <section class="glass pilot-panel" aria-labelledby="pilotGoalTitle">
+              <h2 id="pilotGoalTitle">Today&rsquo;s goal</h2>
+              <p id="pilotGoal" class="pilot-big-number"></p>
+              <div id="pilotBars" class="pilot-bars" aria-hidden="true"></div>
+              <p id="pilotStreak" class="pilot-meta"></p>
+            </section>
+            <section class="glass pilot-panel" aria-labelledby="pilotPaceTitle">
+              <h2 id="pilotPaceTitle">Next follower milestone</h2>
+              <p id="pilotPace" class="pilot-big-number"></p>
+              <div class="pilot-track" aria-hidden="true"><div id="pilotTrack" class="pilot-fill"></div></div>
+              <p id="pilotPaceText" class="pilot-meta"></p>
+            </section>
+            <section class="glass pilot-panel" aria-labelledby="pilotWeekTitle">
+              <h2 id="pilotWeekTitle">Your week</h2>
+              <ul id="pilotWeek" class="pilot-list"></ul>
+            </section>
+            <section class="glass pilot-panel" aria-labelledby="pilotWorkTitle">
+              <h2 id="pilotWorkTitle">What is working</h2>
+              <ul id="pilotWork" class="pilot-list"></ul>
+              <ol id="pilotTop" class="pilot-list pilot-top"></ol>
+            </section>
+            <section class="glass pilot-panel" aria-labelledby="pilotHealthTitle">
+              <h2 id="pilotHealthTitle">Health check</h2>
+              <ul id="pilotHealth" class="pilot-list"></ul>
+              <button type="button" class="pilot-small" id="pilotBackup">Back up now</button>
+            </section>
+            <section class="glass pilot-panel" aria-labelledby="pilotLogTitle">
+              <h2 id="pilotLogTitle">What Jarvis did</h2>
+              <ul id="pilotLog" class="pilot-list"></ul>
+            </section>
+          </div>
+        </section>
+
+        <section id="haul" class="utility-screen" aria-labelledby="haulHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="haulHeading" tabindex="-1">Highlight haul</h1>
+              <p class="page-intro">Every highlight Jarvis has cut, collected. The rarer the play, the brighter the card.</p>
+            </div>
+          </header>
+          <div id="haulStats" class="haul-stats"></div>
+          <p id="haulNote" class="haul-note" role="status"></p>
+          <div id="haulChips" class="haul-chips" role="group" aria-label="Filter cards"></div>
+          <article class="glass money-panel"><div id="haulBody" class="clip-cards"><p class="money-copy">Opening your cards…</p></div></article>
+        </section>
+
+        <section id="research" class="utility-screen" aria-labelledby="researchHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="researchHeading" tabindex="-1">Research</h1>
+              <p class="page-intro">What Jarvis is learning about your films and games.</p>
+            </div>
+          </header>
+
+          <section id="researchBrain" class="research-brain research-panel glass" aria-labelledby="researchBrainTitle" hidden>
+            <header class="research-brain-head">
+              <h2 id="researchBrainTitle">What Jarvis believes</h2>
+              <p id="researchBrainUnchecked" class="research-meta" hidden></p>
+            </header>
+
+            <div class="research-brain-highlights">
+              <section class="research-brain-testing" aria-labelledby="researchBrainTestTitle">
+                <h3 id="researchBrainTestTitle">Testing now</h3>
+                <p id="researchBrainTestText" class="research-brain-test-text" hidden></p>
+                <p id="researchBrainWaiting" hidden></p>
+                <div id="researchBrainProgress" class="research-brain-progress" hidden>
+                  <progress id="researchBrainMeter" aria-label="Videos counted for this test"></progress>
+                  <div class="research-brain-progress-meta">
+                    <p id="researchBrainCounted"></p>
+                    <p id="researchBrainSince" hidden></p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="research-brain-results" aria-labelledby="researchBrainWorksTitle">
+                <header class="research-brain-results-head">
+                  <h3 id="researchBrainWorksTitle">What works on your videos</h3>
+                  <span id="researchBrainWorksCount" class="research-count"></span>
+                </header>
+                <p id="researchBrainWorksEmpty" class="research-meta" hidden>Jarvis will keep using ideas that help your videos get more views.</p>
+                <div id="researchBrainSpotlight" class="research-brain-spotlight" hidden>
+                  <p id="researchBrainWorksText"></p>
+                  <p id="researchBrainWorksScore" class="research-brain-score" hidden></p>
+                </div>
+                <details id="researchBrainWorks" class="research-fold research-in-panel" hidden>
+                  <summary>See results and sources</summary>
+                  <ul id="researchBrainWorksList" class="research-fold-content research-brain-list"></ul>
+                </details>
+              </section>
+            </div>
+
+            <div id="researchBrainBeliefs" class="research-brain-beliefs">
+              <details class="research-fold">
+                <summary><span>Backed by research</span><span id="researchBrainBackedCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p class="research-meta">Jarvis found evidence for these. Video ideas still need a test on your videos.</p>
+                  <ul id="researchBrainBackedList" class="research-brain-list"></ul>
+                </div>
+              </details>
+              <details class="research-fold">
+                <summary><span>Still unsure</span><span id="researchBrainUnsureCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p class="research-meta">Jarvis will check these again as more evidence comes in.</p>
+                  <ul id="researchBrainUnsureList" class="research-brain-list"></ul>
+                </div>
+              </details>
+              <details class="research-fold">
+                <summary><span>Dropped</span><span id="researchBrainDroppedCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p class="research-meta">Jarvis found these were wrong or didn’t help your videos.</p>
+                  <ul id="researchBrainDroppedList" class="research-brain-list"></ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section id="researchGrowth" class="research-brain research-panel glass" aria-labelledby="researchGrowthTitle" hidden>
+            <header class="research-brain-head">
+              <h2 id="researchGrowthTitle">Learning from you</h2>
+              <button type="button" class="research-button" id="researchStudy">Study my best videos</button>
+            </header>
+            <div class="research-brain-beliefs">
+              <details class="research-fold">
+                <summary><span>Your videos that took off</span><span id="researchHitsCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p class="research-meta">What Jarvis thinks was different. These are guesses until another video shows it.</p>
+                  <ul id="researchHitsList" class="research-brain-list"></ul>
+                </div>
+              </details>
+              <details class="research-fold">
+                <summary><span>Jarvis’s guesses</span><span id="researchBetsCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p id="researchBetsScore" class="research-meta"></p>
+                  <ul id="researchBetsList" class="research-brain-list"></ul>
+                </div>
+              </details>
+              <details class="research-fold">
+                <summary><span>Asked for, not built yet</span><span id="researchWishesCount" class="research-count"></span></summary>
+                <div class="research-fold-content">
+                  <p class="research-meta">Things you asked Jarvis for that it couldn’t do, most asked first.</p>
+                  <ul id="researchWishesList" class="research-brain-list"></ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <div class="research-panel research-run glass" role="group" aria-labelledby="researchRunTitle">
+            <div>
+              <h2 id="researchRunTitle">Daily research</h2>
+              <p id="researchRunState" class="research-state" role="status" data-tone="quiet">Loading research…</p>
+              <p id="researchLastRun" class="research-meta" hidden></p>
+            </div>
+            <div class="research-controls">
+              <label class="research-toggle">
+                <input type="checkbox" id="researchDaily" disabled> Run daily
+              </label>
+              <button class="primary research-button" type="button" id="researchNow" aria-disabled="true">Research now</button>
+            </div>
+            <p id="researchRunError" class="research-message" data-tone="error" role="status" hidden></p>
+            <p id="researchGuard" class="research-message" data-tone="wait" hidden></p>
+            <div id="researchLoadError" class="research-message research-retry" data-tone="error" hidden>
+              <p id="researchLoadMessage" role="status"></p>
+              <button type="button" class="research-button" id="researchReload">Retry loading</button>
+            </div>
+          </div>
+
+          <div id="researchContent" class="research-content" hidden>
+            <div class="research-group" role="group" aria-labelledby="researchVideoTitle">
+              <h2 id="researchVideoTitle">Video breakdowns</h2>
+              <div id="researchVideos" class="research-latest"></div>
+              <p id="researchVideoEmpty" class="research-panel research-meta glass" hidden></p>
+              <details id="researchRecipe" class="research-fold glass" hidden>
+                <summary>What the popular videos have in common</summary>
+                <div id="researchRecipeContent" class="research-fold-content research-recipe"></div>
+              </details>
+              <details id="researchVideoHistory" class="research-fold glass" hidden>
+                <summary><span>Earlier breakdowns</span><span id="researchVideoCount" class="research-count"></span></summary>
+                <div id="researchVideoHistoryList" class="research-fold-content research-latest research-video-history"></div>
+              </details>
+            </div>
+
+            <div class="research-group" role="group" aria-labelledby="researchLatestTitle">
+              <h2 id="researchLatestTitle">What I learned</h2>
+              <div id="researchLatest" class="research-latest"></div>
+              <div id="researchEmpty" class="research-panel glass" hidden>
+                <h3 id="researchEmptyTitle">No findings yet</h3>
+                <p id="researchEmptyCopy" class="research-meta"></p>
+              </div>
+              <details id="researchHistory" class="research-fold glass" hidden>
+                <summary><span>Earlier research</span><span id="researchHistoryCount" class="research-count"></span></summary>
+                <div id="researchHistoryList" class="research-fold-content research-history"></div>
+              </details>
+            </div>
+
+            <div class="research-group" role="group" aria-labelledby="researchActivityTitle">
+              <h2 id="researchActivityTitle">Research activity</h2>
+              <div class="research-activity">
+                <article class="research-panel glass">
+                  <h3>YouTube transcripts</h3>
+                  <p id="researchCollectorState" class="research-state"></p>
+                  <p id="researchCollectorLast" class="research-meta" hidden></p>
+                  <p id="researchCollectorRetry" class="research-meta" hidden></p>
+                  <dl id="researchCollectorCounts" class="research-counts"></dl>
+                </article>
+                <article class="research-panel glass">
+                  <h3>Rule changes</h3>
+                  <p id="researchWatchState" class="research-state"></p>
+                  <p id="researchWatchLast" class="research-meta" hidden></p>
+                  <details id="researchWatchDetails" class="research-fold research-in-panel" hidden>
+                    <summary>See changes</summary>
+                    <div id="researchWatchList" class="research-fold-content research-rules"></div>
+                  </details>
+                </article>
+              </div>
+              <div id="researchTopics" class="research-topics glass" role="group" aria-label="Research topics"></div>
+              <details id="researchNotes" class="research-fold glass" hidden>
+                <summary><span>Research notes</span><span id="researchNotesCount" class="research-count"></span></summary>
+                <div id="researchNotesList" class="research-fold-content research-notes"></div>
+              </details>
+            </div>
+          </div>
+
+          <template id="researchEntry">
+            <article class="research-entry">
+              <header class="research-entry-head">
+                <h3 data-research-topic></h3>
+                <div data-research-date class="research-meta"></div>
+              </header>
+              <div data-research-try class="research-try" hidden>
+                <h4>Try this</h4>
+                <p></p>
+              </div>
+              <ul data-research-findings class="research-findings"></ul>
+            </article>
+          </template>
+        </section>
+
+        <section id="agents" class="mission-screen" aria-labelledby="agentsTitle" hidden>
+          <header class="page-heading"><div><p class="mission-kicker">Mission team</p><h1 id="agentsTitle">Agents</h1><p class="mission-intro-copy">See what each agent did last, what it needs, and which model tier it uses.</p></div></header>
+          <article class="glass town" aria-labelledby="townTitle">
+            <header class="town-head"><div><h2 id="townTitle">Agent town</h2><p>Agents read the library before they work and add what they learn to it.</p></div><p id="townStatus" role="status"></p><button type="button" id="townWalk" class="primary" aria-pressed="false">Morning walk</button></header>
+            <div class="town-body">
+              <div class="town-map">
+                <div class="town-view">
+                  <canvas id="townCanvas" tabindex="0" role="application" aria-label="Agent town. Arrow keys walk, plus and minus zoom, Q and E turn, 0 shows the whole town."></canvas>
+                  <div class="town-camera" role="group" aria-label="Camera">
+                    <button type="button" id="townIn" aria-label="Zoom in" title="Zoom in">+</button>
+                    <button type="button" id="townOut" aria-label="Zoom out" title="Zoom out">−</button>
+                    <button type="button" id="townWhole">Whole town</button>
+                  </div>
+                </div>
+                <p id="townSays" class="town-says" role="status" hidden></p>
+                <p class="town-hint">Tap the ground to walk. Tap a building to visit it, or an agent to hear what it did. Drag to turn.<span> Arrow keys walk too.</span></p>
+                <div id="townPlaces" class="town-places" role="group" aria-label="Places in the town"></div>
+              </div>
+              <div class="town-side">
+                <div id="townPlace" class="town-place" aria-live="polite"></div>
+                <form id="townTeach" class="town-teach">
+                  <label for="townLesson">Teach every agent</label>
+                  <input id="townLesson" maxlength="200" autocomplete="off" placeholder="Never open a video with a greeting">
+                  <button type="submit" class="primary">Add to library</button>
+                </form>
+              </div>
+            </div>
+          </article>
+          <p class="mission-status" data-mission-status role="status" aria-live="polite" hidden></p>
+          <button type="button" class="mission-retry" data-mission-retry hidden>Refresh agents</button>
+          <div class="mission-notice glass" data-mission-guard role="status" hidden></div>
+          <div class="mission-notice glass" data-mission-job-error role="status" hidden></div>
+          <div data-mission-content class="mission-flow" hidden>
+            <header class="mission-hero glass">
+              <div class="mission-hero-intro">
+                <span class="mission-icon"><svg class="icon" aria-hidden="true"><use href="#i-agent-team"></use></svg></span>
+                <div><h2>Agent team</h2><p>Roles across the missions and workspace.</p></div>
+              </div>
+              <p class="mission-team-summary" data-agent-summary aria-live="polite"></p>
+            </header>
+            <div class="mission-permission glass">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <p><strong>Always asks first.</strong> Agents make drafts for your review. They never post, buy, or send anything.</p>
+            </div>
+            <div class="mission-flow" data-agent-groups></div>
+          </div>
+        </section>
+
+        <section id="library" class="settings-screen" aria-labelledby="libraryTitle" hidden>
+          <header class="page-heading"><div><p class="micro">What Jarvis knows</p><h1 id="libraryTitle" tabindex="-1">Library</h1><p class="page-intro">Search every note, skill and video Jarvis has learned from, or add something new for it to remember.</p></div></header>
+          <p id="libraryStatus" class="lib-status" role="status"></p>
+          <div class="lib-stats" id="libStats" aria-label="What is in the library"></div>
+          <div class="lib-layout">
+            <div class="lib-main">
+              <form id="libSearch" class="lib-search glass" role="search">
+                <label class="micro" for="libQuery">Search the library</label>
+                <div class="lib-search-row"><input id="libQuery" type="search" maxlength="200" autocomplete="off" placeholder="Try: claude skills, roblox, tips, meta ads"><button type="submit" class="primary">Search</button></div>
+                <div id="libFolders" class="lib-chips" role="group" aria-label="Filter by folder"></div>
+              </form>
+              <article id="libNote" class="lib-note glass" hidden aria-labelledby="libNoteTitle">
+                <header><div><p id="libNoteFolder" class="micro"></p><h2 id="libNoteTitle" tabindex="-1"></h2></div><span class="lib-note-tools"><button type="button" id="libNoteSkill" class="link">Make a skill from this note</button><button type="button" id="libNoteClose" class="link">Close</button></span></header>
+                <pre id="libNoteText"></pre>
+              </article>
+              <div id="libResults" class="lib-results" aria-live="polite"></div>
+            </div>
+            <aside class="lib-side">
+              <form id="libAdd" class="glass lib-add">
+                <h2>Teach Jarvis something</h2>
+                <p>Paste what you learned from a video, a post or your own notes. Jarvis finds it next time it matters. Passwords, card numbers and keys are taken out.</p>
+                <label for="libTitle">Title</label>
+                <input id="libTitle" maxlength="80" autocomplete="off" placeholder="How AI ad agencies find clients">
+                <label for="libText">What to remember</label>
+                <textarea id="libText" rows="7" maxlength="20000" placeholder="Paste or write the notes here."></textarea>
+                <label for="libSource">Where it came from (optional)</label>
+                <input id="libSource" maxlength="300" autocomplete="off" placeholder="A link, or who told you">
+                <button type="submit" class="primary">Add to the library</button>
+              </form>
+              <section class="glass lib-make" aria-labelledby="libMakeTitle">
+                <h2 id="libMakeTitle">Make a skill</h2>
+                <p>Turn something that worked into steps Jarvis can reuse. Paste notes or a transcript, use the recent chat, or open a note and choose “Make a skill from this note”. Jarvis drafts it; you read and edit it before it is saved.</p>
+                <textarea id="libSkillText" rows="4" maxlength="14000" placeholder="Paste what worked: steps, a transcript, notes."></textarea>
+                <div class="lib-make-actions"><button type="button" id="libSkillFromText" class="primary">Draft from this text</button><button type="button" id="libSkillFromChat" class="link">Draft from our recent chat</button></div>
+                <form id="libSkillDraft" class="lib-draft" hidden>
+                  <label for="libSkillName">Name</label><input id="libSkillName" maxlength="48" autocomplete="off">
+                  <label for="libSkillAbout">When to use it</label><input id="libSkillAbout" maxlength="220" autocomplete="off">
+                  <label for="libSkillBody">Steps</label><textarea id="libSkillBody" rows="12" maxlength="8000"></textarea>
+                  <ul id="libSkillFlags" class="inspector" aria-label="Things to check"></ul>
+                  <div class="lib-make-actions"><button type="submit" class="primary">Save to the library</button><button type="button" id="libSkillInstall" class="link">Save and install for Claude Code</button></div>
+                </form>
+              </section>
+              <section class="glass lib-skills" aria-labelledby="libSkillsTitle"><h2 id="libSkillsTitle">Skills</h2><ul id="libSkills"></ul></section>
+              <section class="glass lib-recent" aria-labelledby="libRecentTitle"><h2 id="libRecentTitle">Newest notes</h2><ul id="libRecent"></ul></section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="alerts" class="settings-screen" aria-labelledby="alertsTitle" hidden>
+          <header class="page-heading"><div><p class="micro">Reach me anywhere</p><h1 id="alertsTitle" tabindex="-1">Phone alerts</h1><p class="page-intro">Jarvis tells you when a paycheck lands, a bill is due, a video is ready, or something urgent needs you.</p></div></header>
+          <p id="alertsStatus" class="lib-status" role="status"></p>
+          <form id="alertsForm" class="alerts-grid">
+            <section class="glass alerts-card" aria-labelledby="alertsPushTitle">
+              <div class="alerts-head"><h2 id="alertsPushTitle">Push to my phone</h2><label class="alerts-switch"><input type="checkbox" id="alPush"><span>On</span></label></div>
+              <p>Free, no account. Install the <b>ntfy</b> app from the App Store, tap +, and subscribe to the private name below. Anyone who knows the name can read these messages, so keep it to yourself.</p>
+              <label for="alTopic">Your private name</label>
+              <div class="alerts-row"><input id="alTopic" readonly autocomplete="off"><button type="button" id="alCopy" class="link">Copy</button><button type="button" id="alNewTopic" class="link">Make a new one</button></div>
+              <label for="alServer">Push server</label>
+              <input id="alServer" autocomplete="off" inputmode="url">
+            </section>
+            <section class="glass alerts-card" aria-labelledby="alertsTextTitle">
+              <div class="alerts-head"><h2 id="alertsTextTitle">Texts and calls</h2><label class="alerts-switch"><input type="checkbox" id="alText"><span>Texts</span></label><label class="alerts-switch"><input type="checkbox" id="alCall"><span>Calls</span></label></div>
+              <p>Uses your own Twilio account, which costs a little per message and needs a free toll-free number check before it can text you. Major alerts text; urgent ones also call. Leave this off to use push only.</p>
+              <label for="alSid">Twilio account SID</label><input id="alSid" autocomplete="off" spellcheck="false">
+              <label for="alToken">Twilio auth token <small id="alTokenNote"></small></label><input id="alToken" type="password" autocomplete="new-password" spellcheck="false">
+              <label for="alFrom">Twilio number</label><input id="alFrom" autocomplete="off" inputmode="tel" placeholder="+18885550123">
+              <label for="alTo">Your phone number</label><input id="alTo" autocomplete="off" inputmode="tel" placeholder="+15551234567">
+            </section>
+            <section class="glass alerts-card" aria-labelledby="alertsWhatTitle">
+              <h2 id="alertsWhatTitle">What to tell me</h2>
+              <div id="alKinds" class="alerts-kinds"></div>
+              <label for="alDetail">How much to say</label>
+              <select id="alDetail"><option value="short">Short: only the kind of thing, no amounts or names</option><option value="full">Full: include amounts and details</option></select>
+              <p class="alerts-note">The words travel through the push service or Twilio, so Short is safer.</p>
+              <div class="alerts-row"><label class="alerts-switch"><input type="checkbox" id="alQuiet"><span>Quiet hours</span></label><input id="alQuietFrom" type="time" aria-label="Quiet from"><span>to</span><input id="alQuietTo" type="time" aria-label="Quiet until"></div>
+              <p class="alerts-note">Urgent alerts still come through. Everything else waits until morning.</p>
+              <div class="alerts-row"><label for="alPaycheck">Smallest amount that counts as a paycheck ($)</label><input id="alPaycheck" inputmode="decimal" size="6"></div>
+              <div class="alerts-row"><label for="alCap">Most messages a day (not urgent)</label><input id="alCap" inputmode="numeric" size="3"></div>
+            </section>
+            <section class="glass alerts-card" aria-labelledby="alertsLogTitle">
+              <h2 id="alertsLogTitle">Recent messages</h2>
+              <ul id="alLog" class="alerts-log"></ul>
+            </section>
+            <div class="alerts-actions"><button type="submit" class="primary">Save</button><button type="button" id="alTest" class="link">Save and send a test</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+    <nav class="tabbar glass" aria-label="Phone navigation">
+      <button type="button" data-tab="talk" aria-controls="talk" aria-current="page" class="on" aria-label="Home" title="Home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span></button>
+      <button type="button" data-tab="inbox" aria-controls="inbox" aria-label="Inbox" title="Inbox"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Inbox</span></button>
+      <button type="button" data-tab="needs" aria-controls="needs" aria-label="Needs you" title="Needs you"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Needs you</span><b class="nav-badge" data-needs-badge hidden></b></button>
+      <button type="button" data-tab="money" aria-controls="money" aria-label="My Money" title="My Money"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg><span>My Money</span></button>
+      <details class="more"><summary aria-label="More"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg><span>More</span></summary>
+        <div class="more-sheet">
+          <button type="button" data-tab="missions" aria-controls="missions" aria-label="Missions" title="Missions"><svg class="icon" aria-hidden="true"><use href="#i-mission-board"></use></svg><span>Missions</span></button>
+          <button type="button" data-tab="clips" aria-controls="clips" aria-label="Clips" title="Clips"><svg class="icon" aria-hidden="true"><use href="#i-clips"></use></svg><span>Clips</span></button>
+        <button type="button" data-tab="haul" aria-controls="haul" aria-label="Highlights" title="Highlights"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg><span>Highlights</span></button>
+          <button type="button" data-tab="pilot" aria-controls="pilot" aria-label="Autopilot" title="Autopilot"><svg class="icon" aria-hidden="true"><use href="#i-pilot"></use></svg><span>Autopilot</span></button>
+          <button type="button" data-tab="board" aria-controls="board" aria-label="Board" title="Board"><svg class="icon" aria-hidden="true"><use href="#i-board"></use></svg><span>Board</span></button>
+          <button type="button" data-tab="research" aria-controls="research" aria-label="Research" title="Research">
+            <svg class="icon" aria-hidden="true"><use href="#i-research"></use></svg><span>Research</span>
+          </button>
+          <button type="button" data-tab="agents" aria-controls="agents" aria-label="Agents" title="Agents"><svg class="icon" aria-hidden="true"><use href="#i-agent-team"></use></svg><span>Agents</span></button>
+          <button type="button" data-tab="road" aria-controls="road" aria-label="Road to $10K" title="Road to $10K"><svg class="icon" aria-hidden="true"><use href="#i-road"></use></svg><span>Road to $10K</span></button>
+          <button type="button" data-tab="funds" aria-controls="funds" aria-label="Revenue" title="Revenue"><svg class="icon" aria-hidden="true"><use href="#i-funds"></use></svg><span>Revenue</span></button>
+          <button type="button" data-tab="social" aria-controls="social" aria-label="Social accounts" title="Social accounts"><svg class="icon" aria-hidden="true"><use href="#i-social"></use></svg><span>Social accounts</span></button>
+          <button type="button" data-tab="me" aria-controls="me" aria-label="About me" title="About me"><svg class="icon" aria-hidden="true"><use href="#i-person"></use></svg><span>About me</span></button>
+          <button type="button" data-tab="connect" aria-controls="connect" aria-label="Connections" title="Connections"><svg class="icon" aria-hidden="true"><use href="#i-plug"></use></svg><span>Connections</span></button>
+          <button type="button" data-tab="quick-actions" aria-controls="quick-actions" aria-label="Quick actions" title="Quick actions"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Quick actions</span></button>
+          <button type="button" data-tab="ai-usage" aria-controls="ai-usage" aria-label="AI usage" title="AI usage"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg><span>AI usage</span></button>
+          <button type="button" data-tab="voice-settings" aria-controls="voice-settings" aria-label="Voice settings" title="Voice settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg><span>Voice settings</span></button>
+        </div>
+      </details>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,891 @@
+/* The 17 colorways in the live app. Token blocks are (the approved set);
+
+   Frost and Hologram keep their base palettes in deck.css. Loaded after deck.css. */
+
+:root[data-theme="coral-dusk"] {
+  color-scheme: light;
+  --ink: #352329;
+  --muted: #665059;
+  --page: #fbddd7;
+  --page-light: #fff7ef;
+  --page-bloom: #d88e85;
+  --page-deep: #f4b3a1;
+  --star-light: #fff8ef9c;
+  --surface-solid: #fff4ee;
+  --inset: #fff7f2a8;
+  --nested: #fff4ee84;
+  --edge: #fff9f4;
+  --line: #73444736;
+  --accent: #974335;
+  --accent-soft: #9b453020;
+  --primary: #8e3d2d;
+  --primary-hover: #75301f;
+  --primary-ink: #fff8f3;
+  --side-edge: #844d52;
+  --side-ink: #fff4eb;
+  --side-muted: #f3d8cd;
+  --side-hover: #ffffff1d;
+  --side-active: #ffece2;
+  --side-active-ink: #622c32;
+  --hero-border: #b07478;
+  --hero-line: #ffd7cc;
+  --hero-text: #fff4ee;
+  --hero-muted: #f6d2ca;
+  --hero-accent: #ffc3af;
+  --hero-primary-ink: #44232d;
+  --well: #261823;
+  --signal: #ffb7a0;
+  --success: #3d536f;
+  --warning: #814b20;
+  --danger: #982b42;
+  --cosmos-field: #220f22;
+  --surface: linear-gradient(150deg, #fff9f5e1, #ffe9e1b8 84%);
+  --side: linear-gradient(154deg, #77464b, #512e3b 75%);
+  --hero: linear-gradient(136deg, #7b4451, #47273a 82%);
+  --stat-fill: linear-gradient(132deg, #7b4451, #47273a);
+  --stat-edge: #b07478;
+  --stat-ink: #fff4ee;
+  --focus: #974335;
+  --usage-track: #73444736;
+  --shadow: 0 12px 35px -24px #51352880, 0 2px 5px #5929330b;
+}
+
+:root[data-theme="violet-haze"] {
+  color-scheme: dark;
+  --ink: #f8f2ff;
+  --muted: #d4c6e0;
+  --page: #1b1526;
+  --page-light: #453357f5;
+  --page-bloom: #73458494;
+  --page-deep: #3c3c709b;
+  --star-light: #e7ccff99;
+  --surface-solid: #352845;
+  --inset: #21182ec2;
+  --nested: #1610246b;
+  --edge: #cea7e46b;
+  --line: #d7baeb53;
+  --accent: #edd0ff;
+  --accent-soft: #e1b0ff27;
+  --primary: #eed1ff;
+  --primary-hover: #f5e4ff;
+  --primary-ink: #321447;
+  --side-edge: #987aad79;
+  --side-ink: #faf3ff;
+  --side-muted: #e2cfea;
+  --side-hover: #e1baff25;
+  --side-active: #e9d0fb;
+  --side-active-ink: #391b4e;
+  --hero-border: #c39cd088;
+  --hero-line: #f2d4ff50;
+  --hero-text: #faf3ff;
+  --hero-muted: #e5d1ec;
+  --hero-accent: #edd2fc;
+  --hero-primary-ink: #3b2051;
+  --well: #1c1329;
+  --signal: #dfb8ff;
+  --success: #c0d6ee;
+  --warning: #ffd593;
+  --danger: #ffb1bf;
+  --cosmos-field: #1b112b;
+  --surface: linear-gradient(150deg, #3c2e4ce9, #281e36ec 84%);
+  --side: linear-gradient(154deg, #4b375c, #291f39 75%);
+  --hero: linear-gradient(136deg, #573b68, #2c2142 82%);
+  --stat-fill: linear-gradient(132deg, #573b68, #2c2142);
+  --stat-edge: #c39cd088;
+  --stat-ink: #faf3ff;
+  --focus: #edd0ff;
+  --usage-track: #d7baeb53;
+  --shadow: 0 13px 34px -20px #050711c0, 0 2px 5px #050e1b38;
+}
+
+:root[data-theme="amber-gold"] {
+  color-scheme: light;
+  --ink: #352b20;
+  --muted: #645342;
+  --page: #efe1c8;
+  --page-light: #fff7dfef;
+  --page-bloom: #d5a76e93;
+  --page-deep: #e6b76085;
+  --star-light: #fff8d8a3;
+  --surface-solid: #fff3df;
+  --inset: #fff9ebad;
+  --nested: #fff6e275;
+  --edge: #fff9ed;
+  --line: #785a3b38;
+  --accent: #825017;
+  --accent-soft: #9c621c22;
+  --primary: #855016;
+  --primary-hover: #70400f;
+  --primary-ink: #fff9ec;
+  --side-edge: #8d6a49;
+  --side-ink: #fff6de;
+  --side-muted: #f3dec3;
+  --side-hover: #ffffff24;
+  --side-active: #fff0ce;
+  --side-active-ink: #5d3a16;
+  --hero-border: #ad7d51;
+  --hero-line: #fff0c952;
+  --hero-text: #fff7e5;
+  --hero-muted: #f1dcc4;
+  --hero-accent: #ffe0a7;
+  --hero-primary-ink: #482d17;
+  --well: #251b1b;
+  --signal: #ffe0a0;
+  --success: #3d536f;
+  --warning: #7c4d11;
+  --danger: #952d40;
+  --cosmos-field: #221820;
+  --surface: linear-gradient(150deg, #fffaf1e8, #fbebd2bf 84%);
+  --side: linear-gradient(154deg, #785845, #49352e 75%);
+  --hero: linear-gradient(136deg, #875c37, #51352e 82%);
+  --stat-fill: linear-gradient(132deg, #875c37, #51352e);
+  --stat-edge: #ad7d51;
+  --stat-ink: #fff7e5;
+  --focus: #825017;
+  --usage-track: #785a3b38;
+  --shadow: 0 12px 35px -24px #51352880, 0 2px 5px #5929330b;
+}
+
+:root[data-theme="hologram"] {
+  --glass-surface: linear-gradient(148deg, #253c53e8, #172c42de);
+  --glass-edge: #8ebbd260;
+  --glass-shadow: 0 20px 45px -27px #030a14d4, inset 0 1px #d6eeff15;
+  --glass-solid: #20354b;
+  --universe-base: #081321;
+  --universe-light: #203855;
+  --universe-nebula: #34466b;
+  --universe-depth: #112b426e;
+  --universe-star: #b7d0ed;
+  --universe-radiant: #eaf4ff;
+  --universe-star-alpha: .82;
+  --atlas-frame-field: #101b29;
+  --success: #c0d6ee;
+}
+
+:root[data-theme="coral-dusk"] {
+  --glass-surface: linear-gradient(148deg, #fff9f0f0, #f6e9e2cf);
+  --glass-edge: #fff9f3e3;
+  --glass-solid: #fcf0e7;
+  --universe-base: #e6d6d3;
+  --universe-light: #fff9ee;
+  --universe-nebula: #b78e92;
+  --universe-depth: #aa778883;
+  --universe-star: #7e525a;
+  --universe-radiant: #fff6e7;
+  --atlas-frame-field: #231520;
+  --atlas-original-tint: grayscale(1) sepia(.75) saturate(1.8) hue-rotate(295deg);
+  --cosmos-atlas-field: #231520;
+  --cosmos-atlas-sky: #49283e;
+  --cosmos-atlas-nebula: #c87386;
+  --cosmos-atlas-mist: #7f4b77;
+  --cosmos-atlas-star: #ffe2d5;
+  --cosmos-atlas-sun: #f69772;
+}
+
+:root[data-theme="violet-haze"] {
+  --glass-surface: linear-gradient(148deg, #3b304cea, #272034df);
+  --glass-edge: #c09fdb61;
+  --glass-shadow: 0 20px 44px -27px #11081ed9, inset 0 1px #e5ceff17;
+  --glass-solid: #322744;
+  --universe-base: #160f22;
+  --universe-light: #4b3458;
+  --universe-nebula: #6e548a;
+  --universe-depth: #2927479b;
+  --universe-star: #d3b2e7;
+  --universe-radiant: #fff0ff;
+  --universe-star-alpha: .62;
+  --atlas-frame-field: #1c1228;
+  --atlas-original-tint: grayscale(1) sepia(.85) saturate(1.7) hue-rotate(219deg);
+  --cosmos-atlas-field: #1c1228;
+  --cosmos-atlas-sky: #3b2a51;
+  --cosmos-atlas-nebula: #ac72c1;
+  --cosmos-atlas-mist: #6467ad;
+  --cosmos-atlas-star: #f8dcff;
+  --cosmos-atlas-sun: #c892ec;
+}
+
+:root[data-theme="amber-gold"] {
+  --glass-surface: linear-gradient(148deg, #fffaf0f0, #f5ead5ce);
+  --glass-edge: #fffaf1ec;
+  --glass-solid: #fbf1df;
+  --universe-base: #e2d9c5;
+  --universe-light: #fff7e2;
+  --universe-nebula: #bb987c;
+  --universe-depth: #ad916685;
+  --universe-star: #775d3e;
+  --universe-radiant: #fff4d7;
+  --atlas-frame-field: #241b21;
+  --atlas-original-tint: grayscale(1) sepia(.82) saturate(1.32) hue-rotate(-9deg);
+  --cosmos-atlas-field: #241b21;
+  --cosmos-atlas-sky: #49362c;
+  --cosmos-atlas-nebula: #ac7851;
+  --cosmos-atlas-mist: #70556d;
+  --cosmos-atlas-star: #ffedc3;
+  --cosmos-atlas-sun: #f7bc6f;
+}
+
+:root[data-theme="solar-flare"] {
+  color-scheme: dark;
+  --ink: #fff5e9;
+  --muted: #ead0bc;
+  --accent: #ffb878;
+  --accent-soft: #ffb87825;
+  --primary: #ffb878;
+  --primary-hover: #ffb878;
+  --primary-ink: #321410;
+  --focus: #ffb878;
+  --inset: #30191de0;
+  --nested: #ffb57913;
+  --edge: #d39b697d;
+  --line: #e7b68a59;
+  --surface: linear-gradient(157deg,#673a32fa 1%,#4d2730ef 42%,#301923ee 100%);
+  --surface-solid: #492528;
+  --success: #c0d6ee;
+  --warning: #f8cb8c;
+  --danger: #ffafae;
+  --usage-track: #e7b68a59;
+  --well: #211018;
+  --signal: #ffd3a0;
+  --hero-text: #fff9ec;
+  --hero-muted: #e8dddb;
+  --hero-accent: #ffd3a0;
+  --hero-primary-ink: #321410;
+  --hero-border: #d39b697d;
+  --hero-line: #e7b68a59;
+  --glass-solid: #492528;
+  --glass-edge: #d39b697d;
+  --glass-surface: linear-gradient(157deg,#673a32fa 1%,#4d2730ef 42%,#301923ee 100%);
+  --universe-base: #180b15;
+  --universe-light: #4a2024;
+  --universe-nebula: #671f33;
+  --universe-depth: #3f1528;
+  --universe-star: #ffdfad;
+  --universe-radiant: #ffdfad;
+  --universe-star-alpha: 0.81;
+  --atlas-frame-field: #251019;
+  --atlas-original-tint: grayscale(1) sepia(.95) saturate(2.11) hue-rotate(-20deg);
+  --cosmos-atlas-field: #251019;
+  --cosmos-atlas-sky: #211018;
+  --cosmos-atlas-nebula: #b35243;
+  --cosmos-atlas-mist: #71305d;
+  --cosmos-atlas-star: #ffdfad;
+  --cosmos-atlas-sun: #ff904d;
+}
+
+:root[data-theme="solar-flare-light"] {
+  color-scheme: light;
+  --ink: #321e1e;
+  --muted: #63473f;
+  --accent: #8f351a;
+  --accent-soft: #8f351a19;
+  --primary: #8f351a;
+  --primary-hover: #8f351a;
+  --primary-ink: #fff9ee;
+  --focus: #8f351a;
+  --inset: #fff5e4dc;
+  --nested: #fff8eb73;
+  --edge: #bc855cbf;
+  --line: #78523965;
+  --surface: linear-gradient(154deg,#fff8edea 0%,#fae3c9f0 47%,#efd0b7ea 100%);
+  --surface-solid: #fff0dc;
+  --success: #3d536f;
+  --warning: #7e491d;
+  --danger: #922b42;
+  --usage-track: #78523965;
+  --well: #29121a;
+  --signal: #ffc083;
+  --hero-text: #fff9ec;
+  --hero-muted: #e8dddb;
+  --hero-accent: #ffc083;
+  --hero-primary-ink: #29121a;
+  --hero-border: #bc855cbf;
+  --hero-line: #78523965;
+  --glass-solid: #fff0dc;
+  --glass-edge: #bc855cbf;
+  --glass-surface: linear-gradient(154deg,#fff8edea 0%,#fae3c9f0 47%,#efd0b7ea 100%);
+  --universe-base: #ead0ba;
+  --universe-light: #fff2d2;
+  --universe-nebula: #c78677;
+  --universe-depth: #a56f7f85;
+  --universe-star: #8f351a;
+  --universe-radiant: #ffebbd;
+  --universe-star-alpha: 0.57;
+  --atlas-frame-field: #28141b;
+  --atlas-original-tint: grayscale(1) sepia(.82) saturate(1.8) hue-rotate(-16deg);
+  --cosmos-atlas-field: #28141b;
+  --cosmos-atlas-sky: #29121a;
+  --cosmos-atlas-nebula: #c75f43;
+  --cosmos-atlas-mist: #893b5d;
+  --cosmos-atlas-star: #ffebbd;
+  --cosmos-atlas-sun: #ff9b57;
+}
+
+:root[data-theme="aurora"] {
+  color-scheme: dark;
+  --ink: #f1f6ff;
+  --muted: #c7d3ed;
+  --accent: #a6e7ff;
+  --accent-soft: #a6e7ff26;
+  --primary: #b6efff;
+  --primary-hover: #a6e7ff;
+  --primary-ink: #101d38;
+  --focus: #a6e7ff;
+  --inset: #16233de6;
+  --nested: #bdc9ff15;
+  --edge: #a9ccf677;
+  --line: #bbcef057;
+  --surface: linear-gradient(147deg,#213d59e9 0%,#302b50e8 55%,#4d2857e2 100%);
+  --surface-solid: #24314d;
+  --success: #c0d6ee;
+  --warning: #f8cb8c;
+  --danger: #ffb3c3;
+  --usage-track: #bbcef057;
+  --well: #0b132b;
+  --signal: #c2ecff;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #c2ecff;
+  --hero-primary-ink: #0b132b;
+  --hero-border: #a9ccf677;
+  --hero-line: #bbcef057;
+  --glass-solid: #24314d;
+  --glass-edge: #a9ccf677;
+  --glass-surface: linear-gradient(147deg,#213d59e9 0%,#302b50e8 55%,#4d2857e2 100%);
+  --universe-base: #080d23;
+  --universe-light: #173759;
+  --universe-nebula: #51376d;
+  --universe-depth: #71265b8a;
+  --universe-star: #c4e7ff;
+  --universe-radiant: #e3f5ff;
+  --universe-star-alpha: 0.76;
+  --atlas-frame-field: #0b132b;
+  --atlas-original-tint: grayscale(1) sepia(.86) hue-rotate(163deg) saturate(1.35);
+  --cosmos-atlas-field: #0b132b;
+  --cosmos-atlas-sky: #1b355e;
+  --cosmos-atlas-nebula: #4baacb;
+  --cosmos-atlas-mist: #ad559d;
+  --cosmos-atlas-star: #e3f5ff;
+  --cosmos-atlas-sun: #80d8ff;
+}
+
+:root[data-theme="aurora-light"] {
+  color-scheme: light;
+  --ink: #21283e;
+  --muted: #454e68;
+  --accent: #245782;
+  --accent-soft: #24578218;
+  --primary: #245782;
+  --primary-hover: #245782;
+  --primary-ink: #f6fbff;
+  --focus: #245782;
+  --inset: #f8fbffeb;
+  --nested: #fffaff75;
+  --edge: #f9fbffed;
+  --line: #4b608257;
+  --surface: linear-gradient(148deg,#f7fdfff2 0%,#deebfbe8 47%,#efe0f6e6 100%);
+  --surface-solid: #f0f4ff;
+  --success: #3d536f;
+  --warning: #7e491d;
+  --danger: #922b42;
+  --usage-track: #4b608257;
+  --well: #101731;
+  --signal: #b3eaff;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #b3eaff;
+  --hero-primary-ink: #101731;
+  --hero-border: #f9fbffed;
+  --hero-line: #4b608257;
+  --glass-solid: #f0f4ff;
+  --glass-edge: #f9fbffed;
+  --glass-surface: linear-gradient(148deg,#f7fdfff2 0%,#deebfbe8 47%,#efe0f6e6 100%);
+  --universe-base: #e2ecf8;
+  --universe-light: #fbfdff;
+  --universe-nebula: #b6a5d5;
+  --universe-depth: #c782bc70;
+  --universe-star: #4a6792;
+  --universe-radiant: #e8f6ff;
+  --universe-star-alpha: 0.6;
+  --atlas-frame-field: #101731;
+  --atlas-original-tint: grayscale(1) sepia(.82) hue-rotate(164deg) saturate(1.16);
+  --cosmos-atlas-field: #101731;
+  --cosmos-atlas-sky: #253d62;
+  --cosmos-atlas-nebula: #63bfe4;
+  --cosmos-atlas-mist: #b76db3;
+  --cosmos-atlas-star: #e8f6ff;
+  --cosmos-atlas-sun: #97dcff;
+}
+
+:root[data-theme="monolith"] {
+  color-scheme: dark;
+  --ink: #f5f5f5;
+  --muted: #c7c7c7;
+  --accent: #ffffff;
+  --accent-soft: #ffffff26;
+  --primary: #f4f4f4;
+  --primary-hover: #ffffff;
+  --primary-ink: #1c1c1c;
+  --focus: #ffffff;
+  --inset: #202020;
+  --nested: #ffffff0d;
+  --edge: #ababab73;
+  --line: #bababa55;
+  --surface: linear-gradient(165deg,#2c2c2c 0%,#202020 100%);
+  --surface-solid: #272727;
+  --success: #d0d0d0;
+  --warning: #d8d8d8;
+  --danger: #ffffff;
+  --usage-track: #bababa55;
+  --well: #111111;
+  --signal: #ffffff;
+  --hero-text: #ffffff;
+  --hero-muted: #d8d8d8;
+  --hero-accent: #ffffff;
+  --hero-primary-ink: #111111;
+  --hero-border: #ababab73;
+  --hero-line: #bababa55;
+  --glass-solid: #272727;
+  --glass-edge: #ababab73;
+  --glass-surface: linear-gradient(165deg,#2c2c2c 0%,#202020 100%);
+  --universe-base: #111111;
+  --universe-light: #292929;
+  --universe-nebula: #232323;
+  --universe-depth: #171717;
+  --universe-star: #d5d5d5;
+  --universe-radiant: #eeeeee;
+  --universe-star-alpha: 0.58;
+  --atlas-frame-field: #111111;
+  --atlas-original-tint: grayscale(1);
+  --cosmos-atlas-field: #111111;
+  --cosmos-atlas-sky: #181818;
+  --cosmos-atlas-nebula: #383838;
+  --cosmos-atlas-mist: #292929;
+  --cosmos-atlas-star: #eeeeee;
+  --cosmos-atlas-sun: #ffffff;
+}
+
+:root[data-theme="monolith-light"] {
+  color-scheme: light;
+  --ink: #202020;
+  --muted: #515151;
+  --accent: #3d3d3d;
+  --accent-soft: #3d3d3d18;
+  --primary: #2e2e2e;
+  --primary-hover: #3d3d3d;
+  --primary-ink: #ffffff;
+  --focus: #3d3d3d;
+  --inset: #fcfcfc;
+  --nested: #e9e9e9;
+  --edge: #77777791;
+  --line: #62626263;
+  --surface: linear-gradient(160deg,#fafafa 0%,#ededed 100%);
+  --surface-solid: #f8f8f8;
+  --success: #515151;
+  --warning: #4c4c4c;
+  --danger: #272727;
+  --usage-track: #62626263;
+  --well: #141414;
+  --signal: #ffffff;
+  --hero-text: #ffffff;
+  --hero-muted: #d8d8d8;
+  --hero-accent: #ffffff;
+  --hero-primary-ink: #141414;
+  --hero-border: #77777791;
+  --hero-line: #62626263;
+  --glass-solid: #f8f8f8;
+  --glass-edge: #77777791;
+  --glass-surface: linear-gradient(160deg,#fafafa 0%,#ededed 100%);
+  --universe-base: #e6e6e6;
+  --universe-light: #f4f4f4;
+  --universe-nebula: #b7b7b7;
+  --universe-depth: #cdcdcd;
+  --universe-star: #575757;
+  --universe-radiant: #f4f4f4;
+  --universe-star-alpha: 0.54;
+  --atlas-frame-field: #141414;
+  --atlas-original-tint: grayscale(1);
+  --cosmos-atlas-field: #141414;
+  --cosmos-atlas-sky: #202020;
+  --cosmos-atlas-nebula: #444444;
+  --cosmos-atlas-mist: #303030;
+  --cosmos-atlas-star: #f4f4f4;
+  --cosmos-atlas-sun: #ffffff;
+}
+
+:root[data-theme="crimson-noir"] {
+  color-scheme: dark;
+  --ink: #fff1f3;
+  --muted: #e6bbc8;
+  --accent: #ff9eb3;
+  --accent-soft: #ff9eb326;
+  --primary: #ffabc0;
+  --primary-hover: #ff9eb3;
+  --primary-ink: #2e0e19;
+  --focus: #ff9eb3;
+  --inset: #1d0d17ea;
+  --nested: #f68ba715;
+  --edge: #cf788c79;
+  --line: #df96aa59;
+  --surface: linear-gradient(158deg,#491724f2 0%,#29101beF 45%,#170d17f5 100%);
+  --surface-solid: #361521;
+  --success: #c0d6ee;
+  --warning: #f8cb8c;
+  --danger: #ffb3c3;
+  --usage-track: #df96aa59;
+  --well: #160a13;
+  --signal: #ffc5d1;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #ffc5d1;
+  --hero-primary-ink: #160a13;
+  --hero-border: #cf788c79;
+  --hero-line: #df96aa59;
+  --glass-solid: #361521;
+  --glass-edge: #cf788c79;
+  --glass-surface: linear-gradient(158deg,#491724f2 0%,#29101beF 45%,#170d17f5 100%);
+  --universe-base: #0c080e;
+  --universe-light: #35111e;
+  --universe-nebula: #641327;
+  --universe-depth: #420b1b8f;
+  --universe-star: #ffc0ca;
+  --universe-radiant: #ffdce0;
+  --universe-star-alpha: 0.82;
+  --atlas-frame-field: #160a13;
+  --atlas-original-tint: grayscale(1) sepia(1) saturate(2.35) hue-rotate(304deg);
+  --cosmos-atlas-field: #160a13;
+  --cosmos-atlas-sky: #3e1020;
+  --cosmos-atlas-nebula: #b9364d;
+  --cosmos-atlas-mist: #882845;
+  --cosmos-atlas-star: #ffdce0;
+  --cosmos-atlas-sun: #ff7488;
+}
+
+:root[data-theme="crimson-noir-light"] {
+  color-scheme: light;
+  --ink: #351620;
+  --muted: #683947;
+  --accent: #8b2043;
+  --accent-soft: #8b204318;
+  --primary: #8b2043;
+  --primary-hover: #8b2043;
+  --primary-ink: #fff5f8;
+  --focus: #8b2043;
+  --inset: #fff7f9f0;
+  --nested: #fff5f778;
+  --edge: #a460778b;
+  --line: #7e385462;
+  --surface: linear-gradient(153deg,#fff3f5f2 0%,#f0d5def0 54%,#edcbd6ef 100%);
+  --surface-solid: #fff0f3;
+  --success: #3d536f;
+  --warning: #7e491d;
+  --danger: #922b42;
+  --usage-track: #7e385462;
+  --well: #1c0b17;
+  --signal: #ffc4d2;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #ffc4d2;
+  --hero-primary-ink: #1c0b17;
+  --hero-border: #a460778b;
+  --hero-line: #7e385462;
+  --glass-solid: #fff0f3;
+  --glass-edge: #a460778b;
+  --glass-surface: linear-gradient(153deg,#fff3f5f2 0%,#f0d5def0 54%,#edcbd6ef 100%);
+  --universe-base: #e9cfd6;
+  --universe-light: #fff5f4;
+  --universe-nebula: #c08497;
+  --universe-depth: #8e496789;
+  --universe-star: #993c5c;
+  --universe-radiant: #ffe4e8;
+  --universe-star-alpha: 0.62;
+  --atlas-frame-field: #1c0b17;
+  --atlas-original-tint: grayscale(1) sepia(.92) saturate(2.12) hue-rotate(303deg);
+  --cosmos-atlas-field: #1c0b17;
+  --cosmos-atlas-sky: #52172b;
+  --cosmos-atlas-nebula: #d74b65;
+  --cosmos-atlas-mist: #933355;
+  --cosmos-atlas-star: #ffe4e8;
+  --cosmos-atlas-sun: #ff90a3;
+}
+
+:root[data-theme="cobalt-pulse"] {
+  color-scheme: dark;
+  --ink: #f4f5ff;
+  --muted: #c9cffa;
+  --accent: #b8c5ff;
+  --accent-soft: #b8c5ff26;
+  --primary: #b8c5ff;
+  --primary-hover: #b8c5ff;
+  --primary-ink: #131d4c;
+  --focus: #b8c5ff;
+  --inset: #151a42e8;
+  --nested: #bdbeff16;
+  --edge: #8d9ffd82;
+  --line: #ad9fe56b;
+  --surface: linear-gradient(145deg,#253878ed 0%,#191e4bef 57%,#471d55e9 100%);
+  --surface-solid: #242651;
+  --success: #c0d6ee;
+  --warning: #f8cb8c;
+  --danger: #ffb3c3;
+  --usage-track: #ad9fe56b;
+  --well: #0d1129;
+  --signal: #bfc3ff;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #bfc3ff;
+  --hero-primary-ink: #0d1129;
+  --hero-border: #8d9ffd82;
+  --hero-line: #ad9fe56b;
+  --glass-solid: #242651;
+  --glass-edge: #8d9ffd82;
+  --glass-surface: linear-gradient(145deg,#253878ed 0%,#191e4bef 57%,#471d55e9 100%);
+  --universe-base: #080c24;
+  --universe-light: #192764;
+  --universe-nebula: #471869;
+  --universe-depth: #a2207175;
+  --universe-star: #c2caff;
+  --universe-radiant: #e5e6ff;
+  --universe-star-alpha: 0.85;
+  --atlas-frame-field: #0d1129;
+  --atlas-original-tint: grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.65);
+  --cosmos-atlas-field: #0d1129;
+  --cosmos-atlas-sky: #252763;
+  --cosmos-atlas-nebula: #415ffb;
+  --cosmos-atlas-mist: #d741af;
+  --cosmos-atlas-star: #e5e6ff;
+  --cosmos-atlas-sun: #788eff;
+}
+
+:root[data-theme="cobalt-pulse-light"] {
+  color-scheme: light;
+  --ink: #202450;
+  --muted: #47486e;
+  --accent: #293bb3;
+  --accent-soft: #293bb318;
+  --primary: #2a3bb9;
+  --primary-hover: #293bb3;
+  --primary-ink: #f6f7ff;
+  --focus: #293bb3;
+  --inset: #f6f8ffef;
+  --nested: #f7f3ff8a;
+  --edge: #9299d989;
+  --line: #4a529d61;
+  --surface: linear-gradient(147deg,#f6f8fff2 0%,#dfe6ffea 57%,#f1daf3ea 100%);
+  --surface-solid: #eef1ff;
+  --success: #3d536f;
+  --warning: #7e491d;
+  --danger: #922b42;
+  --usage-track: #4a529d61;
+  --well: #101431;
+  --signal: #c0c5ff;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #c0c5ff;
+  --hero-primary-ink: #101431;
+  --hero-border: #9299d989;
+  --hero-line: #4a529d61;
+  --glass-solid: #eef1ff;
+  --glass-edge: #9299d989;
+  --glass-surface: linear-gradient(147deg,#f6f8fff2 0%,#dfe6ffea 57%,#f1daf3ea 100%);
+  --universe-base: #dce4ff;
+  --universe-light: #f7faff;
+  --universe-nebula: #b2abed;
+  --universe-depth: #cc69ab74;
+  --universe-star: #4650b1;
+  --universe-radiant: #edf0ff;
+  --universe-star-alpha: 0.61;
+  --atlas-frame-field: #101431;
+  --atlas-original-tint: grayscale(1) sepia(.93) hue-rotate(187deg) saturate(2.35);
+  --cosmos-atlas-field: #101431;
+  --cosmos-atlas-sky: #2c326e;
+  --cosmos-atlas-nebula: #516dff;
+  --cosmos-atlas-mist: #e557bb;
+  --cosmos-atlas-star: #edf0ff;
+  --cosmos-atlas-sun: #9eaaff;
+}
+
+:root[data-theme="rose-quartz"] {
+  color-scheme: dark;
+  --ink: #fff3f6;
+  --muted: #e1c0ce;
+  --accent: #f5b8cd;
+  --accent-soft: #f5b8cd26;
+  --primary: #f4bfd1;
+  --primary-hover: #f5b8cd;
+  --primary-ink: #372035;
+  --focus: #f5b8cd;
+  --inset: #2d1b2ce7;
+  --nested: #edabc320;
+  --edge: #e1a9ba75;
+  --line: #e2a8bb57;
+  --surface: linear-gradient(146deg,#573448de 0%,#402936ee 50%,#322333ee 100%);
+  --surface-solid: #462a3d;
+  --success: #c0d6ee;
+  --warning: #f8cb8c;
+  --danger: #ffb3c3;
+  --usage-track: #e2a8bb57;
+  --well: #201320;
+  --signal: #f8d0ce;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #f8d0ce;
+  --hero-primary-ink: #201320;
+  --hero-border: #e1a9ba75;
+  --hero-line: #e2a8bb57;
+  --glass-solid: #462a3d;
+  --glass-edge: #e1a9ba75;
+  --glass-surface: linear-gradient(146deg,#573448de 0%,#402936ee 50%,#322333ee 100%);
+  --universe-base: #1b111d;
+  --universe-light: #492c43;
+  --universe-nebula: #654059;
+  --universe-depth: #8639536f;
+  --universe-star: #f4cce1;
+  --universe-radiant: #ffe6ee;
+  --universe-star-alpha: 0.74;
+  --atlas-frame-field: #201320;
+  --atlas-original-tint: grayscale(1) sepia(.73) saturate(1.66) hue-rotate(289deg);
+  --cosmos-atlas-field: #201320;
+  --cosmos-atlas-sky: #4a2b41;
+  --cosmos-atlas-nebula: #c47a9d;
+  --cosmos-atlas-mist: #99678e;
+  --cosmos-atlas-star: #ffe6ee;
+  --cosmos-atlas-sun: #ffc3c5;
+}
+
+:root[data-theme="rose-quartz-light"] {
+  color-scheme: light;
+  --ink: #372738;
+  --muted: #67485c;
+  --accent: #893864;
+  --accent-soft: #89386418;
+  --primary: #853660;
+  --primary-hover: #893864;
+  --primary-ink: #fff8fb;
+  --focus: #893864;
+  --inset: #fff9fcf0;
+  --nested: #fff6fb8a;
+  --edge: #fff4f9f7;
+  --line: #8a58735a;
+  --surface: linear-gradient(155deg,#fff8fbeF 0%,#f7e4ebef 46%,#ead8e7eb 100%);
+  --surface-solid: #fff2f7;
+  --success: #3d536f;
+  --warning: #7e491d;
+  --danger: #922b42;
+  --usage-track: #8a58735a;
+  --well: #251825;
+  --signal: #f6c5c8;
+  --hero-text: #fff5fa;
+  --hero-muted: #e8dce9;
+  --hero-accent: #f6c5c8;
+  --hero-primary-ink: #251825;
+  --hero-border: #fff4f9f7;
+  --hero-line: #8a58735a;
+  --glass-solid: #fff2f7;
+  --glass-edge: #fff4f9f7;
+  --glass-surface: linear-gradient(155deg,#fff8fbeF 0%,#f7e4ebef 46%,#ead8e7eb 100%);
+  --universe-base: #f1dfe7;
+  --universe-light: #fffafb;
+  --universe-nebula: #d4adc5;
+  --universe-depth: #bc8aac78;
+  --universe-star: #8a5070;
+  --universe-radiant: #ffeef4;
+  --universe-star-alpha: 0.57;
+  --atlas-frame-field: #251825;
+  --atlas-original-tint: grayscale(1) sepia(.58) saturate(1.48) hue-rotate(289deg);
+  --cosmos-atlas-field: #251825;
+  --cosmos-atlas-sky: #513550;
+  --cosmos-atlas-nebula: #d08caf;
+  --cosmos-atlas-mist: #a575ad;
+  --cosmos-atlas-star: #ffeef4;
+  --cosmos-atlas-sun: #ffc6cc;
+}
+
+:root:is([data-theme="solar-flare"],[data-theme="solar-flare-light"]) {
+  --glass-blur: 9px;
+  --glass-radius: 18px;
+  --glass-shadow: 0 19px 37px -26px #1f0c18ae, inset 0 1px #fff0c38f, inset 0 -1px #ad6c354e;
+}
+
+:root:is([data-theme="aurora"],[data-theme="aurora-light"]) {
+  --glass-blur: 24px;
+  --glass-radius: 30px;
+  --glass-shadow: 0 21px 43px -29px #211845b0, inset 0 1px #c0e7ff6c;
+}
+
+:root:is([data-theme="monolith"],[data-theme="monolith-light"]) {
+  --glass-blur: 0px;
+  --glass-radius: 13px;
+  --glass-shadow: 0 8px 18px -15px #11111196;
+  --wake-center: #181818;
+  --wake-edge: #0a0a0a;
+  --wake-base: #040404;
+  --wake-label: #f6f6f6;
+  --wake-hint: #cdcdcd;
+}
+
+:root:is([data-theme="crimson-noir"],[data-theme="crimson-noir-light"]) {
+  --glass-blur: 7px;
+  --glass-radius: 15px;
+  --glass-shadow: 0 15px 37px -24px #210a16a8, inset 0 1px #ffbcc751;
+}
+
+:root:is([data-theme="cobalt-pulse"],[data-theme="cobalt-pulse-light"]) {
+  --glass-blur: 13px;
+  --glass-radius: 21px;
+  --glass-shadow: 0 16px 36px -24px #170e61a8, inset 0 1px #b8c3ff62, inset 0 -1px #f181d252;
+}
+
+:root:is([data-theme="rose-quartz"],[data-theme="rose-quartz-light"]) {
+  --glass-blur: 27px;
+  --glass-radius: 33px;
+  --glass-shadow: 0 20px 44px -29px #553347a0, inset 0 1px #ffe2ec9e;
+}
+
+/* The newer colorways describe a "universe" instead of the app's page, sidebar and hero tokens: map one to the other. */
+:root:is([data-theme="solar-flare"], [data-theme="solar-flare-light"], [data-theme="aurora"], [data-theme="aurora-light"], [data-theme="monolith"], [data-theme="monolith-light"], [data-theme="crimson-noir"], [data-theme="crimson-noir-light"], [data-theme="cobalt-pulse"], [data-theme="cobalt-pulse-light"], [data-theme="rose-quartz"], [data-theme="rose-quartz-light"]) {
+  --page: var(--universe-base);
+  --page-light: var(--universe-light);
+  --page-bloom: color-mix(in srgb, var(--universe-nebula) 62%, transparent);
+  --page-deep: var(--universe-depth);
+  --star-light: color-mix(in srgb, var(--universe-star) 40%, transparent);
+  --shadow: var(--glass-shadow);
+  --side: var(--surface);
+  --side-edge: var(--edge);
+  --side-ink: var(--ink);
+  --side-muted: var(--muted);
+  --side-hover: var(--accent-soft);
+  --side-active: var(--primary);
+  --side-active-ink: var(--primary-ink);
+  --hero: var(--surface);
+  --hero-border: var(--edge);
+  --hero-line: var(--line);
+  --hero-text: var(--ink);
+  --hero-muted: var(--muted);
+  --hero-accent: var(--accent);
+  --hero-primary-ink: var(--primary-ink);
+  --stat-fill: var(--surface);
+  --stat-ink: var(--ink);
+  --stat-edge: var(--edge);
+}
+
+/* Keep the same universe in every colorway: it is re-tinted, not redrawn. */
+.jarvis-cosmos, .jarvis-intro__canvas, .jarvis-intro__wake-dot { filter: var(--atlas-original-tint, none); }
+:root:is([data-theme="monolith"], [data-theme="monolith-light"]) :is(.jarvis-cosmos, .jarvis-intro__canvas, .jarvis-intro__wake-dot, #orb) { filter: grayscale(1); }
+/* Frame and canvas start from the same hologram navy, so the tint leaves no seam. */
+:root:not([data-theme="hologram"]):not([data-theme="frost"]) .jarvis-cosmos { --cosmos-field: #101b29; }
+
+/* The atlas panel and the status line under it are always a night sky, in light colorways too, so its text is always light. */
+:root:not([data-theme="hologram"]):not([data-theme="frost"]) .design-hud :is(.atlas, .hud-readiness) {
+  --hero: linear-gradient(151deg, color-mix(in srgb, var(--atlas-frame-field) 80%, var(--cosmos-atlas-nebula)), var(--atlas-frame-field) 70%);
+  --hero-border: color-mix(in srgb, var(--cosmos-atlas-nebula) 55%, transparent);
+  --hero-line: color-mix(in srgb, var(--cosmos-atlas-star) 28%, transparent);
+  --hero-text: var(--cosmos-atlas-star);
+  --hero-muted: color-mix(in srgb, var(--cosmos-atlas-star) 84%, var(--cosmos-atlas-nebula));
+  --hero-accent: color-mix(in srgb, var(--cosmos-atlas-nebula) 35%, var(--cosmos-atlas-star));
+  --hero-primary-ink: var(--atlas-frame-field);
+}
+
+/* The colorway picker. */
+.theme-picker select { min-height: 32px; max-width: 190px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.theme-picker option, .theme-picker optgroup { background: var(--surface-solid); color: var(--ink); }
+@media (max-width: 700px) { .theme-picker select { min-height: 44px; max-width: 150px; } }

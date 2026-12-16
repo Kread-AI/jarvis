@@ -1,0 +1,46 @@
+/* Review videos one at a time, and the "where the plan went" list. */
+.review-start { align-self: flex-start; justify-self: start; min-height: 44px; margin-bottom: 12px; }
+body.app-page .review-deck {
+  width: min(860px, 96vw); max-height: 94dvh; padding: 14px; overflow: auto;
+  border: 1px solid #7fd6ff55; border-radius: 22px; color: #dcecff; background: #0a1326;
+}
+.review-deck::backdrop { background: #02060fd9; }
+.review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.review-stage { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 16px; touch-action: pan-y; }
+.review-stage video { width: 100%; max-height: 74dvh; border-radius: 16px; background: #000; }
+.review-info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.review-info h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.review-info small { color: #9fb6d6; }
+.review-caption { max-height: 130px; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.review-actions, .review-moves { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-moves { margin-top: auto; }
+.review-moves button { flex: 1; }
+body.app-page .review-deck button { min-height: 44px; }
+.review-status { min-height: 18px; margin: 8px 0 0; color: #9fb6d6; font-size: 13px; text-align: center; }
+.review-done { grid-column: 1 / -1; padding: 30px 0; text-align: center; }
+@media (max-width: 640px) {
+  body.app-page .review-deck { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }
+  .review-stage { grid-template-columns: minmax(0, 1fr); }
+  .review-stage video { max-height: 48dvh; }
+}
+
+.usage-spent { margin-top: 18px; }
+.usage-spent h3 { margin: 0 0 4px; }
+.usage-spent-note { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
+.usage-spent ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.usage-spent li { display: grid; grid-template-columns: minmax(0, 1fr) auto 90px; align-items: baseline; gap: 4px 12px; }
+.usage-spent small { color: var(--muted); text-align: right; }
+.usage-spent-bar { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: #7fd6ff22; overflow: hidden; }
+.usage-spent-bar::after { content: ""; display: block; width: var(--share, 0%); height: 100%; background: #5adcff; }
+
+/* The inspector's flags beside a video: private things first, then things to check. */
+.inspector { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.inspector li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); overflow-wrap: anywhere; }
+.inspector li b { margin-right: 4px; font: 600 11px/1 ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: .1em; }
+.inspector .stop { border-color: #ff8a8a; background: rgba(255, 90, 90, .12); }
+.inspector .stop b { color: #ff9c9c; }
+.inspector .warn { border-color: #ffd27f; background: rgba(255, 190, 70, .10); }
+.inspector .warn b { color: #ffd27f; }
+.inspector .note b { color: var(--muted); }
+.inspector.ok, p.inspector { margin: 0; color: var(--muted); font-size: 13px; }

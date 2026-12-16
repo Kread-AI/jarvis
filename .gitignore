@@ -1,0 +1,10 @@
+# Private: API keys, email passwords, conversations, your real data
+data/
+demo-data/
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Roblox Studio writes this while a place file is open
+*.rbxlx.lock

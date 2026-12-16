@@ -1,0 +1,145 @@
+#needsCard {
+  container: needs / inline-size;
+  padding: 13px 14px;
+}
+
+#needsCard[data-needs-demo] {
+  max-inline-size: 460px;
+  margin-inline: auto;
+}
+
+#needsCard .needs-badge {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#needsCard #needsList {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+}
+
+#needsCard .need {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: 5px 8px;
+  min-height: 53px;
+  padding: 6px 8px;
+  border-inline-start: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--inset);
+}
+
+#needsCard .need-copy { min-width: 0; overflow-wrap: anywhere; }
+#needsCard .need-text { font-size: 13px; font-weight: 620; }
+
+#needsCard .need-source {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#needsCard .need-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
+#needsCard .need-link-set { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+#needsCard .need-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding-inline: 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+#needsCard .need-links a:hover { border-color: var(--accent); }
+#needsCard .need-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+#needsCard .need-actions { display: grid; grid-template-columns: repeat(2, minmax(44px, 1fr)); gap: 6px; }
+#needsCard .need-actions button { min-inline-size: 44px; padding-inline: 9px; font-size: 12px; }
+#needsCard [data-needs-action="done"] { color: var(--accent); }
+#needsCard :is(button, #needsHeading):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+#needsCard .need-result {
+  justify-self: end;
+  padding-inline: 4px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+#needsCard .need.is-done .need-text { color: var(--muted); text-decoration: line-through; }
+#needsCard .need.is-done .need-source { opacity: .75; }
+#needsCard .need.is-done .need-result { color: var(--success); }
+#needsCard .need.is-later { border-inline-start-color: var(--accent); }
+
+#needsCard #needsDeferred {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--nested);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#needsCard #needsStatus {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 940px) {
+  #needsCard { padding-inline: 10px; }
+}
+
+@media (pointer: coarse) {
+  #needsCard .need-links a { min-block-size: 44px; min-inline-size: 44px; }
+  #needsCard .need-actions button { min-block-size: 44px; }
+}
+
+@container needs (max-width: 255px) {
+  #needsCard .need { grid-template-columns: minmax(0, 1fr); }
+  #needsCard .need-actions { justify-self: start; }
+  #needsCard .need-result { justify-self: start; padding-inline: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #needsCard .need.is-done { animation: needs-card-done .34s ease-out both; }
+  #needsCard .need.is-later { animation: needs-card-later .32s ease-in both; }
+}
+
+@keyframes needs-card-done {
+  0%, 36% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes needs-card-later {
+  0%, 24% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(10px); }
+}

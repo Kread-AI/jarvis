@@ -1,0 +1,117 @@
+/* The calmer Home page: one big number, one next step, the atlas, and everything else on show in cards.
+   Look taken from the saved inspiration: few big stats, small mono labels, one accent, folded sections. */
+
+#talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
+#talk > * { grid-area: auto; min-width: 0; }
+
+.micro {
+  margin: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .15em;
+  font: 600 11px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------- heading */
+.home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 4px 0; }
+.home-head .kicker { display: none; }  /* the top bar already says the date */
+.home-head h1 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); font-weight: 650; letter-spacing: -.035em; line-height: 1.05; }
+body.app-page main #replayWake { display: grid; place-items: center; width: 40px; height: 40px; min-height: 40px; padding: 0; }
+#replayWake .icon { width: 18px; height: 18px; }
+
+/* ---------------------------------------------------------------- the big number and the next step */
+.home-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+.goal-card, .next-card { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 22px 24px; }
+
+.goal-number {
+  margin: 4px 0 0; color: var(--ink); font-size: clamp(54px, 7.2vw, 96px); font-weight: 600; line-height: .94;
+  letter-spacing: -.045em; font-variant-numeric: tabular-nums;
+}
+.goal-sub { margin: 0; color: var(--muted); font-size: 15px; }
+#homeBar {
+  width: 100%; height: 8px; margin: 6px 0 4px; border: 0; border-radius: 99px; overflow: hidden;
+  appearance: none; -webkit-appearance: none; background: var(--line); color: var(--accent);
+}
+#homeBar::-webkit-progress-bar { background: var(--line); }
+#homeBar::-webkit-progress-value { border-radius: 99px; background: var(--accent); transition: width .6s ease; }
+#homeBar::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
+
+.tip-jar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+#homeQuick { display: flex; flex-wrap: wrap; gap: 6px; }
+body.app-page .tip-jar button {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--accent-soft); color: var(--ink); font-weight: 650; cursor: pointer;
+}
+body.app-page .tip-jar button:hover { border-color: var(--accent); }
+#homeTipForm { display: flex; gap: 6px; }
+#homeTipAmount { width: 84px; min-height: 38px; padding: 0 12px; border-radius: 999px; }
+.goal-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 13px; }
+#homeSaid { min-height: 0; margin: 0; color: var(--accent); font-size: 13px; }
+#homeSaid:empty { display: none; }
+
+.next-card h2 { margin: 6px 0 0; font-size: clamp(20px, 2.1vw, 28px); font-weight: 640; letter-spacing: -.03em; line-height: 1.15; overflow-wrap: anywhere; }
+#nextWhy { margin: 0; color: var(--muted); font-size: 14.5px; }
+.next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.next-actions .primary { min-height: 44px; padding-inline: 20px; }
+
+.streak { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.streak p { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--muted); font-size: 13px; }
+.streak b { color: var(--ink); font-size: 28px; font-weight: 620; letter-spacing: -.04em; }
+.streak ol { display: flex; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.streak li {
+  display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%;
+  color: var(--muted); font: 600 10px/1 ui-monospace, Consolas, monospace;
+}
+.streak li.on { border-color: var(--accent); background: var(--accent); color: var(--surface-solid, #fff); }
+
+/* ---------------------------------------------------------------- the atlas and the conversation */
+#talk .home-main > * { grid-area: auto; }
+.home-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 14px; align-items: stretch; }
+.home-main .atlas { display: flex; flex-direction: column; border-radius: 23px; }
+.home-main #orb { flex: 1 0 auto; height: clamp(300px, 46vh, 520px); }
+.home-main .atlas-telemetry, .home-main .atlas-mode { display: none; }
+.home-main .transcript { display: flex; flex-direction: column; min-height: 0; }
+.home-main #log { flex: 1 1 0; max-height: clamp(260px, 46vh, 460px); }
+.home-main #composer { margin-top: auto; }
+
+/* ---------------------------------------------------------------- everything on show */
+.home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+body.app-page .home-cards .fold { padding: 16px 20px 18px; }
+.fold-head { display: flex; align-items: center; gap: 12px; min-height: 30px; margin-bottom: 8px; }
+.fold-head h2 { margin: 0; font-size: 15px; font-weight: 640; letter-spacing: -.01em; }
+.fold-head > :is(span, time) {
+  margin-left: auto; color: var(--muted); font: 500 12px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.home-cards .vitals { grid-column: 1 / -1; }
+.fold .calendar-label { margin-top: 12px; }
+
+.vital-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.vital-grid .stat-card { position: relative; min-height: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: transparent; box-shadow: none; }
+.vital-grid .stat-label h2 { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.vital-grid .stat-value { margin: 6px 0 0; font-size: 28px; font-weight: 620; letter-spacing: -.03em; }
+.vital-grid .vital-trend { position: absolute; right: 8px; bottom: 8px; color: var(--accent); }
+
+.home-top ~ .hud-readiness, #talk > .hud-readiness { margin-top: 2px; }
+
+@media (max-width: 1000px) {
+  .home-main { grid-template-columns: minmax(0, 1fr); }
+  .home-main #orb { height: clamp(250px, 42vh, 400px); }
+}
+@media (max-width: 760px) {
+  .home-top { grid-template-columns: minmax(0, 1fr); }
+  .goal-card, .next-card { padding: 18px; }
+  .goal-number { font-size: clamp(52px, 17vw, 72px); }
+  .home-cards { grid-template-columns: minmax(0, 1fr); }
+  body.app-page .home-cards .fold { padding: 14px 16px 16px; }
+  .home-main #orb { height: 262px; }
+}
+
+/* ---------------------------------------------------------------- Voice settings: talk from anywhere */
+.ear-setting { display: grid; gap: 8px; align-content: start; }
+.ear-setting .ear-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: 26px; color: var(--muted); font-size: 13px; }
+.ear-setting .small { margin: 0; }
+.ear-setting #earTime { justify-self: start; margin-left: 26px; min-height: 36px; }
+.voice-settings { align-items: start; }
+.ear-setting { grid-column: 1 / -1; }
+.ear-setting > p:first-of-type { max-width: 70ch; }
+
+/* No scroll bars: the page and the conversation still scroll, they just do not draw a bar. */
+html, #log { scrollbar-width: none; }
+html::-webkit-scrollbar, #log::-webkit-scrollbar { display: none; }

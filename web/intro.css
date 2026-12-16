@@ -1,0 +1,284 @@
+.jarvis-intro {
+  --ji-signal-base: #ffc0ab;
+  --ji-highlight-base: #ffdbcd;
+  --ji-text-base: #fff5f0;
+  --ji-hot: #ffad62;
+  --ji-violet: #a978fa;
+  --ji-blue: #5798ff;
+  --ji-tip: #c1c8df;
+  --ji-signal: var(--ji-signal-base);
+  --ji-highlight: var(--ji-highlight-base);
+  --ji-text: var(--ji-text-base);
+  --ji-brain: var(--ji-highlight);
+  --ji-white: color-mix(in srgb, #fff8ed 92%, var(--ji-brain));
+  --ji-orange: color-mix(in srgb, var(--ji-hot) 77%, var(--ji-signal));
+  --ji-pink: color-mix(in srgb, #fa6687 74%, var(--ji-brain));
+  --ji-magenta: color-mix(in srgb, var(--ji-violet) 76%, var(--ji-pink));
+  --ji-cool: color-mix(in srgb, var(--ji-blue) 71%, var(--ji-brain));
+  --ji-mist: color-mix(in srgb, var(--ji-tip) 76%, var(--ji-brain));
+  --ji-status: color-mix(in srgb, var(--ji-text) 68%, #353640);
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #040407;
+  color: var(--ji-text);
+  color-scheme: dark;
+  font: 400 16px/1.5 var(--font, system-ui, sans-serif);
+  opacity: 1;
+  transition: opacity 700ms cubic-bezier(.42, 0, .38, 1);
+  overscroll-behavior: contain;
+  touch-action: none;
+  cursor: default;
+}
+
+:root:is([data-theme="hologram"], [data-scheme="dark"]) .jarvis-intro:not([data-theme]),
+.jarvis-intro[data-theme="hologram"] {
+  --ji-signal-base: #b1e5ff;
+  --ji-highlight-base: #c3eaff;
+  --ji-text-base: #f0faff;
+  --ji-hot: #ffb67e;
+  --ji-violet: #9e94ef;
+  --ji-blue: #65b8ff;
+  --ji-tip: #c3d7e9;
+}
+
+.jarvis-intro[data-use-deck-theme] {
+  --ji-signal: var(--signal, var(--ji-signal-base));
+  --ji-highlight: var(--hero-accent, var(--ji-highlight-base));
+  --ji-text: var(--hero-text, var(--ji-text-base));
+  --ji-brain: var(--brain-accent, var(--ji-highlight));
+}
+
+:root:is([data-brain="claude"], [data-brain="openai"], [data-brain="meta"]) .jarvis-intro:not([data-use-deck-theme]) {
+  --ji-brain: color-mix(in srgb, var(--brain-raw, var(--ji-highlight)) 78%, var(--ji-highlight));
+}
+
+.jarvis-intro[data-leaving] { opacity: 0; }
+
+.jarvis-intro__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.jarvis-intro__wake {
+  display: none;
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(84vw, 320px);
+  padding: 0 14px 16px;
+  transform: translate(-50%, -6px);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ji-status);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+}
+
+.jarvis-intro[data-gate] .jarvis-intro__wake {
+  display: grid;
+  justify-items: center;
+}
+
+.jarvis-intro__wake:focus-visible { outline: none; }
+.jarvis-intro__wake:focus-visible .jarvis-intro__wake-label {
+  text-decoration: underline color-mix(in srgb, var(--ji-status) 56%, transparent);
+  text-underline-offset: .38em;
+}
+
+.jarvis-intro__wake-dot {
+  width: 9px;
+  height: 9px;
+  margin: 2px 0 26px;
+  border-radius: 50%;
+  background: var(--ji-white);
+  box-shadow: 0 0 16px 2px color-mix(in srgb, var(--ji-brain) 65%, transparent);
+  animation: ji-wake-breathe 2.85s ease-in-out infinite;
+}
+
+@keyframes ji-wake-breathe {
+  0%, 100% { opacity: .56; transform: scale(.72); }
+  48% { opacity: .98; transform: scale(1.04); }
+}
+
+.jarvis-intro__wake-label {
+  color: var(--ji-text);
+  font-size: clamp(13px, 1.9vmin, 16px);
+  font-weight: 450;
+  letter-spacing: .095em;
+}
+
+.jarvis-intro__wake-hint {
+  margin-top: 9px;
+  color: var(--ji-status);
+  font-size: 11px;
+  letter-spacing: .07em;
+}
+
+.jarvis-intro__copy {
+  --ji-gap: min(40vh, clamp(120px, 30.3vmin, 330px));
+  position: absolute;
+  top: calc(44% + var(--ji-gap));
+  inset-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.jarvis-intro__status,
+.jarvis-intro__greeting {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(4px);
+  transition: opacity 310ms ease, filter 400ms ease, transform 420ms cubic-bezier(.18, .7, .2, 1);
+}
+
+.jarvis-intro__status {
+  color: var(--ji-status);
+  font: 500 clamp(10px, 1.55vmin, 12px)/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .19em;
+}
+
+.jarvis-intro__status[data-line="boot"] {
+  position: fixed;
+  inset-inline: 20px;
+  top: calc(44% + clamp(32px, 5.5vmin, 54px));
+}
+
+.jarvis-intro__greeting {
+  max-inline-size: 44rem;
+  color: var(--ji-text);
+  font-size: clamp(14px, 2.2vmin, 19px);
+  letter-spacing: .024em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--ji-brain) 36%, transparent);
+}
+
+.jarvis-intro[data-beat="boot"] [data-line="boot"],
+.jarvis-intro[data-beat="memory"] [data-line="memory"],
+.jarvis-intro[data-beat="voice"] [data-line="voice"],
+.jarvis-intro[data-beat="greeting"] .jarvis-intro__greeting,
+.jarvis-intro[data-beat="quiet"] :is([data-line="boot"], .jarvis-intro__greeting) {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+.jarvis-intro__caret {
+  display: inline-block;
+  width: 1px;
+  height: .91em;
+  margin-inline-start: .29em;
+  vertical-align: -.04em;
+  border-radius: 1px;
+  background: var(--ji-white);
+  box-shadow: 0 0 6px var(--ji-brain);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.jarvis-intro[data-beat="greeting"]:not([data-typed]) .jarvis-intro__caret {
+  animation: ji-caret-glow 830ms ease-in-out infinite;
+}
+
+@keyframes ji-caret-glow {
+  0%, 100% { opacity: .39; }
+  50% { opacity: .94; }
+}
+
+.jarvis-intro[data-reduced] { animation: ji-intro-enter 240ms ease-out both; transition-duration: 410ms; }
+.jarvis-intro[data-reduced][data-leaving] { animation: none; }
+.jarvis-intro[data-reduced] .jarvis-intro__copy { top: 45%; row-gap: 11px; }
+.jarvis-intro[data-reduced] :is(.jarvis-intro__status, .jarvis-intro__greeting) {
+  grid-area: auto;
+  filter: none;
+  transform: none;
+  transition: opacity 220ms ease;
+}
+.jarvis-intro[data-reduced] .jarvis-intro__status[data-line="boot"] { position: static; }
+.jarvis-intro[data-reduced] :is([data-line="memory"], [data-line="voice"], .jarvis-intro__caret) { display: none; }
+
+@keyframes ji-intro-enter { from { opacity: 0; } to { opacity: 1; } }
+
+.jarvis-intro__skip,
+.jarvis-intro__speaker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset-block-end: max(clamp(12px, 2.6vh, 34px), env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ji-status);
+  cursor: pointer;
+  transition: opacity 250ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.jarvis-intro__skip {
+  inset-inline-end: max(clamp(14px, 2.6vw, 44px), env(safe-area-inset-right));
+  min-width: 56px;
+  opacity: 0;
+  font: 500 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: .13em;
+}
+
+.jarvis-intro__speaker {
+  inset-inline-start: max(clamp(14px, 2.6vw, 44px), env(safe-area-inset-left));
+}
+
+.jarvis-intro__speaker svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.jarvis-intro[data-gate] .jarvis-intro__speaker,
+.jarvis-intro__speaker .ji-speaker-cross,
+.jarvis-intro__speaker[aria-pressed="true"] .ji-speaker-wave { display: none; }
+.jarvis-intro__speaker[aria-pressed="true"] .ji-speaker-cross { display: block; }
+
+.jarvis-intro:is([data-gate], [data-skip]) .jarvis-intro__skip,
+.jarvis-intro__skip:focus-visible { opacity: 1; }
+
+.jarvis-intro :is(.jarvis-intro__skip, .jarvis-intro__speaker):is(:hover, :focus-visible) {
+  color: var(--ji-text);
+}
+.jarvis-intro :is(.jarvis-intro__wake, .jarvis-intro__skip, .jarvis-intro__speaker):hover { background: transparent; }
+.jarvis-intro :is(.jarvis-intro__skip, .jarvis-intro__speaker):focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--ji-status) 75%, transparent);
+  outline-offset: 0;
+}
+
+.jarvis-intro__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-intro__wake-dot, .jarvis-intro__caret { animation: none; }
+}

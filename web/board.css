@@ -1,0 +1,56 @@
+/* The Board screen and the phone panel on Connections. Load after the app's shell and theme styles. */
+:is(#board, #phonePanel) { min-width: 0; overflow-wrap: anywhere; }
+:is(#board, #phonePanel) [hidden] { display: none !important; }
+:is(#board, #phonePanel) :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+:is(#board, #phonePanel) :is(h2, h3, h4, p, ul, ol) { margin: 0; }
+#board ul { padding: 0; list-style: none; }
+#board .page-intro { margin-top: 8px; color: var(--muted); }
+:is(#board, #phonePanel) h2 { font-size: clamp(18px, 2.1vw, 23px); font-weight: 690; line-height: 1.2; letter-spacing: -.025em; }
+#board h3 { font-size: 15px; font-weight: 680; }
+#board h4 { font-size: 14px; font-weight: 700; line-height: 1.35; }
+:is(#board, #phonePanel) .board-meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+:is(#board .board-panel, #phonePanel) {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 23px);
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+}
+#board .board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+#board .board-panel-body { display: grid; gap: 12px; }
+#board .board-report { max-width: 68ch; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.6; }
+:is(#board, #phonePanel) .board-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:is(#board, #phonePanel) .board-button { min-height: 44px; padding: 6px 14px; border-radius: 999px; color: var(--ink); }
+:is(#board, #phonePanel) .board-button.primary { color: var(--primary-ink, #fff); }
+#board .board-quiet { justify-self: start; border-color: transparent; background: transparent; color: var(--muted); font-size: 12px; }
+
+:is(#board, #phonePanel) .board-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+:is(#board, #phonePanel) .board-form label { display: grid; gap: 3px; flex: 1 1 130px; min-width: 0; color: var(--muted); font-size: 12px; }
+:is(#board, #phonePanel) .board-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--nested);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+#board .board-form .wide { flex-basis: 260px; }
+
+#board .board-changes, #board .board-old { display: grid; gap: 8px; }
+#board .board-change { display: grid; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--nested); }
+#board .board-change-head { display: flex; justify-content: space-between; gap: 12px; }
+#board .board-change-head > div { min-width: 0; }
+#board .board-verdict { flex: none; max-width: 45%; text-align: end; color: var(--muted); font-size: 13px; font-weight: 700; }
+#board .board-verdict[data-verdict="Looks better"] { color: var(--accent); }
+#board .board-verdict[data-verdict="Looks worse"] { color: var(--danger, #ff8d9a); }
+#board .board-days li, #board .board-old li { display: grid; gap: 3px; padding-block: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+#board details > summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 655; cursor: pointer; }
+
+#phonePanel ol { display: grid; gap: 4px; padding-inline-start: 20px; font-size: 13px; }
+#phonePanel ol:empty { display: none; }
+#phonePanel .phone-state { font-size: 14px; font-weight: 600; }

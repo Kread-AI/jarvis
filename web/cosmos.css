@@ -1,0 +1,23 @@
+.jarvis-cosmos {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 36 / 19;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--cosmos-field, #1c1522);
+}
+
+:root:is([data-theme="hologram"], [data-scheme="dark"]) .jarvis-cosmos { --cosmos-field: #101b29; }
+
+.jarvis-cosmos > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+.jarvis-cosmos.is-hot { cursor: pointer; }

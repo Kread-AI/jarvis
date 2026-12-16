@@ -1,0 +1,12 @@
+/* The jump-to-page box (Ctrl+K). Uses the same glass look as the rest of the app. */
+dialog.palette {
+  width: min(520px, calc(100vw - 32px)); margin: 14vh auto 0; padding: 14px; border: 1px solid var(--line);
+  border-radius: 18px; background: var(--glass-solid, #20354b); color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+}
+dialog.palette::backdrop { background: rgba(2, 6, 16, .55); backdrop-filter: blur(4px); }
+.palette input { width: 100%; min-height: 46px; font-size: 16px; }
+.palette-list { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 2px; max-height: 50vh; overflow: auto; }
+.palette-list li { padding: 10px 12px; border-radius: 10px; cursor: pointer; color: var(--muted); }
+.palette-list li.on, .palette-list li:hover { background: var(--accent-soft); color: var(--ink); }
+.palette-hint { margin: 0; text-align: right; }

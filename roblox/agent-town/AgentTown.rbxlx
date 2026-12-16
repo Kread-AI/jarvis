@@ -1,0 +1,1132 @@
+<roblox version="4">
+	<Item class="ReplicatedStorage" referent="RBX1">
+		<Properties>
+			<string name="Name">ReplicatedStorage</string>
+		</Properties>
+		<Item class="Folder" referent="RBX2">
+			<Properties>
+				<string name="Name">AgentTown</string>
+			</Properties>
+			<Item class="ModuleScript" referent="RBX3">
+				<Properties>
+					<string name="Name">Config</string>
+					<ProtectedString name="Source"><![CDATA[-- Every number in the game. Change a price or a pace here, then run build.py.
+local Config = {}
+
+Config.FLOORS = 10
+Config.BOSS_EVERY = 150 -- seconds between boss visits
+Config.BOSS_STAYS = 45
+Config.BOSS_HITS = 15
+Config.BOSSES = { "The Procrastinator", "Scroll Beast", "Snooze Golem", "The Draft Hoarder", "Lag Wraith", "Later Dragon" }
+
+-- In pad order. `cost` is the first level's price and `growth` multiplies it for each level after.
+Config.ITEMS = {
+	{ id = "agent", name = "Hire an agent", does = "One more agent brings lessons home", cost = 15, growth = 3, max = 5 },
+	{ id = "boots", name = "Faster agents", does = "Agents move quicker", cost = 30, growth = 2.6, max = 5, needs = { agent = 1 } },
+	{ id = "observatory", name = "Observatory", does = "Lessons appear twice as often", cost = 40, growth = 1, max = 1, needs = { agent = 1 } },
+	{ id = "bright", name = "Better lessons", does = "Every lesson is worth more", cost = 60, growth = 2.5, max = 6, needs = { observatory = 1 } },
+	{ id = "studio", name = "Film studio", does = "A quarter more from every lesson", cost = 200, growth = 1, max = 1, needs = { observatory = 1 } },
+	{ id = "workshop", name = "Clip workshop", does = "Agents carry two at once", cost = 500, growth = 1, max = 1, needs = { studio = 1 } },
+	{ id = "scores", name = "Score tower", does = "Some lessons turn gold: worth five", cost = 900, growth = 1, max = 1, needs = { workshop = 1 } },
+	{ id = "hall", name = "Board hall", does = "The town earns by itself", cost = 1500, growth = 1, max = 1, needs = { scores = 1 } },
+	{ id = "floor", name = "Trip tower floor", does = "Each floor earns more by itself", cost = 600, growth = 1.45, max = 10, needs = { hall = 1 } },
+}
+
+return Config
+]]></ProtectedString>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBX4">
+				<Properties>
+					<string name="Name">Economy</string>
+					<ProtectedString name="Source"><![CDATA[-- The rules of the money, with nothing from the Roblox world in them, so they can be checked on their own.
+local Config = require(script.Parent.Config)
+
+local Economy = {}
+
+local byId = {}
+for _, item in Config.ITEMS do
+	byId[item.id] = item
+end
+
+function Economy.item(id)
+	return byId[id]
+end
+
+function Economy.new()
+	return { lessons = 0, levels = {}, towns = 0 }
+end
+
+function Economy.level(state, id)
+	return state.levels[id] or 0
+end
+
+function Economy.price(state, id)
+	local item = byId[id]
+	return math.floor(item.cost * item.growth ^ Economy.level(state, id) + 0.5)
+end
+
+-- Whether the pad is on offer: not finished, and what it builds on is already there.
+function Economy.open(state, id)
+	local item = byId[id]
+	if not item or Economy.level(state, id) >= item.max then
+		return false
+	end
+	for need, level in item.needs or {} do
+		if Economy.level(state, need) < level then
+			return false
+		end
+	end
+	return true
+end
+
+function Economy.buy(state, id)
+	if not Economy.open(state, id) then
+		return false
+	end
+	local price = Economy.price(state, id)
+	if state.lessons < price then
+		return false
+	end
+	state.lessons -= price
+	state.levels[id] = Economy.level(state, id) + 1
+	return true
+end
+
+local function bonus(state)
+	return 1 + 0.5 * state.towns
+end
+
+function Economy.value(state)
+	local worth = (2 + Economy.level(state, "bright")) * (Economy.level(state, "studio") > 0 and 1.25 or 1)
+	return math.max(1, math.floor(worth * bonus(state) + 0.5))
+end
+
+function Economy.agents(state)
+	return 1 + Economy.level(state, "agent")
+end
+
+function Economy.speed(state)
+	return 14 + 3 * Economy.level(state, "boots")
+end
+
+function Economy.carry(state)
+	return Economy.level(state, "workshop") > 0 and 2 or 1
+end
+
+function Economy.spawnEvery(state)
+	return Economy.level(state, "observatory") > 0 and 0.35 or 0.8
+end
+
+function Economy.fieldLimit(state)
+	return Economy.level(state, "observatory") > 0 and 30 or 16
+end
+
+function Economy.goldChance(state)
+	return Economy.level(state, "scores") > 0 and 0.12 or 0
+end
+
+-- Lessons a second the town earns with nobody walking.
+function Economy.passive(state)
+	return math.floor((5 * Economy.level(state, "hall") + 3 * Economy.level(state, "floor")) * bonus(state))
+end
+
+function Economy.complete(state)
+	for _, item in Config.ITEMS do
+		if Economy.level(state, item.id) < item.max then
+			return false
+		end
+	end
+	return true
+end
+
+-- A finished town can be started again, bigger: everything resets and every lesson is worth half as much again.
+function Economy.rebirth(state)
+	if not Economy.complete(state) then
+		return false
+	end
+	state.lessons, state.levels = 0, {}
+	state.towns += 1
+	return true
+end
+
+function Economy.bossReward(state)
+	return 25 + 15 * (Economy.passive(state) + Economy.value(state) * Economy.agents(state))
+end
+
+-- The cheapest thing on offer: what the player is working towards.
+function Economy.goal(state)
+	local best
+	for _, item in Config.ITEMS do
+		if Economy.open(state, item.id) and (not best or Economy.price(state, item.id) < Economy.price(state, best.id)) then
+			best = item
+		end
+	end
+	return best
+end
+
+-- Saved data is only trusted as far as it makes sense.
+function Economy.clean(raw)
+	local state = Economy.new()
+	if type(raw) ~= "table" then
+		return state
+	end
+	local function whole(value, limit)
+		if type(value) ~= "number" or value ~= value or value < 0 then
+			return 0
+		end
+		return math.floor(math.min(value, limit))
+	end
+	state.lessons = whole(raw.lessons, 1e12)
+	state.towns = whole(raw.towns, 1000)
+	if type(raw.levels) == "table" then
+		for _, item in Config.ITEMS do
+			local level = whole(raw.levels[item.id], item.max)
+			if level > 0 then
+				state.levels[item.id] = level
+			end
+		end
+	end
+	return state
+end
+
+function Economy.format(number)
+	local text = tostring(math.floor(number))
+	local grouped = text:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+	return (grouped:gsub("^,", ""))
+end
+
+return Economy
+]]></ProtectedString>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="ServerScriptService" referent="RBX5">
+		<Properties>
+			<string name="Name">ServerScriptService</string>
+		</Properties>
+		<Item class="ModuleScript" referent="RBX6">
+			<Properties>
+				<string name="Name">Builder</string>
+				<ProtectedString name="Source"><![CDATA[-- Everything you can see, made out of plain parts so the game needs no uploads.
+local CollectionService = game:GetService("CollectionService")
+local Lighting = game:GetService("Lighting")
+
+local Config = require(game:GetService("ReplicatedStorage").AgentTown.Config)
+
+local Builder = {}
+
+local function rgb(r, g, b)
+	return Color3.fromRGB(r, g, b)
+end
+
+local NAVY, SLATE, WHITE = rgb(26, 40, 80), rgb(62, 84, 138), rgb(225, 235, 255)
+local CYAN, PINK, AMBER, VIOLET, BLUE, GOLD, RED =
+	rgb(90, 220, 255), rgb(255, 110, 190), rgb(255, 184, 72), rgb(170, 130, 255), rgb(90, 140, 255), rgb(255, 214, 64), rgb(255, 80, 90)
+
+-- Where each thing stands, measured from the middle of a plot.
+local SPOTS = {
+	observatory = Vector3.new(-44, 0, -8),
+	studio = Vector3.new(-24, 0, -38),
+	hall = Vector3.new(2, 0, -42),
+	workshop = Vector3.new(28, 0, -36),
+	scores = Vector3.new(44, 0, -8),
+	floor = Vector3.new(50, 0, -42),
+	boss = Vector3.new(-48, 0, -42),
+}
+local SITE_NAMES = {
+	observatory = "Observatory", studio = "Film studio", hall = "Board hall",
+	workshop = "Clip workshop", scores = "Score tower", floor = "Trip tower",
+}
+Builder.HOME = Vector3.new(0, 0, -6)
+Builder.SPAWN = Vector3.new(0, 4, 40) -- among the lessons, looking at the town
+Builder.FIELD = { x = 52, near = 32, far = 62 }
+
+local function part(parent, size, cframe, color, material, extra)
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = typeof(cframe) == "Vector3" and CFrame.new(cframe) or cframe
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	for key, value in extra or {} do
+		p[key] = value
+	end
+	p.Parent = parent
+	return p
+end
+
+-- A standing cylinder: `across` wide and `tall` high, resting on `base`.
+local function drum(parent, base, across, tall, color, material, extra)
+	local p = part(parent, Vector3.new(tall, across, across), CFrame.new(base + Vector3.new(0, tall / 2, 0)) * CFrame.Angles(0, 0, math.pi / 2), color, material, extra)
+	p.Shape = Enum.PartType.Cylinder
+	return p
+end
+
+local function block(parent, base, size, color, material, extra)
+	return part(parent, size, base + Vector3.new(0, size.Y / 2, 0), color, material, extra)
+end
+
+local function sign(adornee, title, detail, color, height, wide)
+	local board = Instance.new("BillboardGui")
+	board.Name = "Sign"
+	board.Size = UDim2.new(wide or 9, 0, detail and 3.4 or 2, 0)
+	board.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
+	board.MaxDistance = 170
+	board.LightInfluence = 0
+	local function line(name, text, tint, y, tall)
+		local label = Instance.new("TextLabel")
+		label.Name = name
+		label.BackgroundTransparency = 1
+		label.Position = UDim2.fromScale(0, y)
+		label.Size = UDim2.fromScale(1, tall)
+		label.Font = Enum.Font.GothamBold
+		label.Text = text
+		label.TextColor3 = tint
+		label.TextStrokeTransparency = 0.35
+		label.TextScaled = true
+		label.Parent = board
+	end
+	line("Title", title, color, 0, detail and 0.55 or 1)
+	if detail then
+		line("Detail", detail, WHITE, 0.58, 0.4)
+	end
+	board.Adornee = adornee
+	board.Parent = adornee
+	return board
+end
+
+local function glow(p, color, range)
+	local light = Instance.new("PointLight")
+	light.Color = color
+	light.Range = range or 14
+	light.Brightness = 1.5
+	light.Parent = p
+end
+
+local function ring(parent, centre, across, color)
+	drum(parent, centre + Vector3.new(0, 0.05, 0), across, 0.2, color, Enum.Material.Neon, { CanCollide = false, Transparency = 0.45 })
+	drum(parent, centre + Vector3.new(0, 0.1, 0), across - 1.2, 0.2, NAVY, Enum.Material.SmoothPlastic, { CanCollide = false })
+end
+
+function Builder.world()
+	Lighting.ClockTime = 0.5
+	Lighting.Brightness = 2
+	Lighting.Ambient = rgb(140, 150, 195)
+	Lighting.OutdoorAmbient = rgb(135, 150, 200)
+	local air = Instance.new("Atmosphere")
+	air.Density = 0.25
+	air.Color = rgb(90, 110, 170)
+	air.Decay = rgb(20, 26, 60)
+	air.Parent = Lighting
+	local bloom = Instance.new("BloomEffect")
+	bloom.Intensity = 0.4
+	bloom.Size = 18
+	bloom.Threshold = 1.2
+	bloom.Parent = Lighting
+end
+
+-- The ground of one plot, its library, and the faint outlines of what is not built yet.
+function Builder.plot(index)
+	local origin = Vector3.new(((index - 1) % 3 - 1) * 170, 0, math.floor((index - 1) / 3) * 180 - 90)
+	local folder = Instance.new("Folder")
+	folder.Name = "Plot" .. index
+
+	local ground = Instance.new("Folder")
+	ground.Name = "Ground"
+	ground.Parent = folder
+	block(ground, origin - Vector3.new(0, 2, 0), Vector3.new(136, 2, 136), NAVY)
+	for _, edge in { { 0, -68, 136, 1 }, { 0, 68, 136, 1 }, { -68, 0, 1, 136 }, { 68, 0, 1, 136 } } do
+		block(ground, origin + Vector3.new(edge[1], 0, edge[2]), Vector3.new(edge[3], 0.6, edge[4]), CYAN, Enum.Material.Neon)
+	end
+	local field = (Builder.FIELD.near + Builder.FIELD.far) / 2
+	block(ground, origin + Vector3.new(0, 0, field), Vector3.new(Builder.FIELD.x * 2 + 6, 0.1, Builder.FIELD.far - Builder.FIELD.near + 6), SLATE, nil, { CanCollide = false, Transparency = 0.5 })
+
+	-- The library: where every lesson ends up.
+	local home = origin + Builder.HOME + Vector3.new(0, 0, -8)
+	ring(ground, home, 24, CYAN)
+	drum(ground, home, 14, 2, SLATE)
+	drum(ground, home + Vector3.new(0, 2, 0), 11, 6, rgb(30, 70, 120), Enum.Material.Glass, { Transparency = 0.25 })
+	drum(ground, home + Vector3.new(0, 8, 0), 12, 1, CYAN, Enum.Material.Neon)
+	local heart = part(ground, Vector3.new(3.4, 3.4, 3.4), CFrame.new(home + Vector3.new(0, 13, 0)) * CFrame.Angles(math.pi / 4, 0, math.pi / 4), CYAN, Enum.Material.Neon, { CanCollide = false })
+	CollectionService:AddTag(heart, "Spin")
+	glow(heart, CYAN, 26)
+	sign(heart, "Library", nil, CYAN, 4)
+
+	for id, spot in SPOTS do
+		if id ~= "boss" then
+			local site = Instance.new("Folder")
+			site.Name = "site_" .. id
+			site.Parent = folder
+			local base = drum(site, origin + spot, 15, 0.2, SLATE, Enum.Material.Neon, { CanCollide = false, Transparency = 0.45 })
+			sign(base, SITE_NAMES[id], "Not built yet", rgb(140, 165, 220), 4, 10)
+			-- Four corner posts, so an empty site can be seen from across the town.
+			for _, corner in { { -5, -5 }, { 5, -5 }, { -5, 5 }, { 5, 5 } } do
+				block(site, origin + spot + Vector3.new(corner[1], 0, corner[2]), Vector3.new(0.4, 5, 0.4), SLATE, Enum.Material.Neon, { CanCollide = false, Transparency = 0.5 })
+			end
+		end
+	end
+	return folder, origin
+end
+
+local draw = {}
+
+function draw.observatory(model, at)
+	drum(model, at, 13, 6, SLATE)
+	drum(model, at + Vector3.new(0, 6, 0), 14, 1, VIOLET, Enum.Material.Neon)
+	part(model, Vector3.new(11, 11, 11), at + Vector3.new(0, 7, 0), rgb(110, 90, 190), Enum.Material.Glass, { Shape = Enum.PartType.Ball, Transparency = 0.2 })
+	part(model, Vector3.new(1.6, 1.6, 9), CFrame.new(at + Vector3.new(0, 11.5, 3)) * CFrame.Angles(-0.6, 0, 0), WHITE, Enum.Material.Metal)
+	return 17, VIOLET
+end
+
+function draw.studio(model, at)
+	block(model, at, Vector3.new(15, 10, 11), rgb(60, 36, 80))
+	block(model, at + Vector3.new(0, 10, 0), Vector3.new(16, 1, 12), PINK, Enum.Material.Neon)
+	block(model, at + Vector3.new(0, 2, 5.6), Vector3.new(11, 6, 0.3), PINK, Enum.Material.Neon, { Transparency = 0.25 })
+	return 15, PINK
+end
+
+function draw.workshop(model, at)
+	block(model, at, Vector3.new(13, 8, 11), rgb(80, 58, 34))
+	for _, side in { -1, 1 } do
+		local roof = Instance.new("WedgePart")
+		roof.Anchored = true
+		roof.Size = Vector3.new(13, 4, 5.5)
+		roof.CFrame = CFrame.new(at + Vector3.new(0, 10, side * 2.75)) * CFrame.Angles(0, side > 0 and math.pi or 0, 0)
+		roof.Color = AMBER
+		roof.Material = Enum.Material.Neon
+		roof.Transparency = 0.2
+		roof.Parent = model
+	end
+	return 16, AMBER
+end
+
+function draw.scores(model, at)
+	for i, tall in { 10, 24, 17 } do
+		local x = (i - 2) * 4.4
+		block(model, at + Vector3.new(x, 0, 0), Vector3.new(3.8, tall, 3.8), rgb(34, 54, 110))
+		block(model, at + Vector3.new(x, tall, 0), Vector3.new(4.2, 0.8, 4.2), BLUE, Enum.Material.Neon)
+	end
+	return 29, BLUE
+end
+
+function draw.hall(model, at)
+	block(model, at, Vector3.new(18, 1.5, 12), WHITE)
+	for x = -7, 7, 3.5 do
+		drum(model, at + Vector3.new(x, 1.5, 4.5), 1.4, 8, WHITE)
+	end
+	block(model, at + Vector3.new(0, 1.5, -1), Vector3.new(15, 8, 8), SLATE)
+	block(model, at + Vector3.new(0, 9.5, 0), Vector3.new(19, 1.4, 13), WHITE)
+	block(model, at + Vector3.new(0, 10.9, 0), Vector3.new(12, 2, 8), CYAN, Enum.Material.Neon, { Transparency = 0.3 })
+	return 17, WHITE
+end
+
+function draw.floor(model, at, level)
+	local STOREY = 5
+	for i = 1, level do
+		local y = (i - 1) * STOREY
+		block(model, at + Vector3.new(0, y, 0), Vector3.new(11, STOREY - 0.6, 11), rgb(70, 40, 90))
+		block(model, at + Vector3.new(0, y + STOREY - 0.6, 0), Vector3.new(12.4, 0.6, 12.4), PINK, Enum.Material.Neon)
+	end
+	for i = level + 1, Config.FLOORS do
+		block(model, at + Vector3.new(0, (i - 1) * STOREY, 0), Vector3.new(11, 0.25, 11), PINK, Enum.Material.Neon, { CanCollide = false, Transparency = 0.82 })
+	end
+	if level >= Config.FLOORS then
+		block(model, at + Vector3.new(0, level * STOREY, 0), Vector3.new(0.5, 9, 0.5), WHITE, Enum.Material.Metal)
+		block(model, at + Vector3.new(2.6, level * STOREY + 6, 0), Vector3.new(5, 3, 0.2), GOLD, Enum.Material.Neon, { CanCollide = false })
+	end
+	return level * STOREY + 5, PINK
+end
+
+-- Draws (or redraws) one building. The whole thing is replaced, so a level can never be drawn twice.
+function Builder.building(folder, origin, id, level, title)
+	local old = folder:FindFirstChild(id)
+	if old then
+		old:Destroy()
+	end
+	local site = folder:FindFirstChild("site_" .. id)
+	if site then
+		for _, thing in site:GetDescendants() do
+			if thing:IsA("BasePart") then
+				thing.Transparency = if level > 0 then 1 else (if thing.Size.Y > 1 then 0.5 else 0.45)
+			elseif thing:IsA("BillboardGui") then
+				thing.Enabled = level < 1
+			end
+		end
+	end
+	if level < 1 or not draw[id] then
+		return
+	end
+	local model = Instance.new("Model")
+	model.Name = id
+	local height, color = draw[id](model, origin + SPOTS[id], level)
+	local anchor = block(model, origin + SPOTS[id], Vector3.new(1, 0.2, 1), color, nil, { Transparency = 1, CanCollide = false })
+	glow(anchor, color, 22)
+	sign(anchor, id == "floor" and ("Trip tower " .. level .. "/" .. Config.FLOORS) or title, nil, color, height, 11)
+	model.Parent = folder
+end
+
+function Builder.agent(folder, at, number)
+	local model = Instance.new("Model")
+	model.Name = "Agent" .. number
+	local color = ({ CYAN, PINK, AMBER, VIOLET, BLUE, WHITE })[(number - 1) % 6 + 1]
+	local body = part(model, Vector3.new(1.8, 2.2, 1.2), at + Vector3.new(0, 2.5, 0), color, Enum.Material.SmoothPlastic, { CanCollide = false, CanQuery = false })
+	body.Name = "Body"
+	local function limb(size, offset, tint, material)
+		part(model, size, body.CFrame * offset, tint, material, { CanCollide = false, CanQuery = false })
+	end
+	limb(Vector3.new(1.5, 1.5, 1.5), CFrame.new(0, 2, 0), WHITE)
+	limb(Vector3.new(1.1, 0.35, 0.2), CFrame.new(0, 2.1, -0.8), color, Enum.Material.Neon)
+	for _, side in { -1, 1 } do
+		limb(Vector3.new(0.6, 1.4, 0.8), CFrame.new(side * 0.45, -1.8, 0), NAVY)
+		limb(Vector3.new(0.5, 1.8, 0.7), CFrame.new(side * 1.2, 0.1, 0), color)
+	end
+	model.PrimaryPart = body
+	model:SetAttribute("From", body.Position)
+	model:SetAttribute("To", body.Position)
+	model:SetAttribute("Start", 0)
+	model:SetAttribute("Duration", 0)
+	CollectionService:AddTag(model, "Agent")
+	model.Parent = folder
+	return model
+end
+
+function Builder.lesson(folder, at, gold)
+	local color = gold and GOLD or CYAN
+	local p = part(folder, Vector3.new(1.5, 1.5, 1.5), CFrame.new(at + Vector3.new(0, 2, 0)) * CFrame.Angles(math.pi / 4, 0, math.pi / 4), color, Enum.Material.Neon, { CanCollide = false, CanQuery = false, CastShadow = false })
+	p.Name = "Lesson"
+	CollectionService:AddTag(p, "Spin")
+	return p
+end
+
+function Builder.pad(folder, at, title, detail, color)
+	local p = drum(folder, at, 7, 0.5, color or CYAN, Enum.Material.Neon, { CanCollide = false })
+	sign(p, title, detail, color or CYAN, 4.2, 10)
+	return p
+end
+
+function Builder.boss(folder, origin, name)
+	local at = origin + SPOTS.boss
+	local model = Instance.new("Model")
+	model.Name = "Boss"
+	ring(model, at, 18, RED)
+	local core = part(model, Vector3.new(7, 7, 7), CFrame.new(at + Vector3.new(0, 7, 0)) * CFrame.Angles(math.pi / 4, 0, math.pi / 4), rgb(120, 20, 40), Enum.Material.Neon, { CanCollide = false, Transparency = 0.15 })
+	core.Name = "Core"
+	CollectionService:AddTag(core, "Spin")
+	glow(core, RED, 30)
+	for _, side in { -1.4, 1.4 } do
+		part(model, Vector3.new(1.1, 1.1, 1.1), at + Vector3.new(side, 8, 5), GOLD, Enum.Material.Neon, { CanCollide = false })
+	end
+	sign(core, name, "Finish tasks to beat it", RED, 8, 14)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Finish a task"
+	prompt.ObjectText = name
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 16
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = core
+	model.Parent = folder
+	return model, core, prompt
+end
+
+return Builder
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="ModuleScript" referent="RBX7">
+			<Properties>
+				<string name="Name">Saves</string>
+				<ProtectedString name="Source"><![CDATA[-- Keeping a player's town between visits. In an unpublished place Roblox has nowhere to keep it, and the game
+-- plays on without saving.
+local DataStoreService = game:GetService("DataStoreService")
+
+local Saves = {}
+
+local ok, store = pcall(function()
+	return DataStoreService:GetDataStore("AgentTown_v1")
+end)
+if not ok then
+	store = nil
+end
+
+-- Returns what was saved, and whether reading worked. A failed read must never be saved over.
+function Saves.load(userId)
+	if not store then
+		return nil, false
+	end
+	for attempt = 1, 3 do
+		local read, result = pcall(store.GetAsync, store, "p_" .. userId)
+		if read then
+			return result, true
+		end
+		warn("Agent Town could not read a save: " .. tostring(result))
+		-- Studio refusing access will not change by asking again.
+		if attempt == 3 or string.find(tostring(result), "Studio") then
+			break
+		end
+		task.wait(attempt)
+	end
+	return nil, false
+end
+
+function Saves.save(userId, state)
+	if not store then
+		return false
+	end
+	local data = { lessons = state.lessons, levels = table.clone(state.levels), towns = state.towns }
+	local wrote = pcall(store.UpdateAsync, store, "p_" .. userId, function()
+		return data
+	end)
+	return wrote
+end
+
+return Saves
+]]></ProtectedString>
+			</Properties>
+		</Item>
+		<Item class="Script" referent="RBX8">
+			<Properties>
+				<string name="Name">Main</string>
+				<ProtectedString name="Source"><![CDATA[-- The game: one town for each player. The server decides everything; the screen only shows it, so there is
+-- nothing a player's own computer can send that earns a lesson.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local shared_ = ReplicatedStorage.AgentTown
+local Config = require(shared_.Config)
+local Economy = require(shared_.Economy)
+local Builder = require(ServerScriptService.Builder)
+local Saves = require(ServerScriptService.Saves)
+
+local SLOTS = 6
+local TICK = 0.1
+
+local say = Instance.new("RemoteEvent")
+say.Name = "Say"
+say.Parent = shared_
+
+Builder.world()
+local town = Instance.new("Folder")
+town.Name = "Town"
+town.Parent = workspace
+
+local plots = {} -- by slot
+local owned = {} -- by player
+
+local function tell(plot, text)
+	say:FireClient(plot.player, text)
+end
+
+local function show(plot)
+	local state, player = plot.state, plot.player
+	player:SetAttribute("Lessons", state.lessons)
+	player:SetAttribute("Passive", Economy.passive(state))
+	local goal = Economy.goal(state)
+	local text
+	if goal then
+		local price = Economy.price(state, goal.id)
+		text = if state.lessons >= price
+			then "Step on the " .. goal.name .. " pad"
+			else "Next: " .. goal.name .. " (" .. Economy.format(price) .. ")"
+	else
+		text = "Town complete. Step on the gold pad to start a bigger one."
+	end
+	player:SetAttribute("Goal", text)
+	-- A pad lights up once it can be afforded.
+	for _, pad in plot.pads.list do
+		pad.part.Transparency = if pad.id == "rebirth" or state.lessons >= Economy.price(state, pad.id) then 0 else 0.7
+	end
+	local board = player:FindFirstChild("leaderstats")
+	if board then
+		board.Lessons.Value = state.lessons
+		board.Towns.Value = state.towns
+	end
+end
+
+local function drawPads(plot)
+	plot.pads.folder:ClearAllChildren()
+	plot.pads.list = {}
+	local state = plot.state
+	for index, item in Config.ITEMS do
+		if Economy.open(state, item.id) then
+			local x = (index - (#Config.ITEMS + 1) / 2) * 12
+			local price = Economy.price(state, item.id)
+			local pad = Builder.pad(plot.pads.folder, plot.origin + Vector3.new(x, 0, 20), item.name, Economy.format(price) .. " lessons")
+			pad.Name = item.id
+			table.insert(plot.pads.list, { part = pad, id = item.id, armed = false })
+		end
+	end
+	if Economy.complete(state) then
+		local pad = Builder.pad(plot.pads.folder, plot.origin + Vector3.new(0, 0, 20), "Start a bigger town", "Everything resets, lessons worth +50%", Color3.fromRGB(255, 214, 64))
+		pad.Name = "rebirth"
+		table.insert(plot.pads.list, { part = pad, id = "rebirth", armed = false })
+	end
+end
+
+local function dress(plot)
+	for _, item in Config.ITEMS do
+		Builder.building(plot.folder, plot.origin, item.id, Economy.level(plot.state, item.id), item.name)
+	end
+end
+
+local function hire(plot)
+	while #plot.agents < Economy.agents(plot.state) do
+		local number = #plot.agents + 1
+		local at = plot.origin + Builder.HOME + Vector3.new((number - 3.5) * 3, 0, 0)
+		local model = Builder.agent(plot.crew, at, number)
+		table.insert(plot.agents, { model = model, home = at + Vector3.new(0, 2.5, 0), at = at + Vector3.new(0, 2.5, 0), doing = "idle", bag = 0, count = 0, arrive = 0 })
+	end
+end
+
+local function dropLesson(plot, lesson)
+	local index = table.find(plot.lessons, lesson)
+	if index then
+		table.remove(plot.lessons, index)
+		lesson.part:Destroy()
+	end
+end
+
+local function send(plot, agent, to, doing)
+	local now = workspace:GetServerTimeNow()
+	local duration = math.max(0.1, (to - agent.at).Magnitude / Economy.speed(plot.state))
+	agent.model:SetAttribute("From", agent.at)
+	agent.model:SetAttribute("To", to)
+	agent.model:SetAttribute("Duration", duration)
+	agent.model:SetAttribute("Start", now)
+	agent.at, agent.doing, agent.arrive = to, doing, now + duration
+end
+
+local function nearest(plot, from)
+	local best, distance
+	for _, lesson in plot.lessons do
+		if not lesson.taken then
+			local d = (lesson.part.Position - from).Magnitude
+			if not distance or d < distance then
+				best, distance = lesson, d
+			end
+		end
+	end
+	return best
+end
+
+local function fetch(plot, agent)
+	local lesson = nearest(plot, agent.at)
+	if not lesson then
+		return false
+	end
+	lesson.taken = true
+	agent.target = lesson
+	send(plot, agent, Vector3.new(lesson.part.Position.X, agent.home.Y, lesson.part.Position.Z), "fetching")
+	return true
+end
+
+local function work(plot, now)
+	for _, agent in plot.agents do
+		if agent.doing == "idle" then
+			fetch(plot, agent)
+		elseif now >= agent.arrive then
+			if agent.doing == "fetching" then
+				local lesson = agent.target
+				-- The player may have picked it up first.
+				if lesson and table.find(plot.lessons, lesson) then
+					agent.bag += lesson.worth
+					agent.count += 1
+					dropLesson(plot, lesson)
+				end
+				if agent.count >= Economy.carry(plot.state) or not fetch(plot, agent) then
+					send(plot, agent, agent.home, "returning")
+				end
+			elseif agent.doing == "returning" then
+				plot.state.lessons += agent.bag
+				agent.bag, agent.count, agent.doing = 0, 0, "idle"
+			end
+		end
+	end
+end
+
+local function spawnLesson(plot, now)
+	local state = plot.state
+	if now < plot.nextLesson or #plot.lessons >= Economy.fieldLimit(state) then
+		return
+	end
+	plot.nextLesson = now + Economy.spawnEvery(state)
+	local field = Builder.FIELD
+	local gold = plot.random:NextNumber() < Economy.goldChance(state)
+	local at = plot.origin + Vector3.new(plot.random:NextNumber(-field.x, field.x), 0, plot.random:NextNumber(field.near, field.far))
+	table.insert(plot.lessons, { part = Builder.lesson(plot.loose, at, gold), worth = Economy.value(state) * (gold and 5 or 1), taken = false })
+end
+
+local function endBoss(plot)
+	if plot.boss then
+		plot.boss.model:Destroy()
+		plot.boss = nil
+	end
+	plot.nextBoss = workspace:GetServerTimeNow() + Config.BOSS_EVERY
+end
+
+local function startBoss(plot, now)
+	plot.visits += 1
+	local name = Config.BOSSES[(plot.visits - 1) % #Config.BOSSES + 1]
+	local model, core, prompt = Builder.boss(plot.folder, plot.origin, name)
+	local boss = { model = model, hits = Config.BOSS_HITS, leaves = now + Config.BOSS_STAYS, last = 0, name = name }
+	plot.boss = boss
+	prompt.Triggered:Connect(function(player)
+		local t = os.clock()
+		if player ~= plot.player or plot.boss ~= boss or t - boss.last < 0.25 then
+			return
+		end
+		boss.last = t
+		boss.hits -= 1
+		core.Sign.Detail.Text = boss.hits .. " tasks left"
+		core.Size = Vector3.one * (3 + 4 * boss.hits / Config.BOSS_HITS)
+		if boss.hits <= 0 then
+			local reward = Economy.bossReward(plot.state)
+			plot.state.lessons += reward
+			tell(plot, name .. " is beaten. +" .. Economy.format(reward) .. " lessons")
+			endBoss(plot)
+		end
+	end)
+	tell(plot, name .. " has arrived in your town")
+end
+
+local function press(plot, id)
+	local state = plot.state
+	if id == "rebirth" then
+		if not Economy.rebirth(state) then
+			return
+		end
+		endBoss(plot)
+		plot.crew:ClearAllChildren()
+		plot.loose:ClearAllChildren()
+		plot.agents, plot.lessons = {}, {}
+		dress(plot)
+		hire(plot)
+		tell(plot, "A bigger town. Every lesson is now worth more.")
+	else
+		if not Economy.buy(state, id) then
+			return
+		end
+		local item = Economy.item(id)
+		Builder.building(plot.folder, plot.origin, id, Economy.level(state, id), item.name)
+		hire(plot)
+		tell(plot, item.name .. ": " .. item.does)
+		if Economy.complete(state) then
+			tell(plot, "Your town is complete!")
+		end
+	end
+	drawPads(plot)
+	show(plot)
+end
+
+-- The player collects what they walk into, and buys what they stand on. A pad has to be stepped off before it
+-- will sell again.
+local function walkOver(plot)
+	local character = plot.player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	for i = #plot.lessons, 1, -1 do
+		local lesson = plot.lessons[i]
+		if (lesson.part.Position - root.Position).Magnitude < 5 then
+			plot.state.lessons += lesson.worth
+			dropLesson(plot, lesson)
+		end
+	end
+	for _, pad in plot.pads.list do
+		local away = pad.part.Position - root.Position
+		local on = Vector2.new(away.X, away.Z).Magnitude < 3.6 and math.abs(away.Y) < 8
+		if on and pad.armed then
+			pad.armed = false
+			press(plot, pad.id)
+			return
+		elseif not on then
+			pad.armed = true
+		end
+	end
+end
+
+local function place(plot, character)
+	local root = character:WaitForChild("HumanoidRootPart", 10)
+	if root then
+		task.wait()
+		character:PivotTo(CFrame.lookAt(plot.origin + Builder.SPAWN, plot.origin + Builder.SPAWN - Vector3.new(0, 0, 1)))
+	end
+end
+
+local function join(player)
+	local slot
+	for i = 1, SLOTS do
+		if not plots[i] then
+			slot = i
+			break
+		end
+	end
+	if not slot then
+		player:Kick("This town is full. Try another server.")
+		return
+	end
+	plots[slot] = true -- taken while the save is read
+	local saved, read = Saves.load(player.UserId)
+	if not player.Parent then
+		plots[slot] = nil
+		return
+	end
+	local folder, origin = Builder.plot(slot)
+	folder.Parent = town
+	local function sub(name)
+		local f = Instance.new("Folder")
+		f.Name = name
+		f.Parent = folder
+		return f
+	end
+	local now = workspace:GetServerTimeNow()
+	local plot = {
+		slot = slot, player = player, folder = folder, origin = origin, state = Economy.clean(saved), read = read,
+		agents = {}, lessons = {}, crew = sub("Agents"), loose = sub("Lessons"), pads = { folder = sub("Pads"), list = {} },
+		random = Random.new(), nextLesson = 0, nextPassive = now + 1, nextBoss = now + Config.BOSS_EVERY, visits = 0, shown = 0,
+	}
+	plots[slot], owned[player] = plot, plot
+
+	local board = Instance.new("Folder")
+	board.Name = "leaderstats"
+	for _, name in { "Lessons", "Towns" } do
+		local value = Instance.new("IntValue")
+		value.Name = name
+		value.Parent = board
+	end
+	board.Parent = player
+
+	dress(plot)
+	hire(plot)
+	drawPads(plot)
+	show(plot)
+	player.CharacterAdded:Connect(function(character)
+		place(plot, character)
+	end)
+	if player.Character then
+		task.spawn(place, plot, player.Character)
+	end
+	task.delay(3, function()
+		if owned[player] == plot and not plot.read and game.PlaceId ~= 0 then
+			tell(plot, "Saving is not working right now, so this visit will not be kept.")
+		end
+		if owned[player] == plot then
+			tell(plot, "Walk into the glowing lessons. Your agent brings them home too.")
+		end
+	end)
+end
+
+local function leave(player)
+	local plot = owned[player]
+	if not plot then
+		return
+	end
+	owned[player] = nil
+	if plot.read then
+		Saves.save(player.UserId, plot.state)
+	end
+	plot.folder:Destroy()
+	plots[plot.slot] = nil
+end
+
+Players.PlayerAdded:Connect(join)
+Players.PlayerRemoving:Connect(leave)
+for _, player in Players:GetPlayers() do
+	task.spawn(join, player)
+end
+
+game:BindToClose(function()
+	local waiting = 0
+	for player, plot in owned do
+		if plot.read then
+			waiting += 1
+			task.spawn(function()
+				Saves.save(player.UserId, plot.state)
+				waiting -= 1
+			end)
+		end
+	end
+	while waiting > 0 do
+		task.wait(0.1)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(60)
+		for player, plot in owned do
+			if plot.read then
+				task.spawn(Saves.save, player.UserId, plot.state)
+			end
+		end
+	end
+end)
+
+while true do
+	task.wait(TICK)
+	local now = workspace:GetServerTimeNow()
+	for _, plot in owned do
+		spawnLesson(plot, now)
+		work(plot, now)
+		walkOver(plot)
+		if now >= plot.nextPassive then
+			plot.nextPassive = now + 1
+			plot.state.lessons += Economy.passive(plot.state)
+		end
+		if plot.boss then
+			if now >= plot.boss.leaves then
+				tell(plot, plot.boss.name .. " got away")
+				endBoss(plot)
+			end
+		elseif now >= plot.nextBoss then
+			startBoss(plot, now)
+		end
+		if now >= plot.shown then
+			plot.shown = now + 0.25
+			show(plot)
+		end
+	end
+end
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="StarterPlayer" referent="RBX9">
+		<Properties>
+			<string name="Name">StarterPlayer</string>
+		</Properties>
+		<Item class="StarterPlayerScripts" referent="RBX10">
+			<Properties>
+				<string name="Name">StarterPlayerScripts</string>
+			</Properties>
+			<Item class="LocalScript" referent="RBX11">
+				<Properties>
+					<string name="Name">Hud</string>
+					<ProtectedString name="Source"><![CDATA[-- The player's screen: the lesson count, what to do next, messages, and smooth movement for the agents.
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local shared_ = ReplicatedStorage:WaitForChild("AgentTown")
+local Economy = require(shared_:WaitForChild("Economy"))
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "AgentTownHud"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function panel(name, y, width, height)
+	local frame = Instance.new("Frame")
+	frame.Name = name
+	frame.AnchorPoint = Vector2.new(0.5, 0)
+	frame.Position = UDim2.new(0.5, 0, 0, y)
+	frame.Size = UDim2.new(0.62, 0, 0, height)
+	frame.BackgroundColor3 = Color3.fromRGB(12, 20, 44)
+	frame.BackgroundTransparency = 0.2
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(0, 14)
+	round.Parent = frame
+	local edge = Instance.new("UIStroke")
+	edge.Color = Color3.fromRGB(90, 220, 255)
+	edge.Transparency = 0.5
+	edge.Parent = frame
+	local limit = Instance.new("UISizeConstraint")
+	limit.MaxSize = Vector2.new(width, height)
+	limit.Parent = frame
+	frame.Parent = gui
+	return frame
+end
+
+local function label(parent, name, y, height, size, color)
+	local text = Instance.new("TextLabel")
+	text.Name = name
+	text.BackgroundTransparency = 1
+	text.Position = UDim2.new(0, 8, 0, y)
+	text.Size = UDim2.new(1, -16, 0, height)
+	text.Font = Enum.Font.GothamBold
+	text.TextColor3 = color
+	text.TextScaled = true
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = size
+	limit.Parent = text
+	text.Parent = parent
+	return text
+end
+
+local card = panel("Card", 8, 420, 74)
+local count = label(card, "Count", 6, 38, 34, Color3.fromRGB(140, 232, 255))
+local goal = label(card, "Goal", 46, 22, 18, Color3.fromRGB(225, 235, 255))
+
+local toast = panel("Toast", 90, 520, 40)
+toast.Visible = false
+local message = label(toast, "Message", 8, 24, 20, Color3.fromRGB(255, 214, 64))
+
+local function refresh()
+	local lessons = player:GetAttribute("Lessons") or 0
+	local passive = player:GetAttribute("Passive") or 0
+	count.Text = Economy.format(lessons) .. " lessons" .. (passive > 0 and ("  +" .. Economy.format(passive) .. "/s") or "")
+	goal.Text = player:GetAttribute("Goal") or "Building your town..."
+end
+for _, name in { "Lessons", "Passive", "Goal" } do
+	player:GetAttributeChangedSignal(name):Connect(refresh)
+end
+refresh()
+
+local queue, showing = {}, false
+local function nextMessage()
+	if showing or #queue == 0 then
+		return
+	end
+	showing = true
+	message.Text = table.remove(queue, 1)
+	toast.Visible = true
+	task.delay(3, function()
+		toast.Visible = false
+		showing = false
+		nextMessage()
+	end)
+end
+shared_:WaitForChild("Say").OnClientEvent:Connect(function(text)
+	table.insert(queue, text)
+	if #queue > 2 then
+		table.remove(queue, 1) -- old news is dropped, not read out late
+	end
+	nextMessage()
+end)
+
+-- The server says where each agent is going and when it set off; the walking is drawn here, every frame.
+RunService.RenderStepped:Connect(function()
+	local now = workspace:GetServerTimeNow()
+	for _, agent in CollectionService:GetTagged("Agent") do
+		local body = agent.PrimaryPart
+		local from, to = agent:GetAttribute("From"), agent:GetAttribute("To")
+		if body and from and to then
+			local duration = agent:GetAttribute("Duration")
+			local t = duration > 0 and math.clamp((now - agent:GetAttribute("Start")) / duration, 0, 1) or 1
+			local at = from:Lerp(to, t)
+			local way = (to - from) * Vector3.new(1, 0, 1)
+			if t < 1 then
+				at += Vector3.new(0, math.abs(math.sin(now * 12)) * 0.4, 0)
+			end
+			agent:PivotTo(way.Magnitude > 0.1 and CFrame.lookAt(at, at + way) or CFrame.new(at))
+		end
+	end
+	for _, thing in CollectionService:GetTagged("Spin") do
+		thing.CFrame = CFrame.new(thing.Position) * CFrame.Angles(0, now * 1.4, 0) * CFrame.Angles(math.pi / 4, 0, math.pi / 4)
+	end
+end)
+]]></ProtectedString>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+</roblox>

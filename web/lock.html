@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-title" content="Jarvis">
+  <title>Jarvis</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/lock.css">
+  <script defer src="/lock.js"></script>
+</head>
+<body>
+  <main>
+    <img src="/icon.png" width="72" height="72" alt="">
+    <h1>Jarvis</h1>
+    <form id="unlock">
+      <label for="code">Passcode</label>
+      <input id="code" type="password" autocomplete="current-password" required>
+      <button type="submit">Unlock</button>
+    </form>
+    <p id="said" role="status"></p>
+  </main>
+</body>
+</html>
