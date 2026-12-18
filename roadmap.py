@@ -25,6 +25,16 @@ TRACKS = [
          ("kit", "Roblox story-short kit: package the method into a sellable PDF", "todo"),
          ("first", "Land the first paying client and log it in Revenue", "todo"),
      ]},
+    {"id": "sell", "name": "Sell services with Jarvis", "goal": "People can find Jarvis, hire you for clips or a setup, and pay you. You deliver with a checklist.",
+     "steps": [
+         ("share", "Share the open edition so people can find and try Jarvis", "done"),
+         ("offers", "A Services page with two offers: clips first, then a personal Jarvis setup", "done"),
+         ("terms", "Plain terms and a delivery checklist for each offer", "done"),
+         ("donate", "A Donate tab that opens the link you choose", "done"),
+         ("pitch5", "Send the first 5 pitches from the Pitch desk and log the replies", "todo"),
+         ("friend", "Do one free setup for a friend, time it and get a written review", "todo"),
+         ("paylink", "A way to get paid (an invoice or payment link), with each payment logged in Revenue", "todo"),
+     ]},
     {"id": "town", "name": "The town runs itself", "goal": "The agents and skills do the routine work. You only approve.",
      "steps": [
          ("levels", "Town levels (Gentle, Balanced, Busy) and a plan ceiling", "done"),
@@ -48,6 +58,8 @@ TRACKS = [
 
 LABELS = {
     "loop": "Brain loop", "gaps": "Ask gaps", "harvest": "Skill harvest", "score": "Self-score", "autonomy": "Autonomy",
+    "share": "Share it", "offers": "Services page", "terms": "Terms", "donate": "Donate tab", "pitch5": "First 5 pitches",
+    "friend": "Friend setup", "paylink": "Get paid",
     "road": "Road page", "pitch": "Pitch desk", "friday": "Friday review", "kit": "Story kit", "first": "First client",
     "levels": "Town levels", "ideas": "Idea scout", "homes": "New buildings", "scripts": "Auto scripts", "arcade": "Arcade", "skills": "Skill library",
     "groups": "Grouped tabs", "wizard": "Wizard", "design": "Design pass", "make-yours": "Make it yours", "others": "Other users",

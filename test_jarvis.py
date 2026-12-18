@@ -32,6 +32,8 @@ import townpilot  # noqa: E402
 import extensions  # noqa: E402
 import cortex  # noqa: E402
 import roadmap  # noqa: E402
+import donate  # noqa: E402
+import services  # noqa: E402
 import pitch  # noqa: E402
 import samples  # noqa: E402
 import proposal  # noqa: E402
@@ -3646,13 +3648,16 @@ class RoadmapTests(unittest.TestCase):
 
     def test_four_tracks_with_defaults_and_progress(self):
         v = roadmap.view({}, self.TODAY)
-        self.assertEqual(len(v["tracks"]), 4)
+        self.assertEqual(len(v["tracks"]), 5)
         money = next(t for t in v["tracks"] if t["id"] == "money")
         self.assertEqual(money["percent"], 60)             # the Road page, Pitch desk and Friday review are done
         self.assertTrue(money["next"].startswith("Roblox"))
         simple = next(t for t in v["tracks"] if t["id"] == "simple")
         self.assertEqual(simple["steps"][-1]["status"], "parked")   # parked steps do not count against progress
-        self.assertEqual(len(v["due"]), 4)
+        self.assertEqual(len(v["due"]), 5)
+        sell = next(t for t in v["tracks"] if t["id"] == "sell")
+        self.assertEqual(sell["percent"], 57)              # share, offers, terms and donate are done; 3 of 7 still to do
+        self.assertTrue(sell["next"].startswith("Send the first 5 pitches"))
 
     def test_marking_and_checking_in(self):
         state = roadmap.mark({}, "money.kit", "done", self.TODAY)
@@ -3673,6 +3678,57 @@ class RoadmapTests(unittest.TestCase):
     def test_weekly_text(self):
         self.assertEqual(roadmap.weekly_text({"due": []}), "")
         self.assertIn("Roadmap check-in", roadmap.weekly_text({"due": ["A", "B"]}))
+
+
+class DonateTests(unittest.TestCase):
+    def test_only_a_plain_https_link_is_kept(self):
+        self.assertEqual(donate.clean_link("  https://ko-fi.com/someone "), "https://ko-fi.com/someone")
+        self.assertEqual(donate.clean_link(""), "")
+        for bad in ("http://ko-fi.com/x", "javascript:alert(1)", "ko-fi.com/x", "https://", "https://a b.com", "https://localhost",
+                    "https://user:pw@ko-fi.com/x", "https://x.com/" + "a" * 300, "ftp://x.com"):
+            with self.assertRaises(ValueError, msg=bad):
+                donate.clean_link(bad)
+
+    def test_view_and_a_damaged_file(self):
+        self.assertEqual(donate.view({}), {"link": "", "host": "", "set": False})
+        v = donate.view(donate.set_link({}, "https://github.com/sponsors/someone"))
+        self.assertEqual((v["host"], v["set"]), ("github.com", True))
+        self.assertFalse(donate.view({"link": "javascript:alert(1)"})["set"])   # a hand-edited file cannot sneak one in
+        self.assertFalse(donate.view(donate.set_link({"link": "https://x.com"}, ""))["set"])
+        self.assertEqual(donate.settings("garbage"), {"link": ""})
+
+
+class ServicesTests(unittest.TestCase):
+    def test_two_offers_clips_first_with_checklists(self):
+        v = services.view({})
+        self.assertEqual([o["id"] for o in v["offers"]], ["clips", "setup"])
+        for o in v["offers"]:
+            self.assertEqual((o["status"], o["done"], o["price"] if o["id"] == "setup" else ""), ("idea", 0, ""))
+            self.assertIn("not legal advice", o["terms"])
+            self.assertIn("never ask for", o["terms"])
+        self.assertIn("[price: fill this in]", v["offers"][1]["terms"])
+
+    def test_the_clips_price_is_read_from_the_pitch_desk_never_saved_here(self):
+        v = services.view(services.set_price({}, "clips", "$400 a month"), "$250 a month")
+        self.assertEqual((v["offers"][0]["price"], v["offers"][0]["price_from_pitch"]), ("$250 a month", True))
+        self.assertIn("$250 a month", v["offers"][0]["terms"])
+        self.assertEqual(services.view(services.set_price({}, "setup", "$150 once"))["offers"][1]["price"], "$150 once")
+
+    def test_ticking_status_and_bad_input(self):
+        state = services.tick({}, "setup", "call", True)
+        state = services.tick(state, "setup", "agree", True)
+        state = services.tick(state, "setup", "call", False)
+        state = services.set_status(state, "setup", "ready")
+        offer = services.view(state)["offers"][1]
+        self.assertEqual((offer["done"], offer["status"]), (1, "ready"))
+        self.assertTrue(offer["next"].startswith("A 15 minute call"))
+        for bad in (lambda: services.tick({}, "nope", "call", True), lambda: services.tick({}, "setup", "nope", True),
+                    lambda: services.set_status({}, "setup", "sold"), lambda: services.set_price({}, "nope", "1"),
+                    lambda: services.terms("nope", "")):
+            with self.assertRaises(ValueError):
+                bad()
+        messy = services.settings({"offers": {"setup": {"price": "  $1  ", "status": "x", "done": ["call", "zzz", 5]}, "evil": {}}})
+        self.assertEqual(messy, {"offers": {"setup": {"price": "$1", "status": "idea", "done": ["call"]}}})
 
 
 class CortexTests(unittest.TestCase):

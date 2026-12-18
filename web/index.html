@@ -30,6 +30,8 @@
   <link rel="stylesheet" href="/pilot.css">
   <link rel="stylesheet" href="/road.css">
   <link rel="stylesheet" href="/pitch.css">
+  <link rel="stylesheet" href="/services.css">
+  <link rel="stylesheet" href="/donate.css">
   <link rel="stylesheet" href="/more.css">
   <link rel="stylesheet" href="/crew.css">
   <link rel="stylesheet" href="/mind.css">
@@ -55,6 +57,8 @@
   <script defer src="/pilot.js"></script>
   <script defer src="/road.js"></script>
   <script defer src="/pitch.js"></script>
+  <script defer src="/services.js"></script>
+  <script defer src="/donate.js"></script>
   <script defer src="/more.js"></script>
   <script defer src="/crew.js"></script>
   <script defer src="/mind.js"></script>
@@ -1092,6 +1096,42 @@
           </section>
           <div id="pitchLeads" class="pitch-leads"></div>
           <p class="pitch-dim pitch-foot">Jarvis never sends a message. Most pitches get no reply, so keep adding creators. When someone pays, log it in <a href="#funds" data-tab-link>Revenue</a> so it counts toward the $10K.</p>
+        </section>
+
+        <section id="services" class="utility-screen" aria-labelledby="servicesHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="servicesHeading" tabindex="-1">Services</h1>
+              <p class="page-intro">What you can sell with Jarvis, how to deliver it, and the terms to send. Prices are yours to choose. Jarvis never sends, charges or collects anything.</p>
+            </div>
+          </header>
+          <p id="servicesMsg" class="svc-dim" role="status"></p>
+          <div id="servicesList" class="svc-list"></div>
+          <p class="svc-dim svc-foot">When someone pays, log it in <a href="#funds" data-tab-link>Revenue</a> so it counts toward the $10K.</p>
+        </section>
+
+        <section id="donate" class="utility-screen" aria-labelledby="donateHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="donateHeading" tabindex="-1">Donate</h1>
+              <p class="page-intro">One button that opens the donate page you choose. The money goes straight to that page; Jarvis never holds or moves it.</p>
+            </div>
+          </header>
+          <section class="glass donate-panel" aria-labelledby="donateOpenTitle">
+            <h2 id="donateOpenTitle">Your donate page</h2>
+            <p id="donateState" class="donate-dim"></p>
+            <a id="donateOpen" class="donate-button primary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open donate page</a>
+          </section>
+          <section class="glass donate-panel" aria-labelledby="donateSetTitle">
+            <h2 id="donateSetTitle">Set the link</h2>
+            <form id="donateForm" class="donate-form">
+              <label>Link (starts with https://) <input id="donateLink" type="url" maxlength="300" placeholder="https://" autocomplete="off"></label>
+              <button type="submit" class="donate-button">Save link</button>
+              <button type="button" id="donateClear" class="donate-button">Remove link</button>
+            </form>
+            <p id="donateMsg" class="donate-dim" role="status"></p>
+            <p class="donate-dim">Use a page you already have: GitHub Sponsors, Ko-fi, Buy Me a Coffee or a payment link. Never paste a wallet seed, a password or a card number here.</p>
+          </section>
         </section>
 
         <section id="gazette" class="utility-screen" aria-labelledby="gazetteHeading" hidden>

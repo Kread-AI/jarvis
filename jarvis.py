@@ -38,6 +38,8 @@ import extensions
 import cortex
 import roadmap
 import pitch
+import donate
+import services
 import samples
 import proposal
 import covers
@@ -409,6 +411,37 @@ def pitch_state():
 
 def pitch_view():
     return pitch.view(pitch_state(), date.today())
+
+
+# ---------------------------------------------------------------- services and the donate link
+
+def services_view():
+    return services.view(load_json("services.json", {}), pitch_state()["price"])
+
+
+def services_act(body):
+    state, action, oid = load_json("services.json", {}), body.get("action"), str(body.get("offer", ""))
+    if action == "price":
+        state = services.set_price(state, oid, body.get("price", ""))
+    elif action == "status":
+        state = services.set_status(state, oid, str(body.get("status", "")))
+        pilot_log("services", f"{oid} is now {state['offers'][oid]['status']}.")
+    elif action == "tick":
+        state = services.tick(state, oid, str(body.get("step", "")), bool(body.get("on")))
+    else:
+        raise ValueError("Unknown action.")
+    write_file("services.json", json.dumps(state, indent=1))
+    return services_view()
+
+
+def donate_view():
+    return donate.view(load_json("donate.json", {}))
+
+
+def donate_act(body):
+    state = donate.set_link(load_json("donate.json", {}), body.get("link", ""))
+    write_file("donate.json", json.dumps(state, indent=1))
+    return donate_view()
 
 
 def gist(text, limit):
@@ -2423,7 +2456,7 @@ PHONE_LOCK = threading.Lock()
 COOKIE = "jarvis_phone"
 # What a signed-in phone may not do: keys, passwords, the lock itself, and approving emails, events or power.
 PC_ONLY = ("/api/settings", "/api/phone", "/api/models", "/api/check", "/api/ear", "/api/library", "/api/alerts",
-           "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew")
+           "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew", "/api/services", "/api/donate")
 PC_ONLY_ACTIONS = {"/api/actions": {"approve"}, "/api/clips": {"open"},
                    "/api/social": {"connect", "save_keys", "sign_out"}}
 LOCK_PAGE = {"/": ("lock.html", "text/html"), "/lock.js": ("lock.js", "text/javascript"),
@@ -3964,7 +3997,7 @@ STATIC = {"/icon.png": ("icon.png", "image/png"), "/favicon.ico": ("jarvis.ico",
           "/motion.css": ("motion.css", "text/css"), "/motion.js": ("motion.js", "text/javascript"),
           "/ui-sound.js": ("ui-sound.js", "text/javascript"),
           "/research.css": ("research.css", "text/css"), "/research.js": ("research.js", "text/javascript"),
-          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"), "/mind.css": ("mind.css", "text/css"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/crew.js": ("crew.js", "text/javascript"), "/crew.css": ("crew.css", "text/css"), "/pitch.js": ("pitch.js", "text/javascript"), "/pitch.css": ("pitch.css", "text/css"), "/road.js": ("road.js", "text/javascript"), "/road.css": ("road.css", "text/css"), "/pilot.js": ("pilot.js", "text/javascript"), "/pilot.css": ("pilot.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
+          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"), "/mind.css": ("mind.css", "text/css"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/crew.js": ("crew.js", "text/javascript"), "/crew.css": ("crew.css", "text/css"), "/pitch.js": ("pitch.js", "text/javascript"), "/pitch.css": ("pitch.css", "text/css"), "/services.js": ("services.js", "text/javascript"), "/services.css": ("services.css", "text/css"), "/donate.js": ("donate.js", "text/javascript"), "/donate.css": ("donate.css", "text/css"), "/road.js": ("road.js", "text/javascript"), "/road.css": ("road.css", "text/css"), "/pilot.js": ("pilot.js", "text/javascript"), "/pilot.css": ("pilot.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
           "/lock.html": ("lock.html", "text/html"), "/lock.css": ("lock.css", "text/css"),
           "/lock.js": ("lock.js", "text/javascript"), "/board.css": ("board.css", "text/css"), "/board.js": ("board.js", "text/javascript"),
           "/connections.css": ("connections.css", "text/css"), "/connections.js": ("connections.js", "text/javascript"),
@@ -4132,6 +4165,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, roadmap_view())
         if url.path == "/api/pitch":
             return self.send(200, pitch_view())
+        if url.path == "/api/services":
+            return self.send(200, services_view())
+        if url.path == "/api/donate":
+            return self.send(200, donate_view())
         if url.path == "/api/gazette":
             return self.send(200, gazette_view())
         if url.path == "/api/crew":
@@ -4368,6 +4405,10 @@ class Handler(BaseHTTPRequestHandler):
             return roadmap_act(body)
         elif self.path == "/api/pitch":
             return pitch_act(body)
+        elif self.path == "/api/services":
+            return services_act(body)
+        elif self.path == "/api/donate":
+            return donate_act(body)
         elif self.path == "/api/covers":
             return covers_act(body)
         elif self.path == "/api/crew":

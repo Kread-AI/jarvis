@@ -201,6 +201,9 @@ move the story.
     _write(data / "pitch.json", {
         "leads": leads, "offer": "I turn long videos into short vertical clips for TikTok, Shorts and Reels.",
         "price": "$15 a clip, $120 for ten", "plans": [""], "seq": 5})
+    _write(data / "services.json", {"offers": {
+        "clips": {"price": "", "status": "selling", "done": ["samples", "proposal"]},
+        "setup": {"price": "Example: $150, once", "status": "ready", "done": ["call"]}}})
     _write(data / "prospects.json", {
         "found": [
             {"id": "yt-demo1", "name": "Woodshop Wendy (pretend)", "where": "YouTube", "link": "https://example.com/creator/w",

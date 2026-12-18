@@ -479,3 +479,13 @@ can read, edit and bundle in a pack). None of them posts, sends, buys or adds an
 - **Concierge desk, the Concierge.** "While you were away": what the town did since you last pressed Mark as read, and what is waiting for you. No AI.
 Town layout: the ring widens with the number of buildings (12 now). Code: `prospect.py`, `kit.py`, `sentry.py`, `concierge.py`,
 `crew.py`, `web/crew.js`, `web/crew.css`.
+
+## Services and Donate (Money tabs)
+- **Services.** Two things you can sell, clips first: *Clips for creators* and *Personal Jarvis setup*. Each card says what
+  is included, has a delivery checklist you tick off, a status (Idea, Ready to sell, Selling) and a plain-language terms
+  text you can copy, edit and send yourself. The clips price is read from the Pitch desk's Your offer; the setup price is
+  saved here. The cards give the asking prices found in public sources and say plainly that they are not what people earn.
+  Jarvis never sends, charges or collects anything. Code: `services.py`, `web/services.js`, `data/services.json`.
+- **Donate.** One button that opens the donate page you choose (GitHub Sponsors, Ko-fi, Buy Me a Coffee or a payment link).
+  You paste the link in the tab; only a plain `https://` address is kept. Jarvis holds and moves no money, and no wallet address
+  is stored. Code: `donate.py`, `web/donate.js`, `data/donate.json`.
