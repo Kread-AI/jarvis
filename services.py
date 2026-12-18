@@ -1,7 +1,6 @@
 """Services: the paid things Jarvis helps you sell, what each one includes, how you deliver it, and the terms.
 
-Two offers, clips first. The clips price lives on the Pitch desk (one place for it), so this page only reads it. The setup
-price is saved here. Pure functions: jarvis.py loads and saves data/services.json.
+Two offers, clips first. Each price is saved here (a caller may pass the clips price in instead, as the maker's own copy does). Pure functions: jarvis.py loads and saves data/services.json.
 
 The numbers on the cards are asking prices from public pages and one beginner's review (see road.py for the sources). They
 are not what people earn. The terms are a plain-language starting point, not legal advice.
@@ -13,20 +12,21 @@ STATUS_LABELS = {"idea": "Idea", "ready": "Ready to sell", "selling": "Selling"}
 OFFERS = [
     {"id": "clips", "name": "Clips for creators",
      "line": "Cut a creator's long videos into short vertical clips with titles, ready for TikTok, Shorts and Reels.",
-     "includes": ["A set number of clips a month, 25 to 30 seconds each, with a title and caption",
+     "includes": ["Unlimited clips: as many as you want from the videos you send, 25 to 30 seconds each, with a title and caption",
                   "Three free sample clips first, so they can judge before paying",
-                  "One round of changes per clip"],
-     "checklist": [("samples", "Make 3 free sample clips from their latest video (Pitch desk)"),
+                  "One round of changes per clip",
+                  "Fair use: your own videos only, worked through in the order you send them, usually within 2 business days each"],
+     "checklist": [("samples", "Make 3 free sample clips from their latest video"),
                    ("proposal", "Send the proposal page with two plans and a price"),
                    ("agree", "Get a yes in writing (a reply is enough) and send the terms below"),
                    ("first", "Deliver the first month's clips and ask for changes"),
-                   ("paid", "Get paid, then log it in Revenue so it counts toward the $10K"),
+                   ("paid", "Get paid and write the payment down"),
                    ("renew", "A week before the month ends, ask to continue")],
      "reality": "Clipping retainers are advertised at about $500 to $2,000 a month per client. Those are asking prices from "
                 "agencies, not what people earn. Test it: three free clips, then a monthly price.",
      "first": "Pick 5 small creators whose long videos have no clips, cut 3 clips from each, and send them.",
-     "suggested": "$149 a month for 8 clips (a small creator's first step). Go to $249 for 16 clips once you have 3 happy clients.",
-     "suggested_price": "$149 a month for 8 clips"},
+     "suggested": "$199 a month, unlimited clips. A flat price with no counting is easy to say yes to. Raise it after 3 happy clients.",
+     "suggested_price": "$199 a month, unlimited clips"},
     {"id": "setup", "name": "Personal Jarvis setup",
      "line": "Install Jarvis for someone, connect what they use, and show them how to run it.",
      "includes": ["Install and first run on their PC, in one sitting",
@@ -37,8 +37,8 @@ OFFERS = [
                    ("agree", "Agree the price and the terms below before you start"),
                    ("install", "Install together on their PC (screen share or in person)"),
                    ("connect", "They sign in to each account themselves; you never see a password"),
-                   ("tour", "Walk through Needs you, Money and Pitch desk with their own data"),
-                   ("paid", "Get paid, then log it in Revenue"),
+                   ("tour", "Walk through the parts they will use, with their own data"),
+                   ("paid", "Get paid and write the payment down"),
                    ("review", "Ask for a written review and time how long it took")],
      "reality": "Small-business automation is advertised at $500 to $1,500 a month, but one beginner review worked out to about "
                 "$15.73 an hour after tools and taxes. Start with a friend at a low price and time the job.",
@@ -123,13 +123,13 @@ def terms(oid, price):
     return "\n".join(lines)
 
 
-def view(state, clips_price=""):
-    """Everything the page shows. The clips price comes from the Pitch desk, so it is read here and never saved here."""
+def view(state, clips_price=None):
+    """Everything the page shows. The maker's own copy passes the clips price in; here each price is saved with its service."""
     saved = settings(state)["offers"]
     cards = []
     for offer in OFFERS:
         entry = {"price": "", "status": "idea", "done": [], **saved.get(offer["id"], {})}
-        from_pitch = offer["id"] == "clips"
+        from_pitch = offer["id"] == "clips" and clips_price is not None
         price = _clip(clips_price, 80) if from_pitch else entry["price"]
         steps = [{"id": s, "text": t, "done": s in entry["done"]} for s, t in offer["checklist"]]
         nxt = next((s for s in steps if not s["done"]), None)

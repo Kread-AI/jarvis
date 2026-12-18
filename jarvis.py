@@ -419,7 +419,7 @@ def pitch_view():
 # ---------------------------------------------------------------- services and the donate link
 
 def services_view():
-    return services.view(load_json("services.json", {}), pitch_state()["price"])
+    return services.view(load_json("services.json", {}))
 
 
 def services_act(body):
@@ -2532,11 +2532,34 @@ def board_act(body):
 PHONE_LOCK = threading.Lock()
 COOKIE = "jarvis_phone"
 # What a signed-in phone may not do: keys, passwords, the lock itself, and approving emails, events or power.
-# This app is the product, not the maker's own assistant. These pages and their API belong to the maker's own copy (selling,
-# pitching, agent town, the roadmap) and are not part of Jarvis.
-NOT_IN_JARVIS = ("/api/pitch", "/api/services", "/api/donate", "/api/clients", "/api/trading", "/api/gazette", "/api/covers",
+# Jarvis comes in two editions, chosen by the EDITION file (or JARVIS_EDITION):
+#   personal: the whole personal assistant (to-dos, money, email, clips, quick helpers).
+#   service:  only Home (talk to Jarvis) and Services, for someone who sells services. Nothing personal is reachable.
+# Neither includes the maker's own selling tools (pitch desk, clients, trading), agent town or the roadmap.
+def _edition():
+    wanted = os.environ.get("JARVIS_EDITION", "").strip().lower()
+    if not wanted:
+        try:
+            wanted = (ROOT / "EDITION").read_text(encoding="utf-8").strip().lower()
+        except OSError:
+            wanted = ""
+    return wanted if wanted in ("personal", "service") else "personal"
+
+
+EDITION = _edition()
+NOT_IN_JARVIS = ("/api/pitch", "/api/donate", "/api/clients", "/api/trading", "/api/gazette", "/api/covers",
                  "/api/replay", "/api/crew", "/api/roadmap", "/api/road", "/api/brain", "/api/town", "/api/board", "/api/missions",
                  "/api/pilot", "/api/find", "/api/research", "/api/agents", "/api/funds", "/api/cortex", "/api/outreach")
+PERSONAL_ONLY = ("/api/money", "/api/needs", "/api/inbox", "/api/clips", "/api/social", "/api/library", "/api/alerts", "/api/home",
+                 "/api/deck", "/api/cards", "/api/actions", "/api/autopost", "/api/phone", "/api/briefing", "/api/rundown",
+                 "/api/presets", "/api/ear", "/api/ears", "/api/ext")
+
+
+def off_in_this_edition():
+    """API paths this edition does not have. The service edition has no personal pages; the personal one has no Services."""
+    return NOT_IN_JARVIS + (("/api/services",) if EDITION == "personal" else PERSONAL_ONLY)
+
+
 PC_ONLY = ("/api/settings", "/api/phone", "/api/models", "/api/check", "/api/ear", "/api/library", "/api/alerts",
            "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew", "/api/services", "/api/donate", "/api/clients", "/api/trading")
 PC_ONLY_ACTIONS = {"/api/actions": {"approve"}, "/api/clips": {"open"},
@@ -3352,7 +3375,7 @@ def public_state():
     s = load_settings()
     vault = vault_of(s)
     return {
-        "demo": DEMO, "edition": "open" if (ROOT / "EDITION").exists() else "private", "vault_path": str(vault), "auto_learn": s["auto_learn"], "claude_sync": s["claude_sync"], "memory_stats": memory.stats(vault),
+        "demo": DEMO, "edition": EDITION, "vault_path": str(vault), "auto_learn": s["auto_learn"], "claude_sync": s["claude_sync"], "memory_stats": memory.stats(vault),
         "activity": activity(),
         "needs": needs_view(),
         "provider": s["provider"],
@@ -4079,6 +4102,7 @@ STATIC = {"/icon.png": ("icon.png", "image/png"), "/favicon.ico": ("jarvis.ico",
           "/motion.css": ("motion.css", "text/css"), "/motion.js": ("motion.js", "text/javascript"),
           "/ui-sound.js": ("ui-sound.js", "text/javascript"),
           "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/simple.js": ("simple.js", "text/javascript"), "/simple.css": ("simple.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
+          "/edition.js": ("edition.js", "text/javascript"), "/services.js": ("services.js", "text/javascript"), "/services.css": ("services.css", "text/css"),
           "/helpers.js": ("helpers.js", "text/javascript"), "/helpers.css": ("helpers.css", "text/css"),
           "/lock.html": ("lock.html", "text/html"), "/lock.css": ("lock.css", "text/css"),
           "/lock.js": ("lock.js", "text/javascript"),
@@ -4205,7 +4229,7 @@ class Handler(BaseHTTPRequestHandler):
         api = self.path.startswith("/api/")
         if not self.allowed(api):
             return self.send(403, {"error": "Not allowed."})
-        if url.path.startswith(NOT_IN_JARVIS):
+        if url.path.startswith(off_in_this_edition()):
             return self.send(404, {"error": "Not found."})
         if self.remote():
             if not self.signed_in():
@@ -4328,14 +4352,17 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"voices": found, "problem": problem})
         if self.path in STATIC:
             name, kind = STATIC[self.path]
-            return self.send(200, (WEB / name).read_bytes(), kind)
+            page = (WEB / name).read_bytes()
+            if name == "index.html":  # tell the page which edition it is, so it can show only that edition's pages
+                page = page.replace(b"<body", f'<body data-edition="{EDITION}"'.encode(), 1)
+            return self.send(200, page, kind)
         self.send(404, {"error": "Not found."})
 
     def do_POST(self):
         if not self.allowed(api=True):
             return self.send(403, {"error": "Not allowed."})
         self.streaming = False
-        if self.path.split("?")[0].startswith(NOT_IN_JARVIS):
+        if self.path.split("?")[0].startswith(off_in_this_edition()):
             return self.send(404, {"error": "Not found."})
         if self.remote():
             if self.path == "/api/unlock":

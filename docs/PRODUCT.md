@@ -2,7 +2,16 @@
 
 Jarvis is a personal assistant for people who do not want to learn software. It has one rule: **it prepares, you decide.**
 
-## The six things
+## Two editions
+
+- **Personal Jarvis** is everything below: the six things, the Library, phone alerts and About me.
+- **Service Jarvis** is for someone who sells a service. It has Home (talk to Jarvis), **Services** (what you can sell, how to
+  deliver it, the terms and the prices) and Set up (connect an AI). Nothing personal is in it: no money tracker, no email,
+  no videos, no alerts. The server refuses those requests too.
+
+Choose with the `EDITION` file (`personal` or `service`) or the `JARVIS_EDITION` setting.
+
+## The six things (Personal Jarvis)
 
 | Button | What you get | Needs an AI? |
 |---|---|---|
@@ -34,5 +43,5 @@ the numbers you type, not advice. Nothing is learned, nothing is sent. Add a hel
 
 ## What is not in this app
 
-The maker's own selling tools (pitch desk, clients, services, trading notes), agent town and roadmap live in a separate private
-assistant. This app is the part made for everyone else.
+The maker's own selling tools (pitch desk, clients, outreach, trading notes), agent town and roadmap live in a separate private
+assistant. This app is the part made for everyone else, in the two editions above.

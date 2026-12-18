@@ -26,7 +26,20 @@ Jarvis is useful the day you install it. The quick helpers, your to-do list, you
 on your own computer with no account and no key. Connect an AI later (Claude, ChatGPT or another) if you want free-form answers,
 email replies in your own voice and smarter clip titles.
 
-## Try it in one command
+## Two editions
+
+One app, two ways to run it. Pick the one you need; the other one does not even load.
+
+| | Personal Jarvis | Service Jarvis |
+|---|---|---|
+| For | Running your own day | Running a small service business |
+| Pages | Start, Ask Jarvis, to-dos, money, email, videos, Quick helpers, About me, Library, alerts, Set up | Start, Ask Jarvis, **Services**, Set up. Nothing else |
+| Start with | `Start Jarvis.bat` / `.command` | `Start Jarvis Service.bat` / `.command` |
+| Try it | `Start Jarvis Demo` | `Start Jarvis Service Demo` |
+
+The edition is the word in the `EDITION` file (`personal` or `service`), or the `JARVIS_EDITION` environment variable.
+The service edition refuses every personal feature on the server as well, so nothing personal can be reached by accident.
+
 
 ```
 python demo.py

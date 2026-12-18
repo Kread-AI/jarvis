@@ -9,6 +9,11 @@
     { id: "you", label: "You", icon: "i-person", pages: [["me", "About me"], ["library", "Library"], ["connect", "Connections"], ["alerts", "Phone alerts"]] },
   ];
 
+  // An edition can leave pages out (the service edition has no Library or Phone alerts). Keep only pages that exist,
+  // and a group only while it still has two pages to switch between.
+  for (const group of GROUPS) group.pages = group.pages.filter(([id]) => document.getElementById(id) && !document.getElementById(id).hasAttribute("data-off"));
+  for (let i = GROUPS.length - 1; i >= 0; i--) if (GROUPS[i].pages.length < 2) GROUPS.splice(i, 1);
+
   const last = new Map();                 // group id -> the tab you were on
   const buttons = [];                     // the new group buttons
   const home = (id) => GROUPS.find((g) => g.pages.some(([page]) => page === id));
@@ -98,6 +103,7 @@
     all: () => GROUPS.flatMap((g) => g.pages.map(([id, label]) => ({ id, label }))),
     add(groupId, id, label) {
       const group = GROUPS.find((g) => g.id === groupId) || GROUPS[GROUPS.length - 1];
+      if (!group) return;
       group.pages.push([id, label]);
       for (const entry of strips.filter((s) => s.group === group)) {
         const tab = document.createElement("button");

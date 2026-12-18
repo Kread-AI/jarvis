@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="/palette.css">
   <link rel="stylesheet" href="/simple.css">
   <link rel="stylesheet" href="/helpers.css">
+  <link rel="stylesheet" href="/services.css">
   <link rel="stylesheet" href="/more.css">
   <link rel="stylesheet" href="/groups.css">
   <link rel="stylesheet" href="/alerts.css">
@@ -52,6 +53,7 @@
   <script defer src="/palette.js"></script>
   <script defer src="/groups.js"></script>
   <script defer src="/helpers.js"></script>
+  <script defer src="/services.js"></script>
   <script defer src="/simple.js"></script>
   <script defer src="/extensions.js"></script>
   <script defer src="/motion.js"></script>
@@ -181,6 +183,17 @@
             <ol id="startSteps"></ol>
           </section>
           <p class="start-foot">Looking for more? <button type="button" id="startAll" class="start-link">Show all features</button></p>
+        </section>
+
+        <section id="services" class="utility-screen" aria-labelledby="servicesHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="servicesHeading" tabindex="-1">Services</h1>
+              <p class="page-intro">What you can sell with Jarvis, how to deliver it, and the terms to send. Prices are yours to choose. Jarvis never sends, charges or collects anything.</p>
+            </div>
+          </header>
+          <p id="servicesMsg" class="svc-dim" role="status"></p>
+          <div id="servicesList" class="svc-list"></div>
         </section>
 
         <section id="helpers" class="utility-screen" aria-labelledby="helpersHeading" hidden>
@@ -994,5 +1007,6 @@
       </details>
     </nav>
   </div>
+  <script src="/edition.js"></script>
 </body>
 </html>

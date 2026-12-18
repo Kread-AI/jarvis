@@ -951,6 +951,23 @@ class ServerTests(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode()
 
+    def test_each_edition_has_only_its_own_pages(self):
+        personal = ("/api/money", "/api/needs", "/api/inbox", "/api/presets")
+        makers = ("/api/pitch", "/api/clients", "/api/trading", "/api/town", "/api/roadmap")
+        with mock.patch.object(jarvis, "EDITION", "service"):
+            self.assertEqual(self.call("/api/services")[0], 200)
+            self.assertEqual(self.call("/api/state")[0], 200)
+            for path in personal + makers:
+                self.assertEqual(self.call(path)[0], 404, path)
+            self.assertEqual(self.call("/api/services", {"action": "nope"})[0], 400)
+            self.assertIn('data-edition="service"', self.call("/", headers={})[1])
+        with mock.patch.object(jarvis, "EDITION", "personal"):
+            self.assertEqual(self.call("/api/services")[0], 404)
+            self.assertEqual(self.call("/api/presets")[0], 200)
+            for path in makers:
+                self.assertEqual(self.call(path)[0], 404, path)
+            self.assertIn('data-edition="personal"', self.call("/", headers={})[1])
+
     def test_a_phone_needs_the_passcode_and_cannot_touch_the_keys(self):
         self.addCleanup((jarvis.DATA / "phone.json").unlink, missing_ok=True)
         host = "jarvis-pc.tail1234.ts.net"

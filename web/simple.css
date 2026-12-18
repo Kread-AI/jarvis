@@ -35,3 +35,11 @@ body.simple .tabbar .more-sheet button:not([data-group="videos"]):not(.simple-on
 @media (max-width: 640px) { #start .start-card { min-height: 0; padding: 18px; } }
 /* Five buttons fit on a phone; the mail card on the Start page covers Inbox. */
 body.simple .tabbar > button[data-tab="inbox"] { display: none; }
+
+/* Service edition: Home is only the conversation. No goals, tips, to-dos, calendar, mail or numbers, and no way to the full app. */
+body[data-edition="service"] .home-top,
+body[data-edition="service"] .home-cards,
+body[data-edition="service"] #brief,
+body[data-edition="service"] #viewMode,
+body[data-edition="service"] #startAll,
+body[data-edition="service"] .start-foot { display: none !important; }

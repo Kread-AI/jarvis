@@ -25,7 +25,12 @@ let lastSaid = "";
 const PAGE = crypto.randomUUID();
 const CUT_OFF = "[Your owner cut you off here.]"; // matches jarvis.py
 
+// The service edition has no personal features, and the server refuses them. Say so here, quietly, instead of asking.
+const OFF_IN_SERVICE = /^\/api\/(money|needs|inbox|clips|social|library|alerts|home|deck|cards|actions|autopost|phone|briefing|rundown|presets|ears?|ext)\b/;
+const SERVICE = document.body.dataset.edition === "service";
+
 async function request(path, body, signal) {
+  if (SERVICE && OFF_IN_SERVICE.test(path)) return new Response(JSON.stringify({ error: "" }), { status: 404 });
   const audio = body instanceof Blob;
   return fetch(path, {
     method: body === undefined ? "GET" : "POST",
@@ -816,7 +821,7 @@ async function send(message, { briefing = false, log, job } = {}) {
 // ---------------------------------------------------------------- wiring
 
 const pageButtons = [...document.querySelectorAll("nav button[data-tab]")];
-const pages = new Map([...document.querySelectorAll("main > section")].map((page) => [page.id, page]));
+const pages = new Map([...document.querySelectorAll("main > section:not([data-off])")].map((page) => [page.id, page]));
 let currentPage;
 
 function focusPageHeading() {
