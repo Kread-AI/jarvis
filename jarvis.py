@@ -39,6 +39,7 @@ import cortex
 import roadmap
 import pitch
 import donate
+import presets
 import services
 import clients
 import trading
@@ -2531,6 +2532,11 @@ def board_act(body):
 PHONE_LOCK = threading.Lock()
 COOKIE = "jarvis_phone"
 # What a signed-in phone may not do: keys, passwords, the lock itself, and approving emails, events or power.
+# This app is the product, not the maker's own assistant. These pages and their API belong to the maker's own copy (selling,
+# pitching, agent town, the roadmap) and are not part of Jarvis.
+NOT_IN_JARVIS = ("/api/pitch", "/api/services", "/api/donate", "/api/clients", "/api/trading", "/api/gazette", "/api/covers",
+                 "/api/replay", "/api/crew", "/api/roadmap", "/api/road", "/api/brain", "/api/town", "/api/board", "/api/missions",
+                 "/api/pilot", "/api/find", "/api/research", "/api/agents", "/api/funds", "/api/cortex", "/api/outreach")
 PC_ONLY = ("/api/settings", "/api/phone", "/api/models", "/api/check", "/api/ear", "/api/library", "/api/alerts",
            "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew", "/api/services", "/api/donate", "/api/clients", "/api/trading")
 PC_ONLY_ACTIONS = {"/api/actions": {"approve"}, "/api/clips": {"open"},
@@ -4072,16 +4078,15 @@ STATIC = {"/icon.png": ("icon.png", "image/png"), "/favicon.ico": ("jarvis.ico",
           "/intro-sound.js": ("intro-sound.js", "text/javascript"),
           "/motion.css": ("motion.css", "text/css"), "/motion.js": ("motion.js", "text/javascript"),
           "/ui-sound.js": ("ui-sound.js", "text/javascript"),
-          "/research.css": ("research.css", "text/css"), "/research.js": ("research.js", "text/javascript"),
-          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"), "/mind.css": ("mind.css", "text/css"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/crew.js": ("crew.js", "text/javascript"), "/crew.css": ("crew.css", "text/css"), "/pitch.js": ("pitch.js", "text/javascript"), "/pitch.css": ("pitch.css", "text/css"), "/services.js": ("services.js", "text/javascript"), "/simple.js": ("simple.js", "text/javascript"), "/simple.css": ("simple.css", "text/css"), "/services.css": ("services.css", "text/css"), "/clients.js": ("clients.js", "text/javascript"), "/trading.js": ("trading.js", "text/javascript"), "/trading.css": ("trading.css", "text/css"), "/clients.css": ("clients.css", "text/css"), "/donate.js": ("donate.js", "text/javascript"), "/donate.css": ("donate.css", "text/css"), "/road.js": ("road.js", "text/javascript"), "/road.css": ("road.css", "text/css"), "/pilot.js": ("pilot.js", "text/javascript"), "/pilot.css": ("pilot.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
+          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/simple.js": ("simple.js", "text/javascript"), "/simple.css": ("simple.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
+          "/helpers.js": ("helpers.js", "text/javascript"), "/helpers.css": ("helpers.css", "text/css"),
           "/lock.html": ("lock.html", "text/html"), "/lock.css": ("lock.css", "text/css"),
-          "/lock.js": ("lock.js", "text/javascript"), "/board.css": ("board.css", "text/css"), "/board.js": ("board.js", "text/javascript"),
+          "/lock.js": ("lock.js", "text/javascript"),
           "/connections.css": ("connections.css", "text/css"), "/connections.js": ("connections.js", "text/javascript"),
           "/themes.css": ("themes.css", "text/css"), "/themes.js": ("themes.js", "text/javascript"),
           "/glass.css": ("glass.css", "text/css"), "/shell.js": ("shell.js", "text/javascript"),
           "/money.css": ("money.css", "text/css"), "/money.js": ("money.js", "text/javascript"),
           "/wallet.css": ("wallet.css", "text/css"), "/wallet.js": ("wallet.js", "text/javascript"),
-          "/town.css": ("town.css", "text/css"), "/town.js": ("town.js", "text/javascript"),
           "/home.css": ("home.css", "text/css"), "/home.js": ("home.js", "text/javascript"),
           "/ear.js": ("ear.js", "text/javascript"),
           "/alerts.js": ("alerts.js", "text/javascript"), "/alerts.css": ("alerts.css", "text/css"),
@@ -4090,8 +4095,7 @@ STATIC = {"/icon.png": ("icon.png", "image/png"), "/favicon.ico": ("jarvis.ico",
           "/palette.js": ("palette.js", "text/javascript"), "/palette.css": ("palette.css", "text/css"),
           "/review.js": ("review.js", "text/javascript"), "/review.css": ("review.css", "text/css"),
           "/actions.css": ("actions.css", "text/css"), "/actions.js": ("actions.js", "text/javascript"),
-          "/social.css": ("social.css", "text/css"), "/social.js": ("social.js", "text/javascript"),
-          "/missions.css": ("missions.css", "text/css"), "/missions.js": ("missions.js", "text/javascript")}
+          "/social.css": ("social.css", "text/css"), "/social.js": ("social.js", "text/javascript"), "/missions.js": ("missions.js", "text/javascript")}
 
 
 def warm_voice():
@@ -4201,6 +4205,8 @@ class Handler(BaseHTTPRequestHandler):
         api = self.path.startswith("/api/")
         if not self.allowed(api):
             return self.send(403, {"error": "Not allowed."})
+        if url.path.startswith(NOT_IN_JARVIS):
+            return self.send(404, {"error": "Not found."})
         if self.remote():
             if not self.signed_in():
                 if url.path in LOCK_PAGE:
@@ -4209,6 +4215,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(401, {"error": "Enter your passcode."})
             if url.path.startswith(("/oauth/", "/api/ext", "/ext/")) or url.path in PC_ONLY:
                 return self.send(403, {"error": "Do that at your PC."})
+        if url.path == "/api/presets":
+            return self.send(200, {"groups": presets.listing()})
         if url.path == "/api/ext":
             return self.send(200, extensions.listing(EXT))
         if url.path.startswith("/api/ext/"):
@@ -4327,6 +4335,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed(api=True):
             return self.send(403, {"error": "Not allowed."})
         self.streaming = False
+        if self.path.split("?")[0].startswith(NOT_IN_JARVIS):
+            return self.send(404, {"error": "Not found."})
         if self.remote():
             if self.path == "/api/unlock":
                 return self.unlock()
@@ -4493,6 +4503,8 @@ class Handler(BaseHTTPRequestHandler):
             return clients_act(body)
         elif self.path == "/api/trading":
             return trading_act(body)
+        elif self.path == "/api/presets":
+            return {"text": presets.render(str(body.get("id", "")), body.get("fields"))}
         elif self.path == "/api/covers":
             return covers_act(body)
         elif self.path == "/api/crew":
@@ -4561,13 +4573,9 @@ def main():
         ear_ensure()
         remember_app()
         threading.Thread(target=social_watch, daemon=True).start()
-        threading.Thread(target=learn_watch, daemon=True).start()
         threading.Thread(target=clips_watch, daemon=True).start()
-        threading.Thread(target=week_watch, daemon=True).start()
         threading.Thread(target=alerts_watch, daemon=True).start()
-        threading.Thread(target=autopost_watch, daemon=True).start()
         ext_reload()
-        threading.Thread(target=pilot_watch, daemon=True).start()
     if not os.environ.get("JARVIS_NO_BROWSER"):
         threading.Timer(0.6, open_app, [url]).start()
     try:

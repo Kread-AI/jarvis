@@ -65,6 +65,7 @@ import spend  # noqa: E402
 import lock  # noqa: E402
 import killfeed  # noqa: E402
 import learning  # noqa: E402
+import presets  # noqa: E402
 import jarvis  # noqa: E402
 jarvis.guess_later = lambda: None  # no test asks a real AI in the background
 import memory  # noqa: E402
@@ -1077,10 +1078,6 @@ class ServerTests(unittest.TestCase):
         self.assertEqual((status, json.loads(text)["error"]), (400, "No such page."))
         self.assertNotIn("nobody", self.call("/api/social")[1])
 
-    def test_the_research_page_data_is_served(self):
-        status, text = self.call("/api/research")
-        self.assertEqual((status, [t["id"] for t in json.loads(text)["topics"]]), (200, ["films", "fba", "roblox"]))
-
     def test_a_waiting_video_can_be_watched_in_pieces(self):
         path = temp_video(1000)
         status, text = self.call("/api/social", {"action": "add_draft", "title": "Clip", "file": str(path)})
@@ -1091,16 +1088,6 @@ class ServerTests(unittest.TestCase):
             self.assertEqual((reply.status, reply.read()), (206, path.read_bytes()[10:20]))
         self.assertEqual(self.call(link, headers={"Sec-Fetch-Site": "cross-site"})[0], 403)
         self.assertEqual(self.call("/media/draft/nope", headers={})[0], 404)
-
-    def test_a_payout_moves_to_my_money_only_once(self):
-        item = {"kind": "revenue", "mission": "films", "date": "2026-12-01", "amount": "19.99", "note": "Payout"}
-        status, text = self.call("/api/funds", {"action": "add", "item": item})
-        entry = json.loads(text)["entries"][0]["id"] if status == 200 else None
-        before = json.loads(self.call("/api/money?month=2026-12")[1])["totals"]["income"]
-        self.assertEqual(self.call("/api/funds", {"action": "move", "id": entry})[0], 200)
-        after = json.loads(self.call("/api/money?month=2026-12")[1])["totals"]["income"]
-        self.assertEqual(after - before, 1999)
-        self.assertEqual(self.call("/api/funds", {"action": "move", "id": entry})[0], 400)
 
     def test_my_money_is_saved_on_this_pc_and_read_back(self):
         change = {"action": "add", "kind": "account",
@@ -1128,23 +1115,6 @@ class ServerTests(unittest.TestCase):
         jarvis.needs_from_debrief.reset_mock()
         self.answer("/api/chat", {"message": "hello there"}, "Hi.")
         jarvis.needs_from_debrief.assert_not_called()
-
-    def test_missions_can_be_read_and_acted_on_over_the_web(self):
-        (jarvis.DATA / "missions.json").unlink(missing_ok=True)
-        status, text = self.call("/api/missions")
-        self.assertEqual(status, 200, text)
-        data = json.loads(text)
-        self.assertEqual({m["id"] for m in data["missions"]}, {"films", "roblox", "fba"})
-        self.assertIn("workspace", data)
-        status, text = self.call("/api/missions", {"mission": "films", "action": "pause", "agent": "writer"})
-        self.assertEqual(status, 200, text)
-        films = next(m for m in json.loads(text)["missions"] if m["id"] == "films")
-        self.assertEqual(next(a for a in films["agents"] if a["id"] == "writer")["state"], "paused")
-        self.call("/api/missions", {"mission": "films", "action": "resume", "agent": "writer"})
-        status, text = self.call("/api/missions", {"mission": "roblox", "action": "run"})
-        self.assertEqual(status, 400, text)  # a calm message, not an error page
-        self.assertIn("not started", json.loads(text)["error"])
-        self.assertEqual(self.call("/api/missions", {"mission": "films", "action": "run"}, headers={})[0], 403)
 
     def test_other_websites_are_blocked(self):
         self.assertEqual(self.call("/api/state", headers={})[0], 403)
@@ -4271,3 +4241,46 @@ class CrewTests(unittest.TestCase):
         self.assertEqual(signs["watch"]["kind"], "stuck")
         self.assertEqual({k: signs[k]["kind"] for k in ("scout", "press", "desk")}, {"scout": "ask", "press": "ask", "desk": "ask"})
         self.assertEqual(town_mod.usage([{"job": "Story kit", "percent": 7}]), {"press": 7})
+
+
+class PresetsTests(unittest.TestCase):
+    def test_every_helper_renders_from_its_own_hints(self):
+        for group in presets.listing():
+            for helper in group["helpers"]:
+                fields = {f["key"]: f["hint"] for f in helper["fields"]}
+                text = presets.render(helper["id"], fields)
+                self.assertTrue(text.strip(), helper["id"])
+                self.assertNotIn("{", text, helper["id"])
+
+    def test_blanks_never_leave_braces_or_crash(self):
+        for t in presets.TEMPLATES:
+            if "make" not in t:
+                self.assertNotIn("{", presets.render(t["id"], {}))
+
+    def test_messages_use_what_was_typed(self):
+        text = presets.render("later", {"name": "Dana", "what": "the budget", "when": "Friday"})
+        for part in ("Dana", "the budget", "Friday"):
+            self.assertIn(part, text)
+
+    def test_affordability_is_plain_arithmetic(self):
+        ok = presets.render("afford", {"income": "2000", "bills": "1500", "price": "300", "saved": "400"})
+        self.assertTrue(ok.startswith("Yes."))
+        wait = presets.render("afford", {"income": "2000", "bills": "1500", "price": "1000", "saved": "0"})
+        self.assertIn("2 months", wait)
+        broke = presets.render("afford", {"income": "1000", "bills": "1200", "price": "50", "saved": "0"})
+        self.assertIn("Not right now", broke)
+        for bad in ({"price": "abc"}, {"price": "0"}):
+            with self.assertRaises(ValueError):
+                presets.render("afford", {"income": "1", "bills": "1", "saved": "0", **bad})
+
+    def test_titles_caption_and_week(self):
+        self.assertEqual(len(presets.render("titles", {"topic": "gardening", "number": "5"}).splitlines()), 7)
+        caption = presets.render("caption", {"topic": "budget meal prep", "ask": "Follow for more"})
+        self.assertIn("#budget", caption)
+        self.assertIn("#shorts", caption)
+        week = presets.render("week", {"tasks": "Pay bill\nCall dentist\nFinish report"})
+        self.assertIn("Monday: Pay bill", week)
+        with self.assertRaises(ValueError):
+            presets.render("week", {"tasks": "  "})
+        with self.assertRaises(ValueError):
+            presets.render("nope", {})

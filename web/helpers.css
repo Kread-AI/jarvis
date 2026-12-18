@@ -1,0 +1,13 @@
+/* Quick helpers page */
+#helpers .helper-groups { display: grid; gap: 14px; margin-bottom: 14px; }
+#helpers .helper-panel { padding: 18px; display: grid; gap: 12px; min-width: 0; margin-bottom: 14px; }
+#helpers h2 { margin: 0; font-size: 1.05rem; }
+#helpers .helper-list { display: flex; flex-wrap: wrap; gap: 8px; }
+#helpers .helper-button { min-height: 44px; padding: 6px 18px; border-radius: 999px; color: var(--ink); cursor: pointer; }
+#helpers .helper-button.primary { background: var(--primary, var(--accent)); color: var(--primary-ink, #fff); }
+#helpers .helper-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+#helpers .helper-fields label { display: grid; gap: 4px; }
+#helpers input[type=text], #helpers textarea { min-height: 44px; padding: 8px 12px; border-radius: 12px; font: inherit; max-width: 100%; box-sizing: border-box; }
+#helpers textarea { width: 100%; resize: vertical; line-height: 1.5; }
+#helpers .helper-dim { color: var(--muted); margin: 0; }
+#helpers .helper-row { display: flex; gap: 8px; }

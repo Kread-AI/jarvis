@@ -15,7 +15,7 @@
     { id: "money", title: "My money", icon: "i-coin", text: "See what came in and went out, and work toward a goal.", page: "money" },
     { id: "mail", title: "My email", icon: "i-mail", text: "Read the day's mail in a few lines and draft replies.", page: "inbox" },
     { id: "videos", title: "Make short videos", icon: "i-clips", text: "Turn a long video into short clips for TikTok, Shorts and Reels.", page: "clips" },
-    { id: "setup", title: "Set up Jarvis", icon: "i-plug", text: "Connect an AI and your email. Takes about five minutes.", page: "connect" },
+    { id: "helpers", title: "Quick helpers", icon: "i-bolt", text: "Ready-made emails, captions and plans. No AI needed.", page: "helpers" },
   ];
 
   const open = (card) => (card.go ? card.go() : openPage(card.page));
@@ -23,7 +23,7 @@
   function status(card, s) {
     const waiting = s.needs?.needs?.length || 0;
     if (card.id === "todo") return waiting ? `${waiting} waiting for you` : "Nothing waiting";
-    if (card.id === "setup") return s.providers.some((p) => p.connected) ? "An AI is connected" : "Start here";
+    if (card.id === "helpers") return "Works without an AI";
     if (card.id === "mail") return s.emails.length ? `${s.emails.length} account${s.emails.length > 1 ? "s" : ""} connected` : "Connect your email first";
     return "";
   }
@@ -41,9 +41,9 @@
       return button;
     }));
     const steps = [
-      { text: "Connect an AI so Jarvis can answer", done: s.providers.some((p) => p.connected), page: "connect", label: "Connect" },
+      { text: "Try a quick helper (no AI needed)", done: localStorage.getItem("jarvisHelperUsed") === "1", page: "helpers", label: "Try one" },
       { text: "Tell Jarvis a little about you", done: (s.profile || "").trim().length > 40, page: "me", label: "Tell Jarvis" },
-      { text: "Ask your first question", done: (s.history || []).length > 0, go: CARDS[0].go, label: "Ask now" },
+      { text: "Connect an AI for free-form answers (optional)", done: s.providers.some((p) => p.connected), page: "connect", label: "Connect" },
     ];
     $("startSteps").replaceChildren(...steps.map((step) => {
       const act = element("button", { type: "button", className: "start-step-go", textContent: step.done ? "Done" : step.label, disabled: step.done });
