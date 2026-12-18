@@ -58,8 +58,8 @@ anywhere Python does; reports and fixes for Mac and Linux are welcome.
 
 ## Things to know
 
-- Jarvis calls its user "sir". That is a butler persona written into a dozen greetings in the code (search for `sir` to change
-  it) and into the example Rules note.
+- This edition opens in **simple view**: six big buttons on a Start page and nothing else. Press "All features" in the top bar
+  to see everything (agent town, pitch desk, research and more).
 - The money goal page ships with an example goal ("Road to $10K by the end of 2027") and a Siege kill-feed clip
   detector, because that is what the app was first built for. Both are just defaults you can change.
 - It was written quickly with AI help and is tested (`python -m unittest`), but treat it as a personal tool, not a
@@ -468,8 +468,8 @@ Code: `samples.py`, `proposal.py`, `gazette.py`, `covers.py`, `packs.py`, `repla
 The town now has 12 buildings. The four newest each have an agent and a skill (a note in your Library under Skills that you
 can read, edit and bundle in a pack). None of them posts, sends, buys or adds anyone to the Pitch desk by itself.
 - **Prospector's lodge, the Prospector.** Once a day (8 am to 10 pm) or when you press Look now, it searches public YouTube
-  videos for long formats (podcasts, streams, interviews), skips big channels, then checks a dozen channels: 2K to 100K
-  followers, posted in the last 45 days, three Shorts or fewer in the latest ten. Finds wait in a list; **Add to Pitch desk**
+  videos for long formats (podcasts, streams, interviews), skips big channels, then checks a dozen channels: 1K to 150K
+  followers, posted in the last 60 days, three Shorts or fewer in the latest ten. Finds wait in a list; **Add to Pitch desk**
   or **Not a fit**. It uses yt-dlp and no Claude. Numbers come from public pages, so open the channel before you pitch.
 - **Story press, the Kit writer.** One chapter a day from 9 am (small Claude model, only while the plan is under the town's
   ceiling) of an 8-chapter Roblox story-short kit, drafted from the open-source roblox-in-this-town skill (MIT, credited in each

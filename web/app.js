@@ -697,7 +697,7 @@ function wake() {
     return;
   }
   window.jarvisIntro?.skip();
-  startCall("At your service, sir.");
+  startCall("At your service.");
 }
 
 // Browsers keep sound paused until the page has had a click or key press.
@@ -985,7 +985,7 @@ loadVoices();
 function greeting() {
   const hour = new Date().getHours();
   const part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-  return `Good ${part}, sir. Memory is loaded and I'm ready when you are.`;
+  return `Good ${part}. Memory is loaded and I'm ready when you are.`;
 }
 
 api("/api/state").then((data) => {

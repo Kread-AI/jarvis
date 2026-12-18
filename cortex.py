@@ -90,6 +90,8 @@ def notice(s):
         add("pitch-replied", "On the Pitch desk, " + ", ".join(s["pitch_replied"][:3]) + " replied. Make the 3 sample clips.", 2, True)
     if s.get("pitch_due"):
         add("pitch-due", "Pitch follow-up due for " + ", ".join(s["pitch_due"][:3]) + ". Open the Pitch desk.", 1, True)
+    if s.get("pitch_left") and s.get("pitch_waiting"):
+        add("pitch-quota", f"{s['pitch_left']} more pitches to reach today's target. {s['pitch_waiting']} creators are waiting on the Pitch desk.", 1)
     if s.get("days_since_study") is not None and s["days_since_study"] >= 3:
         add("study-late", f"The Observatory has not studied in {s['days_since_study']} days.", 1)
     return out

@@ -234,7 +234,7 @@
     const now = new Date();
     const hour = now.getHours();
     const greeting = hour < 5 || hour >= 17 ? "Good evening" : hour < 12 ? "Good morning" : "Good afternoon";
-    const line = `${greeting}, sir.`;
+    const line = `${greeting}.`;
     if (heading.textContent !== line) heading.textContent = line;
 
     const today = localDay(now);

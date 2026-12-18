@@ -5,7 +5,7 @@
 
   // id, label, icon, then [page id, tab label] in tab order. The first page is the one the button opens.
   const GROUPS = [
-    { id: "money", label: "Money", icon: "i-coin", pages: [["money", "My money"], ["road", "Road to $10K"], ["services", "Services"], ["pitch", "Pitch desk"], ["gazette", "Gazette"], ["funds", "Revenue"], ["donate", "Donate"]] },
+    { id: "money", label: "Money", icon: "i-coin", pages: [["money", "My money"], ["road", "Road to $10K"], ["services", "Services"], ["pitch", "Pitch desk"], ["clients", "Clients"], ["trading", "Trading check"], ["gazette", "Gazette"], ["funds", "Revenue"], ["donate", "Donate"]] },
     { id: "videos", label: "Videos", icon: "i-clips", pages: [["clips", "Clips"], ["haul", "Highlights"], ["covers", "Covers"], ["social", "Accounts"]] },
     { id: "town", label: "Agent town", icon: "i-agent-team", pages: [["agents", "Town"], ["brain", "Brain"], ["crew", "Crew"], ["missions", "Missions"], ["research", "Research"], ["board", "Board"], ["pilot", "Autopilot"], ["roadmap", "Roadmap"]] },
     { id: "you", label: "You", icon: "i-person", pages: [["me", "About me"], ["library", "Library"], ["connect", "Connections"], ["alerts", "Phone alerts"]] },

@@ -69,7 +69,7 @@
     status.textContent = said;
     if (!drafts.length) {
       head.textContent = "All done";
-      stage.replaceChildren(words("p", "Nothing is waiting for you, sir.", "review-done"));
+      stage.replaceChildren(words("p", "Nothing is waiting for you.", "review-done"));
       return;
     }
     const draft = drafts[at];
@@ -159,7 +159,7 @@
     const said = String(message).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim()
       .replace(/^(?:(?:hey|ok|okay) )?jarvis /, "").replace(/(?: please| sir| jarvis)+$/, "");
     if (/^(?:review|check|go through|show me) (?:my |the )?(?:videos|clips to post)$|^review mode$/.test(said)) {
-      return { reply: "Opening your videos, sir.", go: open };
+      return { reply: "Opening your videos.", go: open };
     }
     const asked = said.match(/^(?:open|show(?: me)?|go to|take me to|pull up) (?:my |the )?(.+?)(?: page| tab)?$/)?.[1];
     const page = asked && PAGES.find(([, , pattern]) => pattern.test(asked));

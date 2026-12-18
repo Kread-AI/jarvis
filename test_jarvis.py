@@ -8,7 +8,7 @@ import types
 import unittest
 import urllib.error
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 from xml.etree import ElementTree
@@ -34,6 +34,8 @@ import cortex  # noqa: E402
 import roadmap  # noqa: E402
 import donate  # noqa: E402
 import services  # noqa: E402
+import clients  # noqa: E402
+import trading  # noqa: E402
 import pitch  # noqa: E402
 import samples  # noqa: E402
 import proposal  # noqa: E402
@@ -3678,6 +3680,169 @@ class RoadmapTests(unittest.TestCase):
     def test_weekly_text(self):
         self.assertEqual(roadmap.weekly_text({"due": []}), "")
         self.assertIn("Roadmap check-in", roadmap.weekly_text({"due": ["A", "B"]}))
+
+
+class PitchQuotaTests(unittest.TestCase):
+    TODAY = date(2026, 12, 18)
+
+    def test_the_daily_target_counts_only_todays_sent_pitches(self):
+        state = pitch.add(pitch.settings({}), "A", "YouTube", "", "note", self.TODAY)
+        state = pitch.add(state, "B", "YouTube", "", "note", self.TODAY)
+        state = pitch.set_draft(state, state["leads"][1]["id"], "Hello B")
+        self.assertEqual(pitch.quota(state, self.TODAY), {"goal": 10, "sent": 0, "left": 10, "ready": 1, "text": "Today: 0 of 10 pitches sent."})
+        state = pitch.move(state, state["leads"][0]["id"], "pitched", self.TODAY)
+        state = pitch.move(state, state["leads"][1]["id"], "pitched", self.TODAY - timedelta(days=1))
+        q = pitch.quota(pitch.set_goal(state, 1), self.TODAY)
+        self.assertEqual((q["sent"], q["left"]), (1, 0))
+        self.assertIn("Target reached", q["text"])
+        self.assertEqual(pitch.view(state, self.TODAY)["quota"]["sent"], 1)
+
+    def test_the_goal_is_a_whole_number_from_1_to_50(self):
+        for bad in (0, 51, "x", None, "2.5"):
+            with self.assertRaises(ValueError):
+                pitch.set_goal({}, bad)
+        self.assertEqual(pitch.set_goal({}, "25")["daily"], 25)
+        self.assertEqual(pitch.settings({"daily": True})["daily"], 10)    # a damaged file falls back
+
+    def test_the_brain_notices_a_short_quota(self):
+        found = {o["id"] for o in cortex.notice({"days_since_income": 1, "pitch_left": 4, "pitch_waiting": 3})}
+        self.assertIn("pitch-quota", found)
+        self.assertNotIn("pitch-quota", {o["id"] for o in cortex.notice({"days_since_income": 1, "pitch_left": 0, "pitch_waiting": 3})})
+
+
+class TradingTests(unittest.TestCase):
+    TODAY = date(2026, 12, 18)
+
+    def log(self, state, results):
+        for pnl, fees in results:
+            state = trading.add_trade(state, "2026-12-17", "aapl", pnl, fees, self.TODAY)
+        return state
+
+    def test_high_win_rate_can_still_lose(self):
+        # 17 small wins of $10, 3 losses of $100: 85% wins, but down $130 before fees.
+        state = self.log(trading.empty(), [(10, 0)] * 17 + [(-100, 0)] * 3)
+        s = trading.stats(state["trades"])
+        self.assertEqual(s["win_rate"], 85)
+        self.assertEqual(s["net"], 17 * 1000 - 3 * 10000)
+        self.assertLess(s["net"], 0)
+        self.assertEqual(s["breakeven_rate"], 91)
+
+    def test_fees_turn_a_win_into_a_loss(self):
+        state = self.log(trading.empty(), [(5, 8)])
+        self.assertEqual(trading.stats(state["trades"])["wins"], 0)
+        self.assertEqual(trading.stats(state["trades"])["net"], -300)
+
+    def test_verdict_waits_for_enough_trades(self):
+        state = self.log(trading.empty(), [(10, 0)] * 5)
+        tone, text = trading.verdict(state, trading.stats(state["trades"]))
+        self.assertEqual(tone, "wait")
+        self.assertIn("25 more", text)
+
+    def test_verdict_says_no_when_losing_and_notes_claim_gap(self):
+        state = trading.set_claim(trading.empty(), "A friend", 85, "")
+        state = self.log(state, [(10, 0)] * 25 + [(-100, 0)] * 5)
+        self.assertEqual(trading.view(state)["verdict"]["tone"], "bad")
+        good = trading.set_claim(trading.empty(), "A friend", 85, "")
+        good = self.log(good, [(10, 0)] * 20 + [(-5, 0)] * 10)
+        v = trading.view(good)["verdict"]
+        self.assertEqual(v["tone"], "ok")
+        self.assertIn("claim was 85%", v["text"])
+        self.assertIn("not advice", v["text"])
+
+    def test_rejects_bad_input(self):
+        with self.assertRaises(ValueError):
+            trading.add_trade(trading.empty(), "2027-01-01", "AAPL", 5, 0, self.TODAY)
+        with self.assertRaises(ValueError):
+            trading.add_trade(trading.empty(), "2026-12-01", "", 5, 0, self.TODAY)
+        with self.assertRaises(ValueError):
+            trading.add_trade(trading.empty(), "2026-12-01", "AAPL", "lots", 0, self.TODAY)
+        with self.assertRaises(ValueError):
+            trading.set_claim(trading.empty(), "x", 150, "")
+        with self.assertRaises(ValueError):
+            trading.tick_flag(trading.empty(), "nope", True)
+
+    def test_flags_and_remove_and_garbage_state(self):
+        state = trading.tick_flag(trading.empty(), "guaranteed", True)
+        state = trading.tick_flag(state, "secret", True)
+        self.assertEqual(trading.view(state)["flag_count"], 2)
+        state = self.log(state, [(1, 0)])
+        state = trading.remove_trade(state, state["trades"][0]["id"])
+        self.assertEqual(state["trades"], [])
+        self.assertEqual(trading.settings("junk")["trades"], [])
+        self.assertEqual(trading.settings({"trades": [{"id": 1, "date": "bad"}, 5]})["trades"], [])
+
+    def test_never_touches_money_or_network(self):
+        source = open(os.path.join(os.path.dirname(__file__), "trading.py"), encoding="utf-8").read()
+        for word in ("urllib", "requests", "socket", "http.client", "subprocess"):
+            self.assertNotIn("import " + word, source)
+
+
+class ClientsTests(unittest.TestCase):
+    TODAY = date(2026, 12, 18)
+
+    def started(self):
+        return clients.add({}, "Pete", "clips", "Starter: 8 clips", "149", "monthly", "2026-12-01", self.TODAY, 8)
+
+    def test_adding_a_paying_and_a_free_trial_client(self):
+        state = self.started()
+        self.assertEqual((state["clients"][0]["status"], state["clients"][0]["renews"]), ("active", "2027-01-01"))
+        state = clients.add(state, "Rick", "clips", "", "0", "monthly", "", self.TODAY, 3)
+        self.assertEqual(state["clients"][1]["status"], "trial")
+        for bad in (lambda: clients.add(state, "pete", "clips", "", "1", "monthly", "", self.TODAY),     # same name
+                    lambda: clients.add(state, "", "clips", "", "1", "monthly", "", self.TODAY),
+                    lambda: clients.add(state, "X", "nope", "", "1", "monthly", "", self.TODAY),
+                    lambda: clients.add(state, "X", "clips", "", "abc", "monthly", "", self.TODAY),
+                    lambda: clients.add(state, "X", "clips", "", "1", "weekly", "", self.TODAY),
+                    lambda: clients.add(state, "X", "clips", "", "1", "monthly", "", self.TODAY, 900),
+                    lambda: clients.update(state, "nope", status="active"),
+                    lambda: clients.update(state, state["clients"][0]["id"], status="gone")):
+            with self.assertRaises(ValueError):
+                bad()
+
+    def test_month_arithmetic_stays_inside_short_months(self):
+        self.assertEqual(clients.add_months(date(2026, 1, 31)), date(2026, 2, 28))
+        self.assertEqual(clients.add_months(date(2026, 12, 15)), date(2027, 1, 15))
+        self.assertEqual(clients.add_months(date(2026, 3, 31), -1), date(2026, 2, 28))
+
+    def test_delivery_payment_and_the_new_month(self):
+        state = self.started()
+        cid = state["clients"][0]["id"]
+        state = clients.deliver(state, cid, 3)
+        self.assertEqual(clients.view(state, self.TODAY)["clients"][0]["delivered"], 3)
+        state, entry = clients.paid(state, cid, self.TODAY)
+        self.assertEqual(entry, {"amount": "149.00", "note": "Pete: Starter: 8 clips"})
+        c = state["clients"][0]
+        self.assertEqual((c["delivered"], c["renews"], c["paid_on"]), (3, "2027-01-01", "2026-12-18"))   # the first payment covers the month already running
+        state, _ = clients.paid(state, cid, date(2027, 1, 2))                                           # the next one pays late: a new month starts then
+        c = state["clients"][0]
+        self.assertEqual((c["delivered"], c["renews"]), (0, "2027-02-02"))
+        trial = clients.add({}, "T", "clips", "", "0", "monthly", "", self.TODAY, 3)
+        trial = clients.update(trial, trial["clients"][0]["id"], amount="79")
+        trial, _ = clients.paid(trial, trial["clients"][0]["id"], self.TODAY)
+        self.assertEqual((trial["clients"][0]["status"], trial["clients"][0]["renews"]), ("active", "2027-01-18"))
+        free = clients.add({}, "Free", "clips", "", "0", "once", "", self.TODAY)
+        with self.assertRaises(ValueError):
+            clients.paid(free, free["clients"][0]["id"], self.TODAY)
+
+    def test_view_totals_and_the_next_step(self):
+        state = self.started()
+        state["clients"][0]["renews"] = "2026-12-20"
+        state = clients.add(state, "Gabby", "setup", "Starter setup", "79", "once", "", self.TODAY)
+        v = clients.view(state, self.TODAY)
+        self.assertEqual((v["totals"]["active"], v["totals"]["mrr_cents"], v["totals"]["renewing_soon"]), (2, 14900, ["Pete"]))   # one-time is not monthly income
+        self.assertIn("renews within 7 days", v["next"])
+        self.assertEqual(clients.view({}, self.TODAY)["next"][:15], "No clients yet.")
+        late = clients.view({"clients": [{**state["clients"][0], "renews": "2026-12-10"}]}, self.TODAY)["clients"][0]
+        self.assertTrue(late["late"])
+
+    def test_the_invoice_is_escaped_and_uses_only_your_own_https_link(self):
+        client = {**self.started()["clients"][0], "name": "<b>Pete</b>"}
+        page = clients.invoice(client, "https://pay.example.com/x?a=1&b=2", "", self.TODAY)
+        self.assertIn("&lt;b&gt;Pete&lt;/b&gt;", page)
+        self.assertIn("$149.00", page)
+        self.assertIn('href="https://pay.example.com/x?a=1&amp;b=2"', page)
+        self.assertNotIn("Pay $", clients.invoice(client, "", "", self.TODAY))
+        self.assertEqual(clients.settings({"pay_link": "javascript:alert(1)", "clients": ["x", {"id": "a", "offer": "nope"}]}), {"clients": [], "pay_link": ""})
 
 
 class DonateTests(unittest.TestCase):

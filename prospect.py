@@ -16,11 +16,21 @@ QUERIES = (
     "business podcast interview full episode", "fitness coach podcast episode", "finance podcast full episode",
     "sports talk show full episode", "horror stories podcast full episode", "anime podcast full episode",
     "real estate podcast episode", "mental health podcast full episode", "comedy podcast full episode",
-    "church sermon full service", "lecture full class university", "speedrun marathon vod", "esports analyst desk full show")
+    "church sermon full service", "lecture full class university", "speedrun marathon vod", "esports analyst desk full show",
+    # coaches, consultants, speakers and small businesses: one new client pays for a year of clips, so they can afford it
+    "webinar replay full", "business coach workshop full session", "consultant masterclass full length", "keynote speech full talk",
+    "sales training full session", "marketing podcast episode interview", "entrepreneur podcast full episode",
+    "leadership talk full length", "startup founder interview full episode", "career coach podcast episode",
+    "life coach live q&a full", "financial advisor podcast episode", "real estate agent q&a livestream",
+    "personal trainer podcast episode", "nutrition coach podcast full episode", "therapist podcast full episode",
+    "faith podcast full episode", "pastor sermon full message", "history podcast full episode", "book review podcast episode",
+    "parenting podcast full episode", "education teacher podcast episode", "local news interview full",
+    "small business owner podcast episode", "ecommerce podcast full episode", "creator economy podcast episode",
+    "woodworking build full video", "diy home repair long video", "chess lesson full stream", "music producer podcast episode")
 SEARCH_DEPTH = 40                  # results read per search
 MIN_SECONDS, MAX_SECONDS = 20 * 60, 3 * 3600
-FOLLOWERS = (2_000, 100_000)       # small to mid: big channels have editors
-FRESH_DAYS = 45
+FOLLOWERS = (1_000, 150_000)       # small to mid: big channels have editors
+FRESH_DAYS = 60
 THIN_SHORTS = 3                    # this many Shorts or fewer in the latest ten counts as thin
 KEEP_FOUND, KEEP_SEEN = 40, 400
 PER_RUN = 24                       # channels looked at closely per run

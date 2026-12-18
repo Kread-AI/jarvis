@@ -52,7 +52,6 @@ def build(data, vault, today=None):
     # ------------------------------------------------------------ the vault (Jarvis's memory notes)
     _note(vault, "Memory/Rules.md", f"""
 # Rules
-- Call me sir.
 - Keep spoken briefings under a minute.
 - Never send an email, post a video or spend money without asking me first.
 - Skip promo emails and newsletters in the briefing.
@@ -200,10 +199,21 @@ move the story.
                       "sample": {}, "log": []})
     _write(data / "pitch.json", {
         "leads": leads, "offer": "I turn long videos into short vertical clips for TikTok, Shorts and Reels.",
-        "price": "$15 a clip, $120 for ten", "plans": [""], "seq": 5})
+        "price": "$149 a month for 8 clips", "plans": [""], "seq": 5})
     _write(data / "services.json", {"offers": {
         "clips": {"price": "", "status": "selling", "done": ["samples", "proposal"]},
         "setup": {"price": "Example: $150, once", "status": "ready", "done": ["call"]}}})
+    _write(data / "clients.json", {"pay_link": "", "clients": [
+        {"id": "demo1", "name": "Garden Gabby (pretend)", "offer": "clips", "plan": "Starter: 8 clips a month", "amount_cents": 14900,
+         "billing": "monthly", "status": "active", "owed": 8, "delivered": 5, "testimonial": "asked",
+         "notes": "Likes short titles. Posts on Tuesdays.", "paid_on": ago(24), "start": ago(24), "renews": ago(-4)},
+        {"id": "demo2", "name": "Retro Rick (pretend)", "offer": "clips", "plan": "Free trial: 3 clips", "amount_cents": 0,
+         "billing": "monthly", "status": "trial", "owed": 3, "delivered": 3, "testimonial": "none", "notes": "", "paid_on": "",
+         "start": ago(3), "renews": ""}]})
+    trades = [{"id": str(i + 1), "date": ago(34 - i), "symbol": "DEMO", "pnl": -10000 if i % 7 == 6 else 1200, "fees": 100}
+              for i in range(34)]
+    _write(data / "trading.json", {"claim": {"who": "A friend (pretend)", "pct": 85, "note": "Says the bot wins 85% of its trades."},
+                                   "flags": ["guaranteed", "screenshots"], "trades": trades, "seq": 34})
     _write(data / "prospects.json", {
         "found": [
             {"id": "yt-demo1", "name": "Woodshop Wendy (pretend)", "where": "YouTube", "link": "https://example.com/creator/w",
@@ -318,7 +328,7 @@ move the story.
                                     "briefing_time": "08:30", "keys": {}, "emails": [], "links": []})
     _write(data / "history.json", [
         {"role": "user", "content": "What is on my plate today?"},
-        {"role": "assistant", "content": "Good morning, sir. This is the demo, so I am reading made-up data. "
+        {"role": "assistant", "content": "Good morning. This is the demo, so I am reading made-up data. "
                                          "Three clips are waiting for your approval, one creator replied to the pitch, and the phone bill is due on the 18th."}])
     return data
 

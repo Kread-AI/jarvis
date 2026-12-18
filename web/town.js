@@ -903,7 +903,7 @@
         await load();
       };
       if (/^(?:(?:start|do|take me on) (?:the |my |a )?)?morning walk$|^(?:walk|take) me (?:a)?round (?:the )?town$|^(?:give me )?(?:a |the )?town tour$/.test(said)) {
-        return { reply: "Right this way, sir.", go: () => show().then(morningWalk) };
+        return { reply: "Right this way.", go: () => show().then(morningWalk) };
       }
       if (touring && /^stop(?: (?:the )?(?:walk|tour))?$/.test(said)) return { reply: "Stopping the walk.", go: async () => stopWalk() };
       const id = SAID[said.match(/^(?:go|walk|head|take me)(?: over| back)? to (?:the |my )?(.+)$/)?.[1]];

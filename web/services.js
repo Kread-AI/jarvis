@@ -27,6 +27,12 @@
       input.addEventListener("change", () => act({ action: "price", offer: o.id, price: input.value }, msg));
       price = element("label", { className: "svc-price" }, "Price ", input);
     }
+    const hint = element("p", { className: "svc-dim" }, element("strong", { textContent: "Start low: " }), o.suggested, " ");
+    if (!o.price_from_pitch && !o.price) {
+      const use = element("button", { type: "button", className: "svc-button", textContent: "Use " + o.suggested_price });
+      use.addEventListener("click", () => act({ action: "price", offer: o.id, price: o.suggested_price }, msg));
+      hint.append(use);
+    }
 
     const steps = o.steps.map((s) => {
       const box = element("input", { type: "checkbox", checked: s.done });
@@ -45,7 +51,7 @@
       element("div", { className: "svc-head" }, element("h2", { textContent: o.name }), status),
       element("p", { textContent: o.line }),
       element("ul", { className: "svc-includes" }, ...o.includes.map((t) => element("li", { textContent: t }))),
-      price,
+      price, hint,
       element("p", { className: "svc-next" }, element("strong", { textContent: `Next (${o.done} of ${o.total} done): ` }), o.next),
       element("ol", { className: "svc-steps", "aria-label": `Delivery checklist for ${o.name}` }, ...steps),
       element("details", {}, element("summary", { textContent: "Terms to send" }), terms, copy),

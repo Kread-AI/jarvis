@@ -1,0 +1,37 @@
+/* Simple view: big plain buttons, a short rail, nothing that needs explaining. */
+.simple-only { display: none !important; }
+body.simple .simple-only { display: flex !important; }
+
+/* What a new person does not need on screen. All of it is still one click away under "All features". */
+body.simple .group-tabs,
+body.simple [data-group="town"],
+body.simple [data-group="you"],
+body.simple nav button[data-tab="quick-actions"],
+body.simple nav button[data-tab="ai-usage"],
+body.simple nav button[data-tab="voice-settings"],
+body.simple [data-brain-native] { display: none !important; }
+body.simple .tabbar .more-sheet button:not([data-group="videos"]):not(.simple-only) { display: none; }
+
+#start { display: grid; gap: 18px; align-content: start; }
+#start .start-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+#start .start-card { display: grid; gap: 8px; justify-items: start; text-align: left; padding: 22px; min-height: 168px; cursor: pointer; color: var(--ink); font: inherit; border-radius: var(--glass-radius, 24px); }
+#start .start-card:hover, #start .start-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+#start .start-card strong { font-size: 1.35rem; letter-spacing: -.02em; }
+#start .start-icon .icon { width: 34px; height: 34px; color: var(--accent); }
+#start .start-text { font-size: 1.05rem; line-height: 1.45; color: var(--muted); }
+#start .start-note { margin-top: auto; padding: 3px 12px; border-radius: 999px; font-size: .92rem; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+#start .start-steps { padding: 20px 22px; display: grid; gap: 10px; }
+#start .start-steps h2 { margin: 0; font-size: 1.15rem; }
+#start .start-steps ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: step; }
+#start .start-steps li { counter-increment: step; display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; font-size: 1.05rem; }
+#start .start-steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); flex: none; }
+#start .start-steps li span { flex: 1 1 200px; }
+#start .start-steps li.done span { color: var(--muted); text-decoration: line-through; }
+#start .start-steps li.done::before { content: "\2713"; background: var(--accent); color: var(--primary-ink, #fff); border-color: transparent; }
+#start .start-step-go { min-height: 44px; padding: 6px 18px; border-radius: 999px; color: var(--ink); cursor: pointer; }
+#start .start-step-go:disabled { opacity: .6; cursor: default; }
+#start .start-foot { margin: 0; color: var(--muted); }
+#start .start-link { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; padding: 8px 2px; min-height: 44px; }
+@media (max-width: 640px) { #start .start-card { min-height: 0; padding: 18px; } }
+/* Five buttons fit on a phone; the mail card on the Start page covers Inbox. */
+body.simple .tabbar > button[data-tab="inbox"] { display: none; }

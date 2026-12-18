@@ -49,7 +49,7 @@
   function paintNext() {
     const list = view.steps;
     const step = list[at % Math.max(1, list.length)];
-    $("nextTitle").textContent = step ? step.title : "You are all caught up, sir.";
+    $("nextTitle").textContent = step ? step.title : "You are all caught up.";
     $("nextWhy").textContent = step ? step.why : "Nothing needs you right now.";
     $("nextGo").hidden = !step;
     if (step) $("nextGo").textContent = step.button;

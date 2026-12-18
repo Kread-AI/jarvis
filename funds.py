@@ -13,7 +13,7 @@ from datetime import date, timedelta
 import missions
 from money import cents, day, pick, words
 
-MISSIONS = {mid: mission["name"] for mid, mission in missions.MISSIONS.items()}
+MISSIONS = {**{mid: mission["name"] for mid, mission in missions.MISSIONS.items()}, "services": "Services (clips and setup)"}
 KINDS = ("revenue", "expense")
 LIMIT = 20_000
 

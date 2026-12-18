@@ -28,11 +28,12 @@ FOLLOW_SYSTEM = (
     "no guilt, no hype, no promises about results. Offer to send one sample clip so they can judge it. "
     "Reply with the message only."
 )
+DAILY_GOAL = 10                    # a plain target: about 100 pitches earn the first client
 BANNED = ("guarantee", "guaranteed", "viral", "passive income", "get rich", "make money", "100%", "!!")
 
 
 def empty():
-    return {"leads": [], "offer": DEFAULT_OFFER, "price": "", "plans": ["", ""], "seq": 0}
+    return {"leads": [], "offer": DEFAULT_OFFER, "price": "", "plans": ["", ""], "seq": 0, "daily": DAILY_GOAL}
 
 
 def settings(raw):
@@ -43,6 +44,7 @@ def settings(raw):
     out["price"] = " ".join(str(out.get("price") or "").split())[:80]
     plans = out.get("plans") if isinstance(out.get("plans"), list) else []
     out["plans"] = [" ".join(str(p or "").split())[:140] for p in (plans + ["", ""])[:2]]
+    out["daily"] = out["daily"] if isinstance(out.get("daily"), int) and not isinstance(out["daily"], bool) and 1 <= out["daily"] <= 50 else DAILY_GOAL
     return out
 
 
@@ -203,6 +205,26 @@ def clean(text):
     return text
 
 
+def set_goal(state, goal):
+    try:
+        goal = int(goal)
+    except (TypeError, ValueError):
+        raise ValueError("Use a whole number from 1 to 50.")
+    if not 1 <= goal <= 50:
+        raise ValueError("Use a whole number from 1 to 50.")
+    return {**settings(state), "daily": goal}
+
+
+def quota(state, today):
+    """Pitches the owner marked as sent today against the daily target."""
+    state = settings(state)
+    sent = sum(1 for l in state["leads"] if l.get("pitched") == today.isoformat())
+    goal = state["daily"]
+    ready = sum(1 for l in state["leads"] if l["stage"] == "found" and l.get("draft"))
+    return {"goal": goal, "sent": sent, "left": max(0, goal - sent), "ready": ready,
+            "text": f"Today: {sent} of {goal} pitches sent." if sent < goal else f"Today: {sent} of {goal} sent. Target reached."}
+
+
 def view(state, today):
     state = settings(state)
     order = {s: i for i, s in enumerate(("replied", "trial", "pitched", "found", "client", "passed"))}
@@ -210,4 +232,4 @@ def view(state, today):
     owed = {l["id"] for l in due(state, today)}
     return {"leads": [{**l, "due": l["id"] in owed} for l in leads], "stages": [{"id": s, "label": LABELS[s]} for s in STAGES],
             "stats": stats(state), "offer": state["offer"], "price": state["price"], "plans": state["plans"], "samples": SAMPLES,
-            "next": next_move(state, today), "due": [l["name"] for l in due(state, today)]}
+            "quota": quota(state, today), "next": next_move(state, today), "due": [l["name"] for l in due(state, today)]}

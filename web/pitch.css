@@ -35,3 +35,7 @@
 #pitch a { color: var(--accent); }
 #pitch .pitch-foot { margin-top: 14px; }
 @media (max-width: 640px) { #pitch .pitch-funnel { grid-template-columns: repeat(3, 1fr); } }
+#pitch .pitch-quota { display: grid; gap: 6px; }
+#pitch .pitch-quota progress { width: 100%; height: 10px; }
+#pitch .pitch-goal { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+#pitch .pitch-goal input { width: 5em; min-height: 44px; padding: 6px 10px; border-radius: 12px; font: inherit; }

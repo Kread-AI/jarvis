@@ -24,7 +24,9 @@ OFFERS = [
                    ("renew", "A week before the month ends, ask to continue")],
      "reality": "Clipping retainers are advertised at about $500 to $2,000 a month per client. Those are asking prices from "
                 "agencies, not what people earn. Test it: three free clips, then a monthly price.",
-     "first": "Pick 5 small creators whose long videos have no clips, cut 3 clips from each, and send them."},
+     "first": "Pick 5 small creators whose long videos have no clips, cut 3 clips from each, and send them.",
+     "suggested": "$149 a month for 8 clips (a small creator's first step). Go to $249 for 16 clips once you have 3 happy clients.",
+     "suggested_price": "$149 a month for 8 clips"},
     {"id": "setup", "name": "Personal Jarvis setup",
      "line": "Install Jarvis for someone, connect what they use, and show them how to run it.",
      "includes": ["Install and first run on their PC, in one sitting",
@@ -40,7 +42,10 @@ OFFERS = [
                    ("review", "Ask for a written review and time how long it took")],
      "reality": "Small-business automation is advertised at $500 to $1,500 a month, but one beginner review worked out to about "
                 "$15.73 an hour after tools and taxes. Start with a friend at a low price and time the job.",
-     "first": "Offer one friend a free setup in exchange for a written review."},
+     "first": "Offer one friend a free setup in exchange for a written review.",
+     "suggested": "$79 once. It is low on purpose: the free Jarvis is on GitHub, so you are selling the setup, not the software. "
+                  "Add a $29 a month support plan later.",
+     "suggested_price": "$79 once"},
 ]
 IDS = [o["id"] for o in OFFERS]
 
@@ -129,7 +134,8 @@ def view(state, clips_price=""):
         steps = [{"id": s, "text": t, "done": s in entry["done"]} for s, t in offer["checklist"]]
         nxt = next((s for s in steps if not s["done"]), None)
         cards.append({"id": offer["id"], "name": offer["name"], "line": offer["line"], "includes": offer["includes"],
-                      "reality": offer["reality"], "first": offer["first"], "price": price, "price_from_pitch": from_pitch,
+                      "reality": offer["reality"], "first": offer["first"], "suggested": offer["suggested"],
+                      "suggested_price": offer["suggested_price"], "price": price, "price_from_pitch": from_pitch,
                       "status": entry["status"], "steps": steps, "next": nxt["text"] if nxt else "All steps done.",
                       "done": len(entry["done"]), "total": len(steps), "terms": terms(offer["id"], price)})
     return {"offers": cards, "statuses": [{"id": s, "label": STATUS_LABELS[s]} for s in STATUSES]}

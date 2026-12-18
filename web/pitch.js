@@ -110,6 +110,9 @@
       ? `${v.stats.sent} pitched, ${v.stats.answered} answered (${v.stats.reply_rate}%). Replies of 5 to 20% are normal for a cold message.`
       : "Nothing pitched yet.";
     if (!$("pitchOffer").contains(document.activeElement)) { $("pitchOfferText").value = v.offer; $("pitchPrice").value = v.price; $("pitchPlanA").value = v.plans[0]; $("pitchPlanB").value = v.plans[1]; }
+    $("pitchQuotaBar").max = v.quota.goal; $("pitchQuotaBar").value = Math.min(v.quota.sent, v.quota.goal);
+    $("pitchQuotaText").textContent = v.quota.text + (v.quota.ready ? ` ${v.quota.ready} written and ready to send.` : "");
+    if (document.activeElement !== $("pitchGoal")) $("pitchGoal").value = v.quota.goal;
     clearTimeout(poll);
     if (v.leads.some((l) => l.sample && l.sample.status === "working")) poll = setTimeout(() => { if (!page.hidden) load(); }, 4000);
     $("pitchLeads").replaceChildren(...(v.leads.length ? v.leads.map(lead) : [element("p", { className: "pitch-dim", textContent: "No creators yet." })]));
@@ -126,6 +129,7 @@
     await act({ action: "offer", offer: $("pitchOfferText").value, price: $("pitchPrice").value, plans: [$("pitchPlanA").value, $("pitchPlanB").value] }, $("pitchAddMsg"));
     $("pitchAddMsg").textContent = "Offer saved.";
   });
+  $("pitchGoal").addEventListener("change", () => act({ action: "goal", goal: $("pitchGoal").value }, $("pitchAddMsg")));
   page.querySelector("[data-tab-link]").addEventListener("click", (e) => { e.preventDefault(); openPage("funds"); });
 
   const load = async () => { try { show(await api("/api/pitch")); } catch { $("pitchNext").textContent = "Couldn’t load the Pitch desk."; } };

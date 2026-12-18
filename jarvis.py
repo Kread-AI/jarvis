@@ -40,6 +40,8 @@ import roadmap
 import pitch
 import donate
 import services
+import clients
+import trading
 import samples
 import proposal
 import covers
@@ -432,6 +434,77 @@ def services_act(body):
         raise ValueError("Unknown action.")
     write_file("services.json", json.dumps(state, indent=1))
     return services_view()
+
+
+def clients_view():
+    return clients.view(load_json("clients.json", {}), date.today())
+
+
+def clients_act(body):
+    """One change to the client list. "paid" also writes the payment into the Revenue ledger (you typed nothing twice)."""
+    action, cid, today = body.get("action"), str(body.get("id", "")), date.today()
+    with LOCK:
+        state = load_json("clients.json", {})
+        extra = {}
+        if action == "add":
+            state = clients.add(state, body.get("name"), body.get("offer"), body.get("plan"), body.get("amount"),
+                                body.get("billing"), body.get("start"), today, body.get("owed"))
+            pilot_log("clients", f"Added client {state['clients'][-1]['name']}.")
+        elif action == "update":
+            fields = {k: body[k] for k in ("status", "testimonial", "notes", "plan", "owed", "amount") if k in body}
+            state = clients.update(state, cid, **fields)
+        elif action == "deliver":
+            state = clients.deliver(state, cid, body.get("count", 1))
+        elif action == "paid":
+            state, entry = clients.paid(state, cid, today)
+            ledger = load_funds()
+            funds.act(ledger, {"action": "add", "item": {"kind": "revenue", "mission": "services", "date": today.isoformat(),
+                                                           "amount": entry["amount"], "note": entry["note"]}}, today)
+            write_file("funds.json", json.dumps(ledger, indent=1))
+            pilot_log("clients", f"Logged a payment: {entry['note']}.")
+        elif action == "remove":
+            state = clients.remove(state, cid)
+        elif action == "paylink":
+            state = clients.set_pay_link(state, body.get("link", ""))
+        elif action == "invoice":
+            state = clients.settings(state)
+            client = next((c for c in state["clients"] if c["id"] == cid), None)
+            if not client:
+                raise ValueError("That client is no longer there.")
+            if client["amount_cents"] <= 0:
+                raise ValueError("Set a price for this client first.")
+            extra = {"invoice": {"name": f"invoice-{samples.slug(client['name'])}-{today.isoformat()}.html",
+                                 "html": clients.invoice(client, state["pay_link"], "", today)}}
+        else:
+            raise ValueError("Unknown action.")
+        if action != "invoice":
+            write_file("clients.json", json.dumps(state, indent=1))
+    remember_app()
+    return {**clients_view(), **extra}
+
+
+def trading_view():
+    return trading.view(load_json("trading.json", {}), date.today())
+
+
+def trading_act(body):
+    """One change to the paper-trading notebook. Nothing here talks to a broker or moves money."""
+    action, today = body.get("action"), date.today()
+    with LOCK:
+        state = load_json("trading.json", {})
+        if action == "claim":
+            state = trading.set_claim(state, body.get("who"), body.get("pct"), body.get("note"))
+        elif action == "flag":
+            state = trading.tick_flag(state, body.get("flag"), bool(body.get("on")))
+        elif action == "trade":
+            state = trading.add_trade(state, body.get("date"), body.get("symbol"), body.get("pnl"), body.get("fees"), today)
+        elif action == "remove":
+            state = trading.remove_trade(state, body.get("id"))
+        else:
+            raise ValueError("Unknown action.")
+        write_file("trading.json", json.dumps(state, indent=1))
+    remember_app()
+    return trading_view()
 
 
 def donate_view():
@@ -961,6 +1034,8 @@ def pitch_act(body):
             state = pitch.remove(state, lead_id)
         elif action == "offer":
             state = pitch.set_offer(state, body.get("offer", ""), body.get("price", ""), body.get("plans"))
+        elif action == "goal":
+            state = pitch.set_goal(state, body.get("goal"))
         else:
             raise ValueError("Unknown action.")
         write_file("pitch.json", json.dumps(state, indent=1))
@@ -1038,6 +1113,7 @@ def cortex_snapshot():
             "needs_open": len(needs.view(load_json("needs.json", []))["needs"]), "followers": trend,
             "plan_percent": guard.status()["percent"],
             "ideas_waiting": sum(1 for i in load_json("missions.json", {}).get("films", {}).get("items", []) if i.get("stage") == "idea"),
+            "pitch_left": pitch_view()["quota"]["left"], "pitch_waiting": sum(1 for l in pitch_state()["leads"] if l["stage"] == "found"),
             "pitch_due": pitch_view()["due"], "pitch_replied": [l["name"] for l in pitch_view()["leads"] if l["stage"] == "replied"],
             "roadmap_due": rm["due"], "tracks": [{"name": t["name"], "percent": t["percent"], "next": t["next"]} for t in rm["tracks"]],
             "days_since_study": studied, "facts": stats["facts"], "lessons": len(town_state()["notes"]), "skills": skills,
@@ -2456,7 +2532,7 @@ PHONE_LOCK = threading.Lock()
 COOKIE = "jarvis_phone"
 # What a signed-in phone may not do: keys, passwords, the lock itself, and approving emails, events or power.
 PC_ONLY = ("/api/settings", "/api/phone", "/api/models", "/api/check", "/api/ear", "/api/library", "/api/alerts",
-           "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew", "/api/services", "/api/donate")
+           "/api/autopost", "/api/pilot", "/api/find", "/api/road", "/api/brain", "/api/roadmap", "/api/pitch", "/api/gazette", "/api/covers", "/api/replay", "/api/crew", "/api/services", "/api/donate", "/api/clients", "/api/trading")
 PC_ONLY_ACTIONS = {"/api/actions": {"approve"}, "/api/clips": {"open"},
                    "/api/social": {"connect", "save_keys", "sign_out"}}
 LOCK_PAGE = {"/": ("lock.html", "text/html"), "/lock.js": ("lock.js", "text/javascript"),
@@ -3270,7 +3346,7 @@ def public_state():
     s = load_settings()
     vault = vault_of(s)
     return {
-        "demo": DEMO, "vault_path": str(vault), "auto_learn": s["auto_learn"], "claude_sync": s["claude_sync"], "memory_stats": memory.stats(vault),
+        "demo": DEMO, "edition": "open" if (ROOT / "EDITION").exists() else "private", "vault_path": str(vault), "auto_learn": s["auto_learn"], "claude_sync": s["claude_sync"], "memory_stats": memory.stats(vault),
         "activity": activity(),
         "needs": needs_view(),
         "provider": s["provider"],
@@ -3997,7 +4073,7 @@ STATIC = {"/icon.png": ("icon.png", "image/png"), "/favicon.ico": ("jarvis.ico",
           "/motion.css": ("motion.css", "text/css"), "/motion.js": ("motion.js", "text/javascript"),
           "/ui-sound.js": ("ui-sound.js", "text/javascript"),
           "/research.css": ("research.css", "text/css"), "/research.js": ("research.js", "text/javascript"),
-          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"), "/mind.css": ("mind.css", "text/css"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/crew.js": ("crew.js", "text/javascript"), "/crew.css": ("crew.css", "text/css"), "/pitch.js": ("pitch.js", "text/javascript"), "/pitch.css": ("pitch.css", "text/css"), "/services.js": ("services.js", "text/javascript"), "/services.css": ("services.css", "text/css"), "/donate.js": ("donate.js", "text/javascript"), "/donate.css": ("donate.css", "text/css"), "/road.js": ("road.js", "text/javascript"), "/road.css": ("road.css", "text/css"), "/pilot.js": ("pilot.js", "text/javascript"), "/pilot.css": ("pilot.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
+          "/autosend.js": ("autosend.js", "text/javascript"), "/extensions.js": ("extensions.js", "text/javascript"), "/mind.js": ("mind.js", "text/javascript"), "/mind.css": ("mind.css", "text/css"), "/groups.js": ("groups.js", "text/javascript"), "/groups.css": ("groups.css", "text/css"), "/more.js": ("more.js", "text/javascript"), "/more.css": ("more.css", "text/css"), "/crew.js": ("crew.js", "text/javascript"), "/crew.css": ("crew.css", "text/css"), "/pitch.js": ("pitch.js", "text/javascript"), "/pitch.css": ("pitch.css", "text/css"), "/services.js": ("services.js", "text/javascript"), "/simple.js": ("simple.js", "text/javascript"), "/simple.css": ("simple.css", "text/css"), "/services.css": ("services.css", "text/css"), "/clients.js": ("clients.js", "text/javascript"), "/trading.js": ("trading.js", "text/javascript"), "/trading.css": ("trading.css", "text/css"), "/clients.css": ("clients.css", "text/css"), "/donate.js": ("donate.js", "text/javascript"), "/donate.css": ("donate.css", "text/css"), "/road.js": ("road.js", "text/javascript"), "/road.css": ("road.css", "text/css"), "/pilot.js": ("pilot.js", "text/javascript"), "/pilot.css": ("pilot.css", "text/css"), "/clips.css": ("clips.css", "text/css"), "/clips.js": ("clips.js", "text/javascript"),
           "/lock.html": ("lock.html", "text/html"), "/lock.css": ("lock.css", "text/css"),
           "/lock.js": ("lock.js", "text/javascript"), "/board.css": ("board.css", "text/css"), "/board.js": ("board.js", "text/javascript"),
           "/connections.css": ("connections.css", "text/css"), "/connections.js": ("connections.js", "text/javascript"),
@@ -4169,6 +4245,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, services_view())
         if url.path == "/api/donate":
             return self.send(200, donate_view())
+        if url.path == "/api/clients":
+            return self.send(200, clients_view())
+        if url.path == "/api/trading":
+            return self.send(200, trading_view())
         if url.path == "/api/gazette":
             return self.send(200, gazette_view())
         if url.path == "/api/crew":
@@ -4409,6 +4489,10 @@ class Handler(BaseHTTPRequestHandler):
             return services_act(body)
         elif self.path == "/api/donate":
             return donate_act(body)
+        elif self.path == "/api/clients":
+            return clients_act(body)
+        elif self.path == "/api/trading":
+            return trading_act(body)
         elif self.path == "/api/covers":
             return covers_act(body)
         elif self.path == "/api/crew":

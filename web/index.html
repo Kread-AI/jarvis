@@ -31,7 +31,10 @@
   <link rel="stylesheet" href="/road.css">
   <link rel="stylesheet" href="/pitch.css">
   <link rel="stylesheet" href="/services.css">
+  <link rel="stylesheet" href="/simple.css">
   <link rel="stylesheet" href="/donate.css">
+  <link rel="stylesheet" href="/clients.css">
+  <link rel="stylesheet" href="/trading.css">
   <link rel="stylesheet" href="/more.css">
   <link rel="stylesheet" href="/crew.css">
   <link rel="stylesheet" href="/mind.css">
@@ -59,6 +62,8 @@
   <script defer src="/pitch.js"></script>
   <script defer src="/services.js"></script>
   <script defer src="/donate.js"></script>
+  <script defer src="/clients.js"></script>
+  <script defer src="/trading.js"></script>
   <script defer src="/more.js"></script>
   <script defer src="/crew.js"></script>
   <script defer src="/mind.js"></script>
@@ -71,6 +76,7 @@
   <script defer src="/alerts.js"></script>
   <script defer src="/palette.js"></script>
   <script defer src="/groups.js"></script>
+  <script defer src="/simple.js"></script>
   <script defer src="/extensions.js"></script>
   <script defer src="/motion.js"></script>
 </head>
@@ -170,7 +176,7 @@
 
     <div class="stage">
       <header class="topbar glass">
-        <div class="top-intro"><strong id="topGreeting">Welcome, sir.</strong><span id="topDate"></span></div>
+        <div class="top-intro"><strong id="topGreeting">Welcome.</strong><span id="topDate"></span></div>
         <form id="commandForm" class="command">
           <span class="command-orb" aria-hidden="true"></span>
           <input id="commandInput" aria-label="Ask Jarvis" placeholder="Ask Jarvis" autocomplete="off" enterkeyhint="send">
@@ -187,6 +193,7 @@
         <label class="select-control theme-picker" for="themeSelect"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg><span>Colorway</span>
           <select id="themeSelect"></select>
         </label>
+        <button type="button" id="viewMode" class="select-control" aria-label="Switch between the simple view and all features"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Simple view</span></button>
         <button type="button" id="uiSound" class="select-control" aria-label="Click sounds" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg><span>Sound on</span></button>
         </div>
       </header>
@@ -195,6 +202,21 @@
 
       <p id="approvalAnnouncement" role="status"></p>
       <main id="main" tabindex="-1">
+        <section id="start" class="utility-screen" aria-labelledby="startHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="startHeading" tabindex="-1">What would you like to do?</h1>
+              <p class="page-intro">Pick one. Everything stays on your computer, and nothing is sent or paid without your OK.</p>
+            </div>
+          </header>
+          <div id="startCards" class="start-cards"></div>
+          <section class="glass start-steps" aria-labelledby="startStepsTitle">
+            <h2 id="startStepsTitle">Get started in 3 steps</h2>
+            <ol id="startSteps"></ol>
+          </section>
+          <p class="start-foot">Looking for more? <button type="button" id="startAll" class="start-link">Show all features</button></p>
+        </section>
+
         <section id="talk" aria-labelledby="deckTitle">
           <div class="home-head">
             <div><p class="kicker" id="deckKicker"></p><h1 id="deckTitle">Home</h1></div>
@@ -290,7 +312,7 @@
             <section class="fold glass needs-summary">
               <header class="fold-head"><h2 id="needsSummaryTitle">Needs you</h2><span id="needsSummaryCount">0 open</span></header>
               <ul id="needsSummaryList" hidden></ul>
-              <p id="needsSummaryEmpty" class="log-empty">Nothing needs you right now, sir.</p>
+              <p id="needsSummaryEmpty" class="log-empty">Nothing needs you right now.</p>
               <button type="button" class="source-button" data-tab="needs" aria-controls="needs">Open list</button>
             </section>
             <section class="fold glass calendar-panel">
@@ -334,7 +356,7 @@
           <section id="postQueue" aria-labelledby="postQueueHeading" hidden>
             <header class="post-queue-head">
               <h2 id="postQueueHeading" tabindex="-1">Ready to post</h2>
-              <p class="social-copy">Watch your videos here, sir. Jarvis sends them only after you check them off.</p>
+              <p class="social-copy">Watch your videos here. Jarvis sends them only after you check them off.</p>
             </header>
             <p id="postQueueStatus" class="post-notice" role="status"></p>
             <button id="postQueueRetry" type="button" hidden>Try again</button>
@@ -344,7 +366,7 @@
           <section id="approvalQueue" aria-labelledby="approvalHeading" hidden>
             <header class="post-queue-head">
               <h2 id="approvalHeading">Waiting for your okay</h2>
-              <p class="social-copy">Review what Jarvis prepared, sir.</p>
+              <p class="social-copy">Review what Jarvis prepared.</p>
             </header>
             <div id="approvalList" class="approval-list"></div>
           </section>
@@ -354,7 +376,7 @@
               <span id="needsCount" class="needs-badge">0 open</span>
             </div>
             <ul id="needsList" role="list" aria-labelledby="needsHeading"></ul>
-            <p id="needsEmpty" class="log-empty">No open items, sir.</p>
+            <p id="needsEmpty" class="log-empty">No open items.</p>
             <p id="needsDeferred" hidden>Back tomorrow <span id="needsDeferredCount" class="needs-badge">0</span></p>
             <p id="needsStatus" role="status"></p>
           </article>
@@ -1059,6 +1081,11 @@
           <section class="glass pitch-panel" aria-labelledby="pitchNextTitle">
             <h2 id="pitchNextTitle">Do this next</h2>
             <p id="pitchNext" class="pitch-next"></p>
+            <div class="pitch-quota" role="group" aria-label="Today's pitches">
+              <progress id="pitchQuotaBar" max="10" value="0" aria-label="Pitches sent today"></progress>
+              <p id="pitchQuotaText" class="pitch-dim"></p>
+              <label class="pitch-goal">Daily target <input id="pitchGoal" type="number" min="1" max="50" inputmode="numeric"></label>
+            </div>
             <ol id="pitchFunnel" class="pitch-funnel" aria-label="Where each creator is"></ol>
             <p id="pitchRate" class="pitch-dim"></p>
           </section>
@@ -1108,6 +1135,91 @@
           <p id="servicesMsg" class="svc-dim" role="status"></p>
           <div id="servicesList" class="svc-list"></div>
           <p class="svc-dim svc-foot">When someone pays, log it in <a href="#funds" data-tab-link>Revenue</a> so it counts toward the $10K.</p>
+        </section>
+
+        <section id="clients" class="utility-screen" aria-labelledby="clientsHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="clientsHeading" tabindex="-1">Clients</h1>
+              <p class="page-intro">The people paying you: what each one is owed, when they renew, and a one-tap invoice. Jarvis never charges anyone.</p>
+            </div>
+          </header>
+          <section class="glass cl-panel" aria-labelledby="clNextTitle">
+            <h2 id="clNextTitle">Do this next</h2>
+            <p id="clNext" class="cl-next"></p>
+            <dl id="clTotals" class="cl-totals"></dl>
+          </section>
+          <section class="glass cl-panel" aria-labelledby="clAddTitle">
+            <h2 id="clAddTitle">Add a client</h2>
+            <form id="clAdd" class="cl-form">
+              <label>Name <input id="clName" type="text" maxlength="80" required autocomplete="off"></label>
+              <label>Service <select id="clOffer"></select></label>
+              <label>Plan (words) <input id="clPlan" type="text" maxlength="60" placeholder="Starter: 8 clips a month" autocomplete="off"></label>
+              <label>Price in dollars (0 for a free trial) <input id="clAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+              <label>Billed <select id="clBilling"><option value="monthly">Every month</option><option value="once">Once</option></select></label>
+              <label>Clips owed each month <input id="clOwed" type="number" min="0" max="500" placeholder="8"></label>
+              <button type="submit" class="cl-button primary">Add client</button>
+            </form>
+            <p id="clMsg" class="cl-dim" role="status"></p>
+          </section>
+          <section class="glass cl-panel">
+            <details>
+              <summary>Your payment link (shown on invoices)</summary>
+              <form id="clPayForm" class="cl-form">
+                <label class="cl-wide">Link (https://) <input id="clPayLink" type="url" maxlength="300" placeholder="https://" autocomplete="off"></label>
+                <button type="submit" class="cl-button">Save link</button>
+              </form>
+              <p class="cl-dim">A page you already have, like a PayPal.me, Stripe or Ko-fi link. Never paste a card number or password.</p>
+            </details>
+          </section>
+          <div id="clList" class="cl-list"></div>
+          <p class="cl-dim cl-foot">Press Mark paid when the money has actually arrived. It adds the payment to <a href="#funds" data-tab-link>Revenue</a> so it counts toward the $10K.</p>
+        </section>
+
+        <section id="trading" class="utility-screen" aria-labelledby="tradingHeading" hidden>
+          <header class="page-heading">
+            <div>
+              <h1 id="tradingHeading" tabindex="-1">Trading check</h1>
+              <p class="page-intro">Test a trading bot's claim on paper before anyone risks money. A notebook and a calculator only: Jarvis never connects to a broker, never trades, never moves money. Not financial advice.</p>
+            </div>
+          </header>
+          <section class="glass tr-panel" aria-labelledby="trVerdictTitle">
+            <h2 id="trVerdictTitle">What the log says</h2>
+            <p id="trVerdict" class="tr-verdict" role="status"></p>
+            <dl id="trStats" class="tr-stats"></dl>
+          </section>
+          <section class="glass tr-panel" aria-labelledby="trClaimTitle">
+            <h2 id="trClaimTitle">The claim</h2>
+            <form id="trClaim" class="tr-form">
+              <label>Who says it <input id="trWho" type="text" maxlength="60" placeholder="A friend" autocomplete="off"></label>
+              <label>Claimed accuracy (%) <input id="trPct" type="number" min="0" max="100" placeholder="85"></label>
+              <label class="tr-wide">What exactly did they say? <input id="trNote" type="text" maxlength="300" placeholder="Wins 85% of trades, trades stocks, runs by itself" autocomplete="off"></label>
+              <button type="submit" class="tr-button">Save claim</button>
+            </form>
+          </section>
+          <section class="glass tr-panel" aria-labelledby="trFlagTitle">
+            <h2 id="trFlagTitle">Red flags <span id="trFlagCount" class="tr-dim"></span></h2>
+            <p class="tr-dim">Tick each one that is true of this bot. Three or more is a stop sign.</p>
+            <ul id="trFlags" class="tr-flags"></ul>
+          </section>
+          <section class="glass tr-panel" aria-labelledby="trAddTitle">
+            <h2 id="trAddTitle">Paper trades</h2>
+            <p class="tr-dim">Log each trade the bot would have made, with no real money. Enter the profit or loss before fees (a loss is a minus number) and what the fees would have cost.</p>
+            <form id="trAdd" class="tr-form">
+              <label>Date <input id="trDate" type="date"></label>
+              <label>What was traded <input id="trSymbol" type="text" maxlength="12" placeholder="AAPL" required autocomplete="off"></label>
+              <label>Profit or loss ($) <input id="trPnl" type="text" inputmode="decimal" placeholder="12.50 or -30" required autocomplete="off"></label>
+              <label>Fees ($) <input id="trFees" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+              <button type="submit" class="tr-button primary">Add trade</button>
+            </form>
+            <p id="trMsg" class="tr-dim" role="status"></p>
+            <ul id="trTrades" class="tr-trades"></ul>
+          </section>
+          <section class="glass tr-panel" aria-labelledby="trFactsTitle">
+            <h2 id="trFactsTitle">What the research says</h2>
+            <div id="trFacts" class="tr-facts"></div>
+            <ul id="trSources" class="tr-sources"></ul>
+          </section>
         </section>
 
         <section id="donate" class="utility-screen" aria-labelledby="donateHeading" hidden>

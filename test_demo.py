@@ -37,7 +37,7 @@ class DemoTests(unittest.TestCase):
         views = [jarvis.public_state, jarvis.money_view, jarvis.home_view, jarvis.road_view, jarvis.pitch_view,
                  jarvis.gazette_view, jarvis.crew_view, jarvis.covers_view, jarvis.roadmap_view, jarvis.pilot_view,
                  jarvis.research_view, jarvis.clips_view, jarvis.town_view, jarvis.board_view, jarvis.social_view,
-                 jarvis.needs_view, jarvis.missions_view, jarvis.actions_view, jarvis.services_view, jarvis.donate_view, lambda: jarvis.library_view({})]
+                 jarvis.needs_view, jarvis.missions_view, jarvis.actions_view, jarvis.services_view, jarvis.donate_view, jarvis.clients_view, jarvis.trading_view, lambda: jarvis.library_view({})]
         for view in views:
             with self.subTest(view=getattr(view, "__name__", "library")):
                 self.assertIsInstance(view(), (dict, list))
