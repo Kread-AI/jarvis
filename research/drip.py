@@ -105,6 +105,8 @@ def fetch(video, topic):
             info = json.loads(details.stdout)
         except ValueError:
             return "error"
+        if not isinstance(info, dict):  # YouTube says "null" for a video it will not show
+            return "error"
         cutoff = (datetime.now() - timedelta(days=MAX_AGE_DAYS)).strftime("%Y%m%d")
         if (info.get("upload_date") or "") < cutoff:
             return "old"
@@ -179,7 +181,11 @@ def main():
             if not todo:
                 continue
             video = todo[0]
-            outcome = fetch(video, topic)
+            try:
+                outcome = fetch(video, topic)
+            except Exception as e:  # one odd video must not stop the collector
+                log(topic, "failed on", video["id"], repr(e)[:200])
+                outcome = "error"
             if outcome == "blocked":
                 hours = BLOCK_HOURS[min(refusals, len(BLOCK_HOURS) - 1)]
                 refusals += 1
