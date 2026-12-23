@@ -836,19 +836,21 @@
     fundsPanes.replaceChildren(totals, group("money-grid funds-support", trend, requests), missions, entries);
   }
 
-  funds = ledger("funds", paintFunds);
-  $("fundsAdd").onclick = () => fundsEntry();
-  $("fundsExport").onclick = () => funds.modal("Export CSV", [copy("Download all mission ledger entries as a CSV file.")],
-    "Download CSV", () => ({ action: "export" }), ({ result }) => {
-      const url = URL.createObjectURL(new Blob([result.csv], { type: "text/csv;charset=utf-8" }));
-      const link = element("a", { href: url, download: "jarvis-mission-ledger.csv" });
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      return "Mission ledger exported.";
-    });
+  if ($("funds")) {  // the mission ledger page is not part of this app
+    funds = ledger("funds", paintFunds);
+    $("fundsAdd").onclick = () => fundsEntry();
+    $("fundsExport").onclick = () => funds.modal("Export CSV", [copy("Download all mission ledger entries as a CSV file.")],
+      "Download CSV", () => ({ action: "export" }), ({ result }) => {
+        const url = URL.createObjectURL(new Blob([result.csv], { type: "text/csv;charset=utf-8" }));
+        const link = element("a", { href: url, download: "jarvis-mission-ledger.csv" });
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return "Mission ledger exported.";
+      });
+  }
   if (!$("money").hidden) money.load();
-  if (!$("funds").hidden) funds.load();
+  if (funds && !$("funds").hidden) funds.load();
 })();
 

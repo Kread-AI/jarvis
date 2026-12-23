@@ -40,6 +40,7 @@ One app, two ways to run it. Pick the one you need; the other one does not even 
 The edition is the word in the `EDITION` file (`personal` or `service`), or the `JARVIS_EDITION` environment variable.
 The service edition refuses every personal feature on the server as well, so nothing personal can be reached by accident.
 
+## Try the demo
 
 ```
 python demo.py
